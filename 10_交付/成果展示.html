@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成果展示 · db-access-middleware-sharding</title>
+<style>
+:root{--bg:#f3f6f7;--card:#ffffff;--ink:#15242b;--muted:#5c6f77;--line:#dce6e8;--brand:#0f6b66;--brand-soft:#e4f4f2;--ok:#166534;--okbg:#e6f5ec;--warn:#92400e;--warnbg:#fdf0dc;--bad:#b91c1c;--badbg:#fde8e8;--code:#102126;--codeink:#d7f2ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+header{background:linear-gradient(135deg,#0e3438 0%,#0f5b58 55%,#166d67 100%);color:#effaf8;border-radius:18px;padding:28px 28px 24px;box-shadow:0 10px 28px rgba(15,60,60,.16)}
+header .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.78;margin-bottom:8px}
+header h1{margin:0 0 10px;font-size:28px;line-height:1.25}
+header p{margin:0;max-width:860px;color:#d7efec}
+header .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+nav a{font-size:12.5px;color:var(--brand);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:16px;box-shadow:0 3px 12px rgba(18,45,52,.04)}
+h2{margin:0 0 12px;font-size:20px;display:flex;align-items:center;gap:9px}
+h2 .n{font-size:12px;color:var(--brand);background:var(--brand-soft);border-radius:8px;padding:2px 8px;font-weight:600}
+h3{font-size:15px;margin:16px 0 8px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.lead{font-size:17px;line-height:1.7;font-weight:600;color:#113d3b}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:#f8fbfb;border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:21px;color:var(--brand);line-height:1.3}
+.kpi span{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:#fcfdfd}
+.card h4{margin:0 0 5px;font-size:14px;color:#134744}
+.card p{margin:0;font-size:13px;color:#42565d}
+.tag{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.ok{background:var(--okbg);color:var(--ok)}
+.warn{background:var(--warnbg);color:var(--warn)}
+.bad{background:var(--badbg);color:var(--bad)}
+pre{background:var(--code);color:var(--codeink);border-radius:10px;padding:14px 16px;overflow:auto;font:12.5px/1.6 Consolas,"SFMono-Regular",monospace;margin:10px 0}
+code{font-family:Consolas,"SFMono-Regular",monospace;background:#edf3f3;color:#174744;padding:1px 5px;border-radius:4px;font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);background:#f7fafa;font-weight:600}
+ol,ul{margin:8px 0 8px 20px;padding:0}
+li{margin:4px 0}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.boundary{border-left:4px solid #d97706;background:#fffaf0;padding:12px 14px;border-radius:0 10px 10px 0;font-size:13.5px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center}
+@media (max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.cards,.two-col{grid-template-columns:1fr}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}header h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">成果展示 · 工作流第 10 步交付</div>
+  <h1>数据库访问中间件（分片 / 读写分离 / SQL 治理）</h1>
+  <p>项目代号：db-access-middleware-sharding　|　交付日期：2026-12-28　|　形态：Java 17 纯后端 internal-tool，无前端页面</p>
+  <div class="meta">
+    <span class="pill">Spring Boot 3.1.12</span>
+    <span class="pill">ShardingSphere-JDBC 5.4.1</span>
+    <span class="pill">MySQL 8.0 ×4</span>
+    <span class="pill">Redis 7</span>
+    <span class="pill">Kafka 3.8.0 KRaft</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#s1">1 一句话</a>
+  <a href="#s2">2 看到的样子</a>
+  <a href="#s3">3 已经做完的功能</a>
+  <a href="#s4">4 实测数字</a>
+  <a href="#s5">5 怎么自己看一遍</a>
+  <a href="#s6">6 诚实边界</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">01</span>一句话</h2>
+  <p class="lead">给多库分片的后端加一层「带护栏的 SQL 入口」：按 user_id 自动路由到 4 个分片，读写自动分主从，写后同步影子库并校验，白名单 / RBAC / 令牌桶 / 审计 / 慢 SQL / Oracle 方言改写全在入口统一管；再配一条 Kafka 批量落库管道，支持幂等、重试、DLT 与背压降批。</p>
+  <p class="muted small">交付口径：本页所有数字来自 08_测试 / 08.5_安全扫描 / 09_验收 / 10_交付实测证据；项目无 UI，以下为终端与报告的实录摘录，不是效果图。</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">02</span>看到的样子</h2>
+  <p>这是一个纯后端中间件，没有页面可截图；下面放 3 段真实终端/证据摘录，分别覆盖「验收 18/18」「10k Kafka 幂等落地」「交付时映射核对」。</p>
+  <div class="two-col">
+    <div>
+      <h3>终端实录 · 第 9 步验收</h3>
+      <pre>$ py -3.11 09_验收/acceptance_step9.py
+{"total": 18, "passed": 18, "failed": 0,
+ "order_no": "ACC-STEP9-580656F613ED"}</pre>
+      <p class="small muted">验收留证：09_验收/evidence/acceptance_step9_run.log</p>
+    </div>
+    <div>
+      <h3>终端实录 · 10k 管道演练</h3>
+      <pre>[produce_events] run_id=step8er-1228023711
+  produced=10105
+{"produced": 10105, "consumed": 10105,
+ "insertedRows": 10000, "distinctEventIds": 10000,
+ "duplicateRows": 0, "duplicateSkipped": 100,
+ "dlq": 5, "lost": 0, "elapsedSec": 34.2}
+[drill] PASS（produced=10105 consumed=10105
+ insertedRows=10000 distinct=10000
+ duplicateRows=0 dupSkipped=100 dlq=5 lost=0）</pre>
+      <p class="small muted">留证：08_测试/evidence/pipeline_10k_step8.log</p>
+    </div>
+  </div>
+  <h3>终端实录 · 第 10 步映射补证（只读查询）</h3>
+  <pre>$ py -3.11 _tmp/verify_step10_mapping.py
+D-30  SELECT id FROM t_order LIMIT 200
+      不传 maxRows → rowCount=100, rows_len=100, limited=true
+D-29  SELECT SLEEP(2) + timeoutMs=500
+      → HTTP 400, errorCode=SQL_400_TIMEOUT, elapsedMs≈2015
+D-50  GET /api/slow-sql?size=5
+      → 返回项含 poolWaitMs；/actuator/metrics/hikaricp.connections.pending
+        HTTP 200, value=0.0</pre>
+  <p class="small muted">留证：10_交付/evidence/mapping_recheck_step10.json、hikaricp_pending_step10.json</p>
+</section>
+
+<section id="s3">
+  <h2><span class="n">03</span>已经做完的功能</h2>
+  <div class="cards">
+    <div class="card">
+      <h4>L1 分片路由 <span class="tag ok">已实测</span></h4>
+      <p>4 分片（user_id % 4），单分片点查命中 1 片、跨片 COUNT 全路由并内存归并、绑定表 JOIN 不放大。种子 1000 行、主库分片偏差 0.1133%。</p>
+    </div>
+    <div class="card">
+      <h4>L2 读写分离 + 影子库 <span class="tag warn">局部边界</span></h4>
+      <p>读 100 次落从库、10 次 HINT 强主成功、写只落主库；注入读延迟 1000ms 且 timeoutMs=800 → 降级主库 200；新写影子同步 13ms（≤1s）。全量历史欠账见 Q-020。</p>
+    </div>
+    <div class="card">
+      <h4>L3 SQL 入口治理 <span class="tag ok">已实测</span></h4>
+      <p>SQL 白名单 7 类违规全拒（DDL、无 WHERE、SELECT *、多语句、解析失败等）；RBAC 18+ 格（403）；Redis 令牌桶 429；审计 6 字段、慢 SQL 记录、连接池等待时间可查。</p>
+    </div>
+    <div class="card">
+      <h4>L4 Oracle 方言适配 <span class="tag ok">已实测</span></h4>
+      <p>NVL / ROWNUM / TO_DATE / || / SYSDATE 等 5 类规则改写；JUnit 31/31；不可转语法（CONNECT BY / PIVOT / 外连接(+) / REGEXP_LIKE）4 类全拒。</p>
+    </div>
+    <div class="card">
+      <h4>L5 Kafka 批量管道 <span class="tag ok">已实测</span></h4>
+      <p>10105 条（10000 正常 + 100 重复 + 5 坏）全链 34.2s：落库 10000 行、0 重复行、0 丢失、DLT 5 条；支持批量 200 / 1s 兜底、背压降批、DLQ 重放、4 项以上指标。</p>
+    </div>
+    <div class="card">
+      <h4>L6 慢 SQL 优化 <span class="tag warn">2/3 达标</span></h4>
+      <p>S-1 加索引后耗时 −21.9%（命中范围索引）、S-2 −84.3%（消除 filesort）；S-3 仅 −3.1%（仍全表 + 临时表，Q-016 留迭代）。</p>
+    </div>
+    <div class="card">
+      <h4>L7 压测 / 文档 <span class="tag warn">带风险达标</span></h4>
+      <p>50 并发×3 场景 24/24 指标齐套、0 错、P95 122–127ms；10/20/100 并发偶发 500 共 13/67,971=0.019%（Q-018）。50 并发 QPS 586.6–606.8。</p>
+    </div>
+    <div class="card">
+      <h4>L8 工程基线 <span class="tag ok">已实测</span></h4>
+      <p>一键起 7 组件（4 MySQL + Redis + Kafka + app）；pytest 47/47、JUnit 72/72、P0 34、冒烟 26/26；可切换 full / sharding / plain 三 profile。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">04</span>实测数字</h2>
+  <div class="grid">
+    <div class="kpi"><b>7 / 7</b><span>组件起栈（4 MySQL + Redis + Kafka + app）</span></div>
+    <div class="kpi"><b>23 / 26</b><span>基线 C 指标达标；另 2 项部分达标、1 项齐套带风险</span></div>
+    <div class="kpi"><b>72 / 47</b><span>JUnit 72/72 · pytest 47/47（P0 34/34）</span></div>
+    <div class="kpi"><b>10,105</b><span>Kafka 演练总事件：10,000 行落库、0 重复、0 丢失、34.2s</span></div>
+    <div class="kpi"><b>64 / 66</b><span>设计实施映射：64 ✅已验证 + 2 ✂️明确砍掉、0 ⚠️、0 ❌</span></div>
+    <div class="kpi"><b>11 条</b><span>失败日志 11 条，全部有根因/修复/证据；人工卡点拦截 0 条</span></div>
+    <div class="kpi"><b>30×60</b><span>限流实测 200×21 + 429×39，阈值内 0 误伤</span></div>
+    <div class="kpi"><b>0.019%</b><span>压测高并发偶发 500（13 / 67,971）；50c 0 错</span></div>
+  </div>
+  <h3>关键实测明细</h3>
+  <table>
+    <thead><tr><th>项目</th><th>实测值</th><th>证据</th></tr></thead>
+    <tbody>
+      <tr><td>C01 分片与表</td><td>6/6 datasources；/api/meta/shards 返回 4 片；4×250 分片偏差 0%</td><td>09_验收/最终验收清单与报告.md §六</td></tr>
+      <tr><td>C04 分片偏差</td><td>主库 5295/5295/5295/5301 → 偏差 0.1133%（≤5%）</td><td>07_联调 R-02</td></tr>
+      <tr><td>C08–C13 SQL 治理</td><td>SQL 护栏 7 组全拒；RBAC 18+ 格符合；审计字段齐全；限流 200×21 + 429×39</td><td>08_测试/qa-automation；08.5 渗透 PEN-90</td></tr>
+      <tr><td>C14–C15 方言</td><td>5 规则改写；DialectAdapterTest 31/31；4 类不可转语法全拒</td><td>08_测试/qa-automation JUnit</td></tr>
+      <tr><td>C16–C20 管道</td><td>10k 演练：insertedRows=10000、distinct=10000、duplicateRows=0、dlq=5、lost=0、elapsed=34.2s</td><td>08_测试/evidence/pipeline_10k_step8.log</td></tr>
+      <tr><td>C22 慢 SQL</td><td>S-1 −21.9%、S-2 −84.3%、S-3 −3.1%（2/3 达标）</td><td>07_联调/evidence/slow_sql_before.json / after.json</td></tr>
+      <tr><td>C23 压测</td><td>12 组；50 并发 QPS 586.6–606.8、P95 122–127ms、0 错；总体偶发 500 13/67,971=0.019%</td><td>08_测试/perf-report.md §2/§4</td></tr>
+      <tr><td>安全扫描</td><td>secrets/SAST 源码 0 命中；渗透 39 项 36 PASS（0 P0/P1 攻破）；Q-021 依赖 CVE waived</td><td>08.5_安全扫描/docs/安全扫描报告.md</td></tr>
+    </tbody>
+  </table>
+  <p class="note">口径提醒：26 项基线中 23 项达标、2 项部分达标（C07 影子全量、C22 S-3）、1 项齐套带高并发风险（C23）；不写成「全部通过」。</p>
+</section>
+
+<section id="s5">
+  <h2><span class="n">05</span>怎么自己看一遍</h2>
+  <p>环境：Windows + Docker Desktop + JDK 17 + Python 3.11。项目当前已按 10.7 收尾停掉全部组件，自行复跑按下面顺序即可（一键起 7 组件约 1 分钟）。</p>
+  <pre>cd D:\lg\project\工作流测试\projects\db-access-middleware-sharding
+# 1) 一键起 7 组件（4 MySQL + Redis + Kafka + app）
+py -3.11 scripts\devctl.py up
+py -3.11 scripts\devctl.py status     # 期望 7/7 UP
+# 2) 冒烟 26 条
+py -3.11 scripts\smoke.py             # 期望 26/26 PASS
+# 3) 自动化回归
+cd 08_测试\qa-automation
+py -3.11 -m pytest -q                 # 期望 47 passed
+cd ..\..\05_代码\backend
+mvn -o -B test                        # 期望 72/72
+# 4) 关键运行期链路（二选一或都看）
+py -3.11 ..\..\scripts\pipeline_drill.py --count 200 --dup 10 --bad 3
+py -3.11 08_测试\qa-automation\jmeter\perf_benchmark.py --help
+# 5) 看完记得停栈（保留数据卷）
+py -3.11 scripts\devctl.py down</pre>
+  <h3>想直接读证据</h3>
+  <ul>
+    <li>最终验收结论：<code>09_验收/最终验收清单与报告.md</code>（第六节 C01–C26 逐条实测）</li>
+    <li>结果卡与失败归因：<code>10_交付/交付复盘.md</code>（11 条失败日志、0 人工卡点、5 数结果卡）</li>
+    <li>部署与回滚：<code>10_交付/交付包与上线方案.md</code>（§2 上线/回滚、§3 环境收尾原始输出）</li>
+    <li>运行度量：<code>_运行度量.md</code>；映射核对：<code>_设计实施映射表.md</code> + <code>10_交付/evidence/mapping_recheck_step10.json</code></li>
+  </ul>
+  <p class="note">自查路径二：<code>py -3.11 scripts/design_impl_check.py projects/db-access-middleware-sharding --stage 10</code> 期望 rc=0（66 条：64✅/0⚠️/0❌/2✂️）。</p>
+</section>
+
+<section id="s6">
+  <h2><span class="n">06</span>诚实边界</h2>
+  <div class="boundary">
+    <p><strong>这不是生产集群版，是一个本机可复跑、证据完整的后端中间件交付包。</strong>下面每一条都是当前真实边界，不藏也不粉饰。</p>
+  </div>
+  <ul>
+    <li><b>单机演示：</b>4 个 MySQL 是 2 主 2 从的静态快照，<strong>不是 binlog 实时复制</strong>；无主从切换、无跨机房、无 K8s、无 TLS、无企业认证体系对接；所有服务只绑 127.0.0.1。</li>
+    <li><b>已知未闭环（P2 deferred，台账可查）：</b>C07 影子全量校验历史欠账（<code>/api/shadow/verify</code> diffRows 万人级，新写同步已验证 13ms≤1s，Q-020）；C22 慢 SQL S-3 仅 −3.1%（Q-016）；C23 高并发 10/20/100 并发偶发 HTTP 500，13/67,971=0.019%（Q-018，50 并发 0 错）；Q-019 duplicateSkipped 计数偶发波动（数据仍 0 重复行）。</li>
+    <li><b>安全边界：</b>Q-021 运行时依赖 CVE 已按 SOP §2.13 <strong>waived 豁免</strong>（OSV 去重 128 条、HIGH+CRITICAL 69 个唯一 ID / 23 包，Boot 3.1.12 等版本偏旧）；<strong>上线/接公网/交付第三方前必须升 Boot 4 / Spring 7 / Jackson 3 并复跑 OSV 至 CRITICAL/HIGH=0</strong>。另有 Q-022（无表 SELECT/错误文案）、Q-023（Actuator 仅回环未鉴权）、Q-024（本机 .env 演示口令，未入 Git）、Q-025（安全头/签发限流）留待生产加固。</li>
+    <li><b>压测口径：</b>本机未安装 JMeter，使用 Python 多线程脚本；<strong>未做 JMeter 第二工具交叉复核</strong>；压测与 app 同机，只有 60s 短时（10s/档），不代表长期稳定性或独立服务器性能。</li>
+    <li><b>Oracle：</b>仅规则层方言改写，不连接真实 Oracle；PL/SQL、ROWTYPE 等复杂语法保守拒绝或未覆盖。</li>
+    <li><b>无前端：</b>没有页面截图/视觉走查/浏览器兼容性结论；「看到的样子」用真实终端与报告摘录代替；README 顶部仍保留早期口径（3.2.10/56 单测/13 路径），以 09 验收与 06.5 契约为准（3.1.12 / 72 单测 / 14 路径）。</li>
+    <li><b>上线后观察：</b>上线后修复观察窗口为 10.5 推送日起 7 个自然日；本页交付时该窗口尚未开始，当前无真实生产流量与生产故障数据。10.6 简历适配与 11 工作流自迭代尚未完成，不在本页宣称范围内。</li>
+  </ul>
+</section>
+
+<footer>db-access-middleware-sharding · 工作流第 10 步交付 · 本页为单文件内联 HTML，无外网资源 · 生成于 2026-12-28</footer>
+</div>
+</body>
+</html>

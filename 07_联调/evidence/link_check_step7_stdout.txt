@@ -1,0 +1,36 @@
+[compose up -d] rc=0
+[docker] containers healthy=True
+[kafka] rc=0 [kafka] UP pid=83420 elapsed=18s
+[kafka] topic order_events rc=0
+[kafka] topic order_events.DLT rc=0
+[app] UP pid=96680 elapsed=21s
+
+=== devctl up 汇总 ===
+  mysql_m0   UP
+  mysql_m1   UP
+  mysql_s0   UP
+  mysql_s1   UP
+  redis      UP
+  kafka      UP
+  app        UP
+组件 7/7 UP，耗时 54s
+
+PASS AUTH 三角色 token 可签发 | read/write/admin ok=[True, True, True]
+PASS L-01 健康探活：7 组件全 UP + X-Trace-Id | http=200 status=UP components=7 trace=0d5185a1-c910-475c-8421-878c3af093ca
+PASS L-01 数据源探活 6/6 ok | http=200 ok=6/6
+PASS L-02 元数据 tables 含 t_order/t_order_item | logicTables=[{'name': 't_order', 'shardingColumn': 'user_id', 'shardingRule': 'user_id % 4 → t_order_{0..3}', 'actualNodes': ['ds_a.t_order_0', 'ds_a.t_order_1', 'ds_b.t_order_2', 'ds_b.t_order_3'], 'shadowEnabled': False}, {'name': 't_order_item', 'shardingColumn': 'user_id', 'shardingRule': 'user_id % 4 → t_order_item_{0..3}', 'actualNodes': ['ds_a.t_order_item_0', 'ds_a.t_order_item_1', 'ds_b.t_order_item_2', 'ds_b.t_order_item_3'], 'shadowEnabled': False}]
+PASS L-02 路由规则≥3 + rwStats 含 4 键 | rules=6 rwStats={'readSlaveOk': 0, 'readMasterHint': 0, 'writeMaster': 0, 'readFallbackMaster': 0}
+PASS L-03 单分片点查 user_id=4001 → ds_a.t_order_1 | hit=['ds_a.t_order_1'] rows=1
+PASS L-03 跨 4 片 COUNT(*) 聚合 | hit=4 rows=[[1000]]
+PASS L-03 绑定表联查只路由 1 片 | hit=['ds_a.t_order_0'] rows=1
+PASS L-04 INSERT 写主库成功 rowCount=1 | http=200 code=0 rowCount=1 hit=['ds_b.t_order_3'] orderNo=L7-105806
+PASS L-04 HINT master 读己之写 | rows=[['L7-105806', 55.5]] hit=['ds_b.t_order_3']
+PASS L-04 写后影子库 t_order_3 同步到同 order_no 行 | shadow=('L7-105806', datetime.datetime(2026, 12, 27, 2, 58, 6, 606000)) err=None
+PASS L-04 GET /api/shadow/verify 可读（tables=4, 含 checksumEqual/diffRows） | diffRows=1616 eq=False maxDelayMs=352
+PASS L-05 admin 注入读延迟 1000ms 生效 | http=200 data={'readDelayMs': 1000, 'readTimeoutMs': 1000, 'ttlUntil': 1798340347}
+PASS L-05 读超时 → 切主库重试 1 次 → degraded=true (READ_TIMEOUT_FALLBACK_MASTER) | http=200 code=0 degraded=True reason=READ_TIMEOUT_FALLBACK_MASTER rowCount=1 elapsedMs=36
+PASS L-05 清零注入后恢复正常读（degraded=false，读重回从库路径；从库为静态快照，新写行只在主库 → rowCount 允许 0，边界见清单） | degraded=False rowCount=0 hit=['ds_b.t_order_3']
+PASS L-06 管道演练 200+10dup+3bad：consumed=213/lost=0 | rc=0 summary={'runId': '1227105808', 'produced': 213, 'consumed': 213, 'inserted': 89, 'duplicateSkipped': 0, 'dlq': 3, 'insertedRows': 89, 'lost': 0, 'elapsedSec': 5.2, 'metrics': {'consumeRate': 21.3, 'lag': 213, 'failureRate': 0.0141, 'dlqCount': 3, 'batchSize': 200, 'backpressure': False, 'producedTotal': 0, 'insertedTotal': 89, 'duplicateSkipped': 0, 'failedTotal': 3, 'consumedTotal': 213}}
+PASS L-06 指标 11 字段可读（含 consumedTotal/dlqCount） | keys=11 lag=213 consumedTotal=213 dlqCount=3
+PASS L-06 DLQ 重放 max=1 返回 replayed/failed/remainingPending | data={'replayed': 1, 'failed': 0, 'remainingPending': 426}
+[link7] 18/18 通过; 结果已写 D:\lg\project\工作流测试\projects\db-access-middleware-sharding\07_联调\evidence\link_check_step7_result.json

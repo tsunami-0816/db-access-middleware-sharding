@@ -1,0 +1,3 @@
+# application-sharding.yml · 仅分片（ds_a=m0、ds_b=m1 直连，无读写分离）
+dbam:
+  mode: sharding

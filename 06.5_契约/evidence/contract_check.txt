@@ -1,0 +1,5 @@
+contract_paths=14 controller_paths=14
+in_contract_not_code=[]
+in_code_not_contract=[]
+method_mismatch=[]
+api_contract_validator check on 05_代码/backend/src rc=2 (no frontend source; 5B N/A)

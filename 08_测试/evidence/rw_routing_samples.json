@@ -1,0 +1,25 @@
+{
+  "before": {
+    "readSlaveOk": 228,
+    "readMasterHint": 27,
+    "writeMaster": 30,
+    "readFallbackMaster": 2
+  },
+  "after": {
+    "readSlaveOk": 328,
+    "readMasterHint": 37,
+    "writeMaster": 32,
+    "readFallbackMaster": 2
+  },
+  "delta": {
+    "readSlaveOk": 100,
+    "readMasterHint": 10,
+    "writeMaster": 2,
+    "readFallbackMaster": 0
+  },
+  "samples": {
+    "normalReads": 100,
+    "hintReads": 10,
+    "writes": 2
+  }
+}

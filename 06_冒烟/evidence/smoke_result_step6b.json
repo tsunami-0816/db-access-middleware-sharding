@@ -1,0 +1,138 @@
+{
+  "ts": "2026-12-26 08:43:04",
+  "baseUrl": "http://127.0.0.1:8099",
+  "passed": 26,
+  "total": 26,
+  "results": [
+    {
+      "name": "health_200_UP",
+      "ok": true,
+      "detail": "code=200 status=UP code_field=0"
+    },
+    {
+      "name": "health_has_7_components",
+      "ok": true,
+      "detail": "['mysql_m0', 'mysql_s0', 'mysql_m1', 'mysql_s1', 'redis', 'kafka', 'app']"
+    },
+    {
+      "name": "trace_header_present",
+      "ok": true,
+      "detail": "X-Trace-Id"
+    },
+    {
+      "name": "datasources_4_mysql_ok",
+      "ok": true,
+      "detail": "code=200 ok=6/6"
+    },
+    {
+      "name": "token_issue_three_roles",
+      "ok": true,
+      "detail": "read=200 write=200 admin=200"
+    },
+    {
+      "name": "token_wrong_secret_401",
+      "ok": true,
+      "detail": "code=401 body=AUTH_401_TOKEN_INVALID"
+    },
+    {
+      "name": "auth_missing_401",
+      "ok": true,
+      "detail": "code=401 body=AUTH_401_TOKEN_MISSING"
+    },
+    {
+      "name": "meta_tables_2_logic",
+      "ok": true,
+      "detail": "code=200 n=2"
+    },
+    {
+      "name": "meta_shards_4",
+      "ok": true,
+      "detail": "[250, 250, 250, 255]"
+    },
+    {
+      "name": "meta_routes_rules_rwstats",
+      "ok": true,
+      "detail": "rules=6"
+    },
+    {
+      "name": "execute_single_shard_select",
+      "ok": true,
+      "detail": "code=200 hit=['ds_a.t_order_1'] rows=1 elapsed=18"
+    },
+    {
+      "name": "execute_resp_5_fields",
+      "ok": true,
+      "detail": "['traceId', 'columns', 'rows', 'rowCount', 'elapsedMs', 'hitShards', 'limited', 'rateLimited', 'degraded']"
+    },
+    {
+      "name": "execute_cross_shard_count",
+      "ok": true,
+      "detail": "hit=['ds_a.t_order_0', 'ds_a.t_order_1', 'ds_b.t_order_2', 'ds_b.t_order_3'] rows=[[1000]]"
+    },
+    {
+      "name": "execute_write_insert",
+      "ok": true,
+      "detail": "code=200 data.code=0 rowCount=1"
+    },
+    {
+      "name": "execute_read_back_insert",
+      "ok": true,
+      "detail": "rowCount=1 hit=['ds_b.t_order_3']"
+    },
+    {
+      "name": "rbac_read_cannot_insert",
+      "ok": true,
+      "detail": "code=403 body=AUTH_403_ROLE_DENIED"
+    },
+    {
+      "name": "guard_ddl_forbidden",
+      "ok": true,
+      "detail": "code=403 body=SQL_403_DDL"
+    },
+    {
+      "name": "guard_delete_no_where",
+      "ok": true,
+      "detail": "code=403 body=SQL_403_DELETE_NO_WHERE"
+    },
+    {
+      "name": "guard_table_whitelist",
+      "ok": true,
+      "detail": "code=403 body=SQL_403_TABLE_NOT_ALLOWED"
+    },
+    {
+      "name": "dialect_translate_ok",
+      "ok": true,
+      "detail": "SELECT IFNULL(amount, 0) FROM t_order WHERE user_id = 1 LIMIT 5"
+    },
+    {
+      "name": "dialect_reject_unsupported",
+      "ok": true,
+      "detail": "code=200 body=SQL_400_DIALECT_UNSUPPORTED"
+    },
+    {
+      "name": "audit_logs_admin",
+      "ok": true,
+      "detail": "total=47"
+    },
+    {
+      "name": "audit_logs_read_forbidden",
+      "ok": true,
+      "detail": "code=403"
+    },
+    {
+      "name": "pipeline_metrics_4_keys",
+      "ok": true,
+      "detail": "['consumeRate', 'lag', 'failureRate', 'dlqCount', 'batchSize', 'backpressure']"
+    },
+    {
+      "name": "slow_sql_api",
+      "ok": true,
+      "detail": "code=200 total=9"
+    },
+    {
+      "name": "shadow_verify_api",
+      "ok": true,
+      "detail": "code=200 diffRows=1004 eq=False"
+    }
+  ]
+}

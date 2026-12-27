@@ -1,0 +1,3 @@
+﻿[app] stopped pid=30080
+[kafka] stop rc=0
+[compose stop] rc=0（数据卷保留）

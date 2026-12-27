@@ -1,0 +1,4 @@
+﻿{"total": 39, "passed": 36, "failed": 3}
+FAIL PEN-70 无 FROM 的 SELECT 系统函数/版本查询是否被白名单拦截 -> 200 0 | 若放行则属 P2 加固项：可读取数据库账号/版本等元数据（受鉴权保护）
+FAIL PEN-81 SQL 解析错误不返回堆栈/内部路径 -> 400 SQL_400_PARSE_ERROR | 错误文案可能含 JSqlParser 解析细节，需人工判定
+FAIL PEN-92 /actuator/metrics 未鉴权是否可访问 -> 200 None | 若 200 则属 P2/P3 加固：actuator 未走 /api/** AuthInterceptor，仅靠 127.0.0.1 绑定

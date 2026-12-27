@@ -1,0 +1,11 @@
+$ D:\lg\project\工作流测试\projects\db-access-middleware-sharding\scripts\pipeline_drill.py --count 200 --dup 10 --bad 3 --run-id q011105118 --total-timeout 90 --poll-interval 1.5
+rc=1 elapsed=92.1s
+--- stdout ---
+[produce_events] run_id=q011105118 计划发送 total=213（正常 200 + 重复 10 + 坏 3）
+[produce_events] 已发送 213 条到 order_events（1.6s）
+[produce_events] run_id=q011105118 produced=213
+{"runId": "q011105118", "produced": 213, "consumed": 0, "inserted": 210, "duplicateSkipped": 0, "dlq": 3, "insertedRows": 200, "lost": 213, "elapsedSec": 91.4, "metrics": {"consumeRate": 21.3, "lag": 0, "failureRate": 0.0141, "dlqCount": 3, "batchSize": 200, "backpressure": false, "producedTotal": 0, "insertedTotal": 210, "duplicateSkipped": 0, "failedTotal": 3}}
+[drill] FAIL（produced=213 consumed=0 insertedRows=200 lost=213）
+
+--- stderr ---
+

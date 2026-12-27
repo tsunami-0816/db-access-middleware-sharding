@@ -1,0 +1,6 @@
+# 证据：docker compose up（5 容器 healthy）
+# 记录时间：2026-12-26 04:5x（自动推进轮·夜间，实测后为让出内存执行 docker compose stop，容器 Exited，卷保留）
+# 命令：cd D:\lg\project\工作流测试\projects\db-access-middleware-sharding\05_代码 ; docker compose --env-file .env up -d
+# 结果：dbam-mysql-m0(3311) / dbam-mysql-m1(3312) / dbam-mysql-s0(3313) / dbam-mysql-s1(3314) / dbam-redis(6382) 全部 healthy
+# 后续：docker compose --env-file .env stop（保留数据卷）；再次起：docker compose --env-file .env start
+# 备注：起容器约 +660MB 内存，本机 16GB 当时 mem 88.5% → 起后 92.6%，为避让内存看门狗（mem>=92% 强收尾）已停。

@@ -1,0 +1,42 @@
+﻿{
+  "base": "http://127.0.0.1:8099",
+  "auth_status": 200,
+  "D30_maxRows_default_truncate": {
+    "http": 200,
+    "code": "0",
+    "rowCount": 100,
+    "rows_len": 100,
+    "limited": true,
+    "hitShards": [
+      "ds_a.t_order_0",
+      "ds_a.t_order_1",
+      "ds_b.t_order_2",
+      "ds_b.t_order_3"
+    ],
+    "errorCode": null
+  },
+  "D29_sql_timeout_guard": {
+    "http": 400,
+    "code": "SQL_400_TIMEOUT",
+    "errorCode": null,
+    "message": "读超时且主库兜底失败: Statement cancelled due to timeout or client request",
+    "elapsedMs": null
+  },
+  "D50_slow_sql_pool_wait": {
+    "http": 200,
+    "code": "0",
+    "items": 5,
+    "firstKeys": [
+      "createdAt",
+      "elapsedMs",
+      "hitShards",
+      "operator",
+      "poolWaitMs",
+      "rowCount",
+      "sqlDigest",
+      "sqlType",
+      "traceId"
+    ],
+    "firstPoolWaitMs": 0
+  }
+}

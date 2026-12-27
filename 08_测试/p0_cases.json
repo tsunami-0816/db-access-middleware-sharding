@@ -1,0 +1,571 @@
+﻿{
+    "project":  "db-access-middleware-sharding",
+    "runner":  "cd 08_测试/qa-automation \u0026\u0026 python -m pytest -m p0 -q",
+    "note":  "HTTP/JSON 接口项目，全量 P0 由 pytest 四层套件承载（L1 同时调度 72 条 Java JUnit）；每条均为实测通过节点，禁止只写不跑。",
+    "baseline_date":  "2026-12-28",
+    "cases":  [
+                  {
+                      "id":  "P0-001",
+                      "name":  "认证：三角色签发 token，缺/错 token 返回 401",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_auth_api.py::test_issue_token_for_three_roles",
+                      "assertions":  [
+                                         "read/write/admin 均返回 token",
+                                         "operator/role/expiresAt 字段齐全",
+                                         "错误 secret=401 AUTH_401_TOKEN_INVALID",
+                                         "缺 token=401 AUTH_401_TOKEN_MISSING"
+                                     ],
+                      "c_ids":  [
+                                    "C08",
+                                    "C10"
+                                ]
+                  },
+                  {
+                      "id":  "P0-002",
+                      "name":  "元数据三接口：tables/shards/routes 可用且字段齐全",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_meta_api.py::test_meta_tables_shards_routes",
+                      "assertions":  [
+                                         "logicTables 含 t_order/t_order_item",
+                                         "shards=4 且行数均由 DB 实测",
+                                         "rules\u003e=3",
+                                         "rwStats 4 项齐全"
+                                     ],
+                      "c_ids":  [
+                                    "C13"
+                                ]
+                  },
+                  {
+                      "id":  "P0-003",
+                      "name":  "单分片路由：user_id 点查仅命中 1 片且响应字段齐全",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_single_shard_select_fields_and_routing",
+                      "assertions":  [
+                                         "hitShards=[ds_a.t_order_1]",
+                                         "rowCount\u003e=1",
+                                         "traceId/columns/rows/elapsedMs/rateLimited 齐全"
+                                     ],
+                      "c_ids":  [
+                                    "C02",
+                                    "C08"
+                                ]
+                  },
+                  {
+                      "id":  "P0-004",
+                      "name":  "跨分片聚合：COUNT(*) 命中 4 片无漏片",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_cross_shard_count_hits_four_shards",
+                      "assertions":  [
+                                         "hitShards 为4张物理表",
+                                         "count\u003e=1000",
+                                         "rowCount=1"
+                                     ],
+                      "c_ids":  [
+                                    "C02"
+                                ]
+                  },
+                  {
+                      "id":  "P0-005",
+                      "name":  "绑定表联查：t_order ⨝ t_order_item 仅命中 1 片（无笛卡尔）",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_binding_join_routes_single_shard",
+                      "assertions":  [
+                                         "hitShards 长度=1",
+                                         "rowCount=1"
+                                     ],
+                      "c_ids":  [
+                                    "C03"
+                                ]
+                  },
+                  {
+                      "id":  "P0-006",
+                      "name":  "SQL 白名单守卫：DDL/无WHERE/无LIMIT SELECT*/非白名单/多语句/解析失败 100% 拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_guard_white_list_rejections",
+                      "assertions":  [
+                                         "7 条违规全部返回明确错误码",
+                                         "0 条放行"
+                                     ],
+                      "c_ids":  [
+                                    "C09"
+                                ]
+                  },
+                  {
+                      "id":  "P0-007",
+                      "name":  "RBAC 权限矩阵：read/write/admin 越权拦截与允许项全部符合预期",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_rbac_api.py::test_rbac_matrix_access_control",
+                      "assertions":  [
+                                         "read 写/审计/注入全部403",
+                                         "write 审计/注入403",
+                                         "admin 全部可用",
+                                         "矩阵覆盖\u003e=18格"
+                                     ],
+                      "c_ids":  [
+                                    "C10"
+                                ]
+                  },
+                  {
+                      "id":  "P0-008",
+                      "name":  "审计日志：必填字段齐全、SQL 摘要脱敏、可按 operator 查询",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_observability_api.py::test_audit_fields_and_digest_masking",
+                      "assertions":  [
+                                         "operator/role/sqlType/sqlDigest/hitShards/elapsedMs/rowCount/status 齐全",
+                                         "sqlDigest 不含字面量 4001",
+                                         "status=OK"
+                                     ],
+                      "c_ids":  [
+                                    "C11"
+                                ]
+                  },
+                  {
+                      "id":  "P0-009",
+                      "name":  "Redis 令牌桶限流：阈值内 0 误伤、超阈值返回 429 且写审计",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_observability_api.py::test_rate_limit_zero_false_positive_then_429",
+                      "assertions":  [
+                                         "阈值内10并发全200",
+                                         "洪峰下合法请求触发429 RATE_429",
+                                         "无5xx",
+                                         "审计 status=RATE_LIMITED"
+                                     ],
+                      "c_ids":  [
+                                    "C12"
+                                ]
+                  },
+                  {
+                      "id":  "P0-010",
+                      "name":  "读超时注入兜底：模拟从库超时后自动回退主库并标记 degraded",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_observability_api.py::test_read_timeout_injection_falls_back_to_master",
+                      "assertions":  [
+                                         "degraded=true 且 rowCount\u003e=1",
+                                         "清除注入后 degraded=false",
+                                         "审计记录 degraded=true"
+                                     ],
+                      "c_ids":  [
+                                    "C06"
+                                ]
+                  },
+                  {
+                      "id":  "P0-011",
+                      "name":  "跨库方言：5 条规则转换正确、4 类不可安全转换明确拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_dialect_api.py::test_dialect_five_rule_translations",
+                      "assertions":  [
+                                         "ROWNUM/NVL/DATE/CONCAT/SYSDATE 5/5 改写正确",
+                                         "不可转换 4/4 返回 SQL_400_DIALECT_UNSUPPORTED"
+                                     ],
+                      "c_ids":  [
+                                    "C14",
+                                    "C15"
+                                ]
+                  },
+                  {
+                      "id":  "P0-012",
+                      "name":  "读写分离路由：100 次读落从库、10 次 HINT 强制主、写落主路由",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_rw_routing_api.py::test_rw_routing_100_reads_10_hints_and_write",
+                      "assertions":  [
+                                         "readSlaveOk 增量\u003e=100",
+                                         "readMasterHint 增量\u003e=10",
+                                         "writeMaster 增量\u003e=1",
+                                         "0 错路由"
+                                     ],
+                      "c_ids":  [
+                                    "C05"
+                                ]
+                  },
+                  {
+                      "id":  "P0-013",
+                      "name":  "MySQL 四实例与四张分片表初始化成功、数据分布偏差 \u003c=5%",
+                      "layer":  "L3",
+                      "test_node":  "testcases/l3_integration/test_middleware_integration.py::test_mysql_four_instances_tables_and_balanced_shards",
+                      "assertions":  [
+                                         "4 实例 SELECT 1 全通",
+                                         "主从分片表/绑定表齐全",
+                                         "shadow_db 8表",
+                                         "分片偏差\u003c=5%"
+                                     ],
+                      "c_ids":  [
+                                    "C01",
+                                    "C04"
+                                ]
+                  },
+                  {
+                      "id":  "P0-014",
+                      "name":  "Kafka 小批：20 正常 + 2 重复 + 1 坏事件，幂等落库 20 行、坏事件进 DLQ",
+                      "layer":  "L3",
+                      "test_node":  "testcases/l3_integration/test_middleware_integration.py::test_kafka_small_batch_dedup_dlq_and_metrics",
+                      "assertions":  [
+                                         "DB 精确 20 行（重复 2 条跳过）",
+                                         "dlqCount 增加\u003e=1",
+                                         "消费后 lag=0"
+                                     ],
+                      "c_ids":  [
+                                    "C16",
+                                    "C17",
+                                    "C19",
+                                    "C20"
+                                ]
+                  },
+                  {
+                      "id":  "P0-015",
+                      "name":  "影子库同步：新写 1 行同步延迟 \u003c=1s，删除后影子库同步清除",
+                      "layer":  "L3",
+                      "test_node":  "testcases/l3_integration/test_middleware_integration.py::test_shadow_new_write_synced_within_1s_and_deleted",
+                      "assertions":  [
+                                         "shadow_row 存在",
+                                         "delayUs\u003c=1000000",
+                                         "删除后 shadow_row 为空"
+                                     ],
+                      "c_ids":  [
+                                    "C07"
+                                ]
+                  },
+                  {
+                      "id":  "P0-016",
+                      "name":  "死信重放闭环：有效 PENDING 死信 REPLAYED 后原事件恢复落库，remainingPending 减少",
+                      "layer":  "L3",
+                      "test_node":  "testcases/l3_integration/test_middleware_integration.py::test_dlq_replay_valid_event_roundtrip",
+                      "assertions":  [
+                                         "replayed=1 failed=0",
+                                         "remainingPending=0",
+                                         "主库出现该 event_id 1 行",
+                                         "t_dlq status=REPLAYED"
+                                     ],
+                      "c_ids":  [
+                                    "C19"
+                                ]
+                  },
+                  {
+                      "id":  "P0-017",
+                      "name":  "端到端主链路：写→HINT 主读→跨片计数+1→更新→审计→清理恢复",
+                      "layer":  "L4",
+                      "test_node":  "testcases/l4_e2e/test_main_flow_e2e.py::test_end_to_end_order_lifecycle_with_audit_and_shadow",
+                      "assertions":  [
+                                         "INSERT/UPDATE 均 200 且命中 t_order_2",
+                                         "HINT 主读看到最新状态",
+                                         "跨片计数 before+1→after恢复",
+                                         "审计含 INSERT/UPDATE 且全 OK",
+                                         "影子库同步并在清理后不存在"
+                                     ],
+                      "c_ids":  [
+                                    "C02",
+                                    "C05",
+                                    "C07",
+                                    "C11"
+                                ]
+                  },
+                  {
+                      "id":  "P0-018",
+                      "name":  "L1 工程基线：Java JUnit 72 条全绿（含方言 31 条），pytest 四层收集可通过",
+                      "layer":  "L1",
+                      "test_node":  "testcases/l1_unit/test_java_unit_suite.py::test_java_unit_suite_all_green",
+                      "assertions":  [
+                                         "mvn -o -B test rc=0",
+                                         "tests\u003e=40 failures=0 errors=0 skipped=0",
+                                         "DialectAdapterTest\u003e=20"
+                                     ],
+                      "c_ids":  [
+                                    "C24"
+                                ]
+                  },
+                  {
+                      "id":  "P0-019",
+                      "name":  "白名单：DROP TABLE DDL 拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_guard_white_list_rejections[DROP TABLE t_order-admin-403-SQL_403_DDL]",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C09"
+                                ]
+                  },
+                  {
+                      "id":  "P0-020",
+                      "name":  "白名单：无 WHERE DELETE 拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_guard_white_list_rejections[DELETE FROM t_order-admin-403-SQL_403_DELETE_NO_WHERE]",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C09"
+                                ]
+                  },
+                  {
+                      "id":  "P0-021",
+                      "name":  "白名单：无 WHERE UPDATE 拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_guard_white_list_rejections[UPDATE t_order SET status = X-admin-403-SQL_403_UPDATE_NO_WHERE]",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C09"
+                                ]
+                  },
+                  {
+                      "id":  "P0-022",
+                      "name":  "白名单：SELECT * 超行数上限拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_guard_white_list_rejections[SELECT * FROM t_order WHERE user_id = 4001-admin-403-SQL_403_ROW_LIMIT]",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C09"
+                                ]
+                  },
+                  {
+                      "id":  "P0-023",
+                      "name":  "白名单：非白名单表访问拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_guard_white_list_rejections[SELECT id FROM t_sql_audit WHERE id = 1 LIMIT 1-admin-403-SQL_403_TABLE_NOT_ALLOWED]",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C09"
+                                ]
+                  },
+                  {
+                      "id":  "P0-024",
+                      "name":  "白名单：多语句注入拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_guard_white_list_rejections[SELECT id FROM t_order WHERE user_id = 4001 LIMIT 1; DROP TABLE t_order-admin-400-SQL_400_MULTI_STATEMENT]",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C09"
+                                ]
+                  },
+                  {
+                      "id":  "P0-025",
+                      "name":  "白名单：语法解析失败拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_guard_white_list_rejections[SELEC FROM t_order-admin-400-SQL_400_PARSE_ERROR]",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C09"
+                                ]
+                  },
+                  {
+                      "id":  "P0-026",
+                      "name":  "方言：CONNECT BY 拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_dialect_api.py::test_dialect_unsupported_rejected[CONNECT_BY]",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C15"
+                                ]
+                  },
+                  {
+                      "id":  "P0-027",
+                      "name":  "方言：PIVOT 拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_dialect_api.py::test_dialect_unsupported_rejected[PIVOT]",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C15"
+                                ]
+                  },
+                  {
+                      "id":  "P0-028",
+                      "name":  "方言：外连接 (+) 拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_dialect_api.py::test_dialect_unsupported_rejected[OUTER_JOIN_PLUS]",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C15"
+                                ]
+                  },
+                  {
+                      "id":  "P0-029",
+                      "name":  "方言：REGEXP_LIKE 拒绝",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_dialect_api.py::test_dialect_unsupported_rejected[REGEXP_LIKE]",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C15"
+                                ]
+                  },
+                  {
+                      "id":  "P0-030",
+                      "name":  "认证：read 角色签发 token",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_auth_api.py::test_issue_token_for_three_roles",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C08",
+                                    "C10"
+                                ]
+                  },
+                  {
+                      "id":  "P0-031",
+                      "name":  "认证：write 角色签发 token",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_auth_api.py::test_issue_token_for_three_roles",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C08",
+                                    "C10"
+                                ]
+                  },
+                  {
+                      "id":  "P0-032",
+                      "name":  "认证：admin 角色签发 token",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_auth_api.py::test_issue_token_for_three_roles",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C08",
+                                    "C10"
+                                ]
+                  },
+                  {
+                      "id":  "P0-033",
+                      "name":  "认证：错误 secret 401",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_auth_api.py::test_wrong_secret_rejected",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C08",
+                                    "C10"
+                                ]
+                  },
+                  {
+                      "id":  "P0-034",
+                      "name":  "认证：缺 token/坏 token 401",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_auth_api.py::test_missing_and_invalid_token_rejected",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C08",
+                                    "C10"
+                                ]
+                  },
+                  {
+                      "id":  "P0-035",
+                      "name":  "方言：ROWNUM→LIMIT",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_dialect_api.py::test_dialect_five_rule_translations",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C14"
+                                ]
+                  },
+                  {
+                      "id":  "P0-036",
+                      "name":  "方言：NVL→IFNULL",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_dialect_api.py::test_dialect_five_rule_translations",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C14"
+                                ]
+                  },
+                  {
+                      "id":  "P0-037",
+                      "name":  "方言：SYSDATE→NOW()",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_dialect_api.py::test_dialect_five_rule_translations",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C14"
+                                ]
+                  },
+                  {
+                      "id":  "P0-038",
+                      "name":  "方言：||→CONCAT",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_dialect_api.py::test_dialect_five_rule_translations",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C14"
+                                ]
+                  },
+                  {
+                      "id":  "P0-039",
+                      "name":  "方言：DATE/TIMESTAMP 精度",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_dialect_api.py::test_dialect_five_rule_translations",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C14"
+                                ]
+                  },
+                  {
+                      "id":  "P0-040",
+                      "name":  "SQL 执行：Oracle 方言入口 E2E",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_oracle_dialect_execute_end_to_end",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C08",
+                                    "C14"
+                                ]
+                  },
+                  {
+                      "id":  "P0-041",
+                      "name":  "SQL 执行：写读更新删除回环",
+                      "layer":  "L2",
+                      "test_node":  "testcases/l2_api/test_sql_guard_api.py::test_write_insert_readback_update_delete",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C02",
+                                    "C11"
+                                ]
+                  },
+                  {
+                      "id":  "P0-042",
+                      "name":  "管道：DLQ 合法事件重放闭环",
+                      "layer":  "L3",
+                      "test_node":  "testcases/l3_integration/test_middleware_integration.py::test_dlq_replay_valid_event_roundtrip",
+                      "assertions":  [
+                                         "执行通过并校验业务字段/状态（详见 testcases 对应断言）"
+                                     ],
+                      "c_ids":  [
+                                    "C19"
+                                ]
+                  }
+              ]
+}

@@ -1,0 +1,778 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "DB Access Middleware (db-access-middleware-sharding) API",
+    "version": "1.0.0",
+    "description": "数据库访问中间件 HTTP 契约。与架构文档 §5.3 同源：13 个契约路径 + 补充的 `/api/health/datasources`。\n统一响应外壳：`{code, message, data, traceId}`；`code=\"0\"` 为成功，其余见 ErrorCode（18 码）。\n鉴权：`Authorization: Bearer <token>`（`POST /api/auth/token` 签发，HMAC-SHA256）。\n统一响应头：`X-Trace-Id`（请求未带则服务端生成并回写）。\n"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8099"
+    }
+  ],
+  "tags": [
+    {
+      "name": "auth"
+    },
+    {
+      "name": "sql"
+    },
+    {
+      "name": "meta"
+    },
+    {
+      "name": "audit"
+    },
+    {
+      "name": "dialect"
+    },
+    {
+      "name": "admin"
+    },
+    {
+      "name": "shadow"
+    },
+    {
+      "name": "pipeline"
+    },
+    {
+      "name": "slow-sql"
+    },
+    {
+      "name": "health"
+    }
+  ],
+  "paths": {
+    "/api/auth/token": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "演示签发 token（仅 127.0.0.1 / ::1 可调）",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "operator",
+                  "role",
+                  "secret"
+                ],
+                "properties": {
+                  "operator": {
+                    "type": "string",
+                    "example": "alice"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "read",
+                      "write",
+                      "admin"
+                    ],
+                    "example": "admin"
+                  },
+                  "secret": {
+                    "type": "string",
+                    "example": "dbam_token_secret_2026_local"
+                  },
+                  "ttlSec": {
+                    "type": "integer",
+                    "minimum": 60,
+                    "maximum": 86400,
+                    "default": 3600
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "签发成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "example": {
+                  "code": "0",
+                  "message": "OK",
+                  "data": {
+                    "token": "v1.xxx.yyy",
+                    "operator": "alice",
+                    "role": "admin",
+                    "expiresAt": 1790000000
+                  },
+                  "traceId": "3f2c..."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "secret 错误（AUTH_401_TOKEN_INVALID）"
+          },
+          "403": {
+            "description": "非本机来源（AUTH_403_ROLE_DENIED）"
+          },
+          "400": {
+            "description": "role 非三值 / 参数缺失（SQL_400_BAD_REQUEST）"
+          }
+        }
+      }
+    },
+    "/api/sql/execute": {
+      "post": {
+        "tags": [
+          "sql"
+        ],
+        "summary": "SQL 执行主入口（L3 全链路：TraceId → 鉴权 → 令牌桶 → 方言 → 解析 → 白名单 → RBAC → 执行 → 影子同步 → 审计 → 慢 SQL）",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqlExecuteRequest"
+              },
+              "example": {
+                "sql": "SELECT id, order_no, amount FROM t_order WHERE user_id = ? LIMIT 5",
+                "params": [
+                  4001
+                ],
+                "timeoutMs": 3000,
+                "maxRows": 100
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "执行成功（含 degraded 兜底成功）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqlExecuteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "SQL_400_BAD_REQUEST / SQL_400_PARSE_ERROR / SQL_400_MULTI_STATEMENT / SQL_400_TIMEOUT / SQL_400_DIALECT_UNSUPPORTED"
+          },
+          "401": {
+            "description": "AUTH_401_TOKEN_MISSING / INVALID / EXPIRED"
+          },
+          "403": {
+            "description": "AUTH_403_ROLE_DENIED / SQL_403_DDL / SQL_403_DELETE_NO_WHERE / SQL_403_UPDATE_NO_WHERE / SQL_403_ROW_LIMIT / SQL_403_TABLE_NOT_ALLOWED"
+          },
+          "429": {
+            "description": "RATE_429（令牌桶耗尽；data 含 rateLimited=true）"
+          },
+          "500": {
+            "description": "SQL_500_EXEC / SYS_500"
+          }
+        }
+      }
+    },
+    "/api/meta/tables": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "逻辑表清单（t_order / t_order_item 及分片节点）",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Ok"
+          },
+          "401": {
+            "description": "未认证"
+          },
+          "403": {
+            "description": "角色不足（需 read 及以上）"
+          }
+        }
+      }
+    },
+    "/api/meta/shards": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "各分片节点行数 / 实例探活（从库不可用时 rows=null）",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Ok"
+          }
+        }
+      }
+    },
+    "/api/meta/routes": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "路由规则 + 实时计数 rwStats（readSlaveOk / readMasterHint / writeMaster / readFallbackMaster）",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Ok"
+          }
+        }
+      }
+    },
+    "/api/audit/logs": {
+      "get": {
+        "tags": [
+          "audit"
+        ],
+        "summary": "SQL 审计日志分页（仅 admin）",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "operator",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OK",
+                "DENIED",
+                "TIMEOUT",
+                "ERROR",
+                "RATE_LIMITED"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Ok"
+          },
+          "403": {
+            "description": "非 admin"
+          }
+        }
+      }
+    },
+    "/api/dialect/translate": {
+      "post": {
+        "tags": [
+          "dialect"
+        ],
+        "summary": "Oracle → MySQL 方言转换（不执行）",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "sql"
+                ],
+                "properties": {
+                  "sql": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "sql": "SELECT NVL(amount, 0) FROM t_order WHERE user_id = 1 AND ROWNUM <= 5"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "转换成功 unsupported=false；无法转换时 code=SQL_400_DIALECT_UNSUPPORTED 且 data.unsupported=true、translated=null、reasons[]（HTTP 仍 200）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/inject/delay": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "从库延迟 / 读超时注入开关（写 Redis dbam:inject:*，TTL 300s；仅 admin）",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "readDelayMs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "读路径 sleep 毫秒"
+                  },
+                  "readTimeoutMs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "读路径模拟超时毫秒"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Ok"
+          },
+          "403": {
+            "description": "非 admin"
+          },
+          "400": {
+            "description": "两个字段都缺或为负"
+          }
+        }
+      }
+    },
+    "/api/shadow/verify": {
+      "get": {
+        "tags": [
+          "shadow"
+        ],
+        "summary": "影子库一致性校验（逐片 COUNT + CRC32 checksum + maxDelayMs；admin）",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "校验结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "example": {
+                  "code": "0",
+                  "message": "OK",
+                  "data": {
+                    "tables": 4,
+                    "diffRows": 0,
+                    "checksumEqual": true,
+                    "maxDelayMs": 12,
+                    "details": []
+                  },
+                  "traceId": "3f2c..."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "非 admin"
+          }
+        }
+      }
+    },
+    "/api/pipeline/metrics": {
+      "get": {
+        "tags": [
+          "pipeline"
+        ],
+        "summary": "数据管道指标（consumeRate / lag / failureRate / dlqCount / batchSize / backpressure / totals；admin）",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "指标",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                },
+                "example": {
+                  "code": "0",
+                  "message": "OK",
+                  "data": {
+                    "consumeRate": 0.0,
+                    "lag": 0,
+                    "failureRate": 0.0,
+                    "dlqCount": 0,
+                    "batchSize": 200,
+                    "backpressure": false,
+                    "producedTotal": 0,
+                    "insertedTotal": 0,
+                    "duplicateSkipped": 0,
+                    "failedTotal": 0
+                  },
+                  "traceId": "3f2c..."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "非 admin"
+          }
+        }
+      }
+    },
+    "/api/pipeline/dlq/replay": {
+      "post": {
+        "tags": [
+          "pipeline"
+        ],
+        "summary": "死信重放（t_dlq PENDING → 重发 order_events → status=REPLAYED；admin）",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "max": {
+                    "type": "integer",
+                    "default": 100,
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "0 或缺省时取默认；超过 500 截到 500"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{replayed, failed, remainingPending}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "非 admin"
+          }
+        }
+      }
+    },
+    "/api/slow-sql": {
+      "get": {
+        "tags": [
+          "slow-sql"
+        ],
+        "summary": "慢 SQL 列表（elapsed_ms > minMs 分页；admin）",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "minMs",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 100
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Ok"
+          },
+          "403": {
+            "description": "非 admin"
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "聚合健康（公开，无需 token）",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "data{status: UP|DEGRADED, components:{mysql_m0,mysql_s0,mysql_m1,mysql_s1,redis,kafka,app}, appUptimeSec}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health/datasources": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "各数据源/中间件探活明细（公开；补充路径，返回 List[{name, role, port, ok, latencyMs}]）",
+        "security": [],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Ok"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "`POST /api/auth/token` 签发：v1.<base64url(operator|role|exp)>.<hex hmac-sha256>"
+      }
+    },
+    "responses": {
+      "Ok": {
+        "description": "成功",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiResponse"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ApiResponse": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "traceId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "0",
+            "description": "0 成功；其余为错误码（18 码）"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {},
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
+      "SqlExecuteRequest": {
+        "type": "object",
+        "required": [
+          "sql"
+        ],
+        "properties": {
+          "sql": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "params": {
+            "type": "array",
+            "items": {},
+            "description": "绑定参数（数字/字符串/布尔/null），数量须与占位符一致"
+          },
+          "schema": {
+            "type": "string",
+            "description": "可选逻辑库名（保留字段）"
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "default": 3000,
+            "description": "上限 5000，超过截到 5000；≤0 用默认"
+          },
+          "maxRows": {
+            "type": "integer",
+            "default": 100,
+            "description": "上限 500，超过返回 SQL_403_ROW_LIMIT"
+          },
+          "dialect": {
+            "type": "string",
+            "enum": [
+              "mysql",
+              "oracle"
+            ],
+            "default": "mysql"
+          }
+        }
+      },
+      "SqlExecuteResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "traceId": {
+                "type": "string"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {}
+                }
+              },
+              "rowCount": {
+                "type": "integer"
+              },
+              "elapsedMs": {
+                "type": "integer"
+              },
+              "hitShards": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "example": [
+                  "ds_a.t_order_1"
+                ]
+              },
+              "limited": {
+                "type": "boolean"
+              },
+              "rateLimited": {
+                "type": "boolean"
+              },
+              "degraded": {
+                "type": "boolean"
+              },
+              "degradedReason": {
+                "type": "string",
+                "example": "READ_TIMEOUT_FALLBACK_MASTER"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

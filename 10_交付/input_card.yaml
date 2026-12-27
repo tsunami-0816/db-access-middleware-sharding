@@ -1,0 +1,33 @@
+step: "10"
+project: db-access-middleware-sharding
+updated_at: 2026-12-28 06:51
+sources:
+  - 01_项目基线说明书.md
+  - 09_验收/最终验收清单与报告.md
+  - _问题台账.md
+  - _失败日志.md
+  - _设计实施映射表.md
+  - _项目状态.md
+  - 05_代码/README.md
+  - 08.5_安全扫描/docs/安全扫描报告.md
+  - 07_联调/数据重置记录.md
+  - 10_交付/evidence/env_cleanup_step10.txt
+outputs:
+  - 10_交付/交付复盘.md
+  - 10_交付/交付包与上线方案.md
+  - 10_交付/成果展示.html
+acceptance_ref: 09_验收/最终验收清单与报告.md
+ledger_ref: _问题台账.md
+mapping_ref: _设计实施映射表.md
+failure_log_ref: _失败日志.md
+status_ref: _项目状态.md
+env_cleanup:
+  devctl_down: true
+  app_pid_stopped: 143644
+  kafka_stopped: true
+  containers_stopped: [dbam-mysql-m0, dbam-mysql-m1, dbam-mysql-s0, dbam-mysql-s1, dbam-redis]
+  containers_removed: []
+  volumes_deleted: []
+  ports_released: [8099, 3311, 3312, 3313, 3314, 6382, 9092, 9093]
+  reclaimed_mb: 235.2
+  cleanup_evidence: 10_交付/evidence/env_cleanup_step10.txt

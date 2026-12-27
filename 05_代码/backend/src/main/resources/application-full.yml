@@ -1,0 +1,3 @@
+# application-full.yml · 分片 + 读写分离（ds_a: m0 写 / s0 读；ds_b: m1 写 / s1 读） (D-03 / D-09)
+dbam:
+  mode: full

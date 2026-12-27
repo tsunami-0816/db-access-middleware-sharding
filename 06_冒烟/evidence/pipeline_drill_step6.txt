@@ -1,0 +1,8 @@
+﻿[produce_events] run_id=1226084444 计划发送 total=213（正常 200 + 重复 10 + 坏 3）
+[produce_events] 发送失败 rc=255: The input line is too long.
+
+The syntax of the command is incorrect.
+
+
+[produce_events] failed
+

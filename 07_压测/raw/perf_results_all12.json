@@ -1,0 +1,411 @@
+{
+  "meta": {
+    "baseUrl": "http://127.0.0.1:8099",
+    "levels": [
+      10,
+      20,
+      50,
+      100
+    ],
+    "scenarios": [
+      "single_shard",
+      "cross_shard_count",
+      "binding_join"
+    ],
+    "durationSec": 10.0,
+    "tool": "python-threading（本机未安装 JMeter，降级）",
+    "generatedAt": "2026-12-28 02:33:59"
+  },
+  "results": [
+    {
+      "scenario": "single_shard",
+      "concurrency": 10,
+      "duration_sec": 10.03,
+      "total": 4913,
+      "success": 4907,
+      "rateLimited": 0,
+      "otherErrors": 6,
+      "qps_total": 489.96,
+      "qps_success": 489.37,
+      "errorRate": 0.0012,
+      "statusDist": {
+        "200": 4907,
+        "500": 6
+      },
+      "latencyMsSuccess": {
+        "count": 4907,
+        "p50": 19.73,
+        "p95": 27.36,
+        "p99": 33.74,
+        "max": 54.39,
+        "avg": 20.32
+      },
+      "latencyMsAll": {
+        "count": 4913,
+        "p50": 19.73,
+        "p95": 27.38,
+        "p99": 33.73,
+        "max": 54.39,
+        "avg": 20.32
+      },
+      "startedAt": "2026-12-28 02:32:08"
+    },
+    {
+      "scenario": "cross_shard_count",
+      "concurrency": 10,
+      "duration_sec": 10.02,
+      "total": 5055,
+      "success": 5055,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "qps_total": 504.7,
+      "qps_success": 504.7,
+      "errorRate": 0.0,
+      "statusDist": {
+        "200": 5055
+      },
+      "latencyMsSuccess": {
+        "count": 5055,
+        "p50": 19.26,
+        "p95": 26.31,
+        "p99": 30.66,
+        "max": 42.94,
+        "avg": 19.75
+      },
+      "latencyMsAll": {
+        "count": 5055,
+        "p50": 19.26,
+        "p95": 26.31,
+        "p99": 30.66,
+        "max": 42.94,
+        "avg": 19.75
+      },
+      "startedAt": "2026-12-28 02:32:18"
+    },
+    {
+      "scenario": "binding_join",
+      "concurrency": 10,
+      "duration_sec": 10.01,
+      "total": 5488,
+      "success": 5486,
+      "rateLimited": 0,
+      "otherErrors": 2,
+      "qps_total": 548.3,
+      "qps_success": 548.1,
+      "errorRate": 0.0004,
+      "statusDist": {
+        "200": 5486,
+        "500": 2
+      },
+      "latencyMsSuccess": {
+        "count": 5486,
+        "p50": 17.71,
+        "p95": 24.27,
+        "p99": 27.38,
+        "max": 40.27,
+        "avg": 18.18
+      },
+      "latencyMsAll": {
+        "count": 5488,
+        "p50": 17.71,
+        "p95": 24.27,
+        "p99": 27.38,
+        "max": 40.27,
+        "avg": 18.18
+      },
+      "startedAt": "2026-12-28 02:32:28"
+    },
+    {
+      "scenario": "single_shard",
+      "concurrency": 20,
+      "duration_sec": 10.03,
+      "total": 6070,
+      "success": 6069,
+      "rateLimited": 0,
+      "otherErrors": 1,
+      "qps_total": 605.45,
+      "qps_success": 605.35,
+      "errorRate": 0.0002,
+      "statusDist": {
+        "200": 6069,
+        "500": 1
+      },
+      "latencyMsSuccess": {
+        "count": 6069,
+        "p50": 32.05,
+        "p95": 47.41,
+        "p99": 55.52,
+        "max": 71.54,
+        "avg": 32.94
+      },
+      "latencyMsAll": {
+        "count": 6070,
+        "p50": 32.05,
+        "p95": 47.42,
+        "p99": 55.52,
+        "max": 71.54,
+        "avg": 32.94
+      },
+      "startedAt": "2026-12-28 02:32:38"
+    },
+    {
+      "scenario": "cross_shard_count",
+      "concurrency": 20,
+      "duration_sec": 10.04,
+      "total": 5852,
+      "success": 5852,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "qps_total": 582.82,
+      "qps_success": 582.82,
+      "errorRate": 0.0,
+      "statusDist": {
+        "200": 5852
+      },
+      "latencyMsSuccess": {
+        "count": 5852,
+        "p50": 33.25,
+        "p95": 48.75,
+        "p99": 56.41,
+        "max": 75.59,
+        "avg": 34.2
+      },
+      "latencyMsAll": {
+        "count": 5852,
+        "p50": 33.25,
+        "p95": 48.75,
+        "p99": 56.41,
+        "max": 75.59,
+        "avg": 34.2
+      },
+      "startedAt": "2026-12-28 02:32:48"
+    },
+    {
+      "scenario": "binding_join",
+      "concurrency": 20,
+      "duration_sec": 10.03,
+      "total": 6013,
+      "success": 6012,
+      "rateLimited": 0,
+      "otherErrors": 1,
+      "qps_total": 599.55,
+      "qps_success": 599.45,
+      "errorRate": 0.0002,
+      "statusDist": {
+        "200": 6012,
+        "500": 1
+      },
+      "latencyMsSuccess": {
+        "count": 6012,
+        "p50": 32.29,
+        "p95": 47.79,
+        "p99": 55.3,
+        "max": 78.35,
+        "avg": 33.25
+      },
+      "latencyMsAll": {
+        "count": 6013,
+        "p50": 32.29,
+        "p95": 47.79,
+        "p99": 55.3,
+        "max": 78.35,
+        "avg": 33.25
+      },
+      "startedAt": "2026-12-28 02:32:59"
+    },
+    {
+      "scenario": "single_shard",
+      "concurrency": 50,
+      "duration_sec": 10.07,
+      "total": 6112,
+      "success": 6112,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "qps_total": 606.81,
+      "qps_success": 606.81,
+      "errorRate": 0.0,
+      "statusDist": {
+        "200": 6112
+      },
+      "latencyMsSuccess": {
+        "count": 6112,
+        "p50": 79.22,
+        "p95": 121.94,
+        "p99": 148.11,
+        "max": 238.58,
+        "avg": 82.01
+      },
+      "latencyMsAll": {
+        "count": 6112,
+        "p50": 79.22,
+        "p95": 121.94,
+        "p99": 148.11,
+        "max": 238.58,
+        "avg": 82.01
+      },
+      "startedAt": "2026-12-28 02:33:09"
+    },
+    {
+      "scenario": "cross_shard_count",
+      "concurrency": 50,
+      "duration_sec": 10.07,
+      "total": 5910,
+      "success": 5910,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "qps_total": 586.61,
+      "qps_success": 586.61,
+      "errorRate": 0.0,
+      "statusDist": {
+        "200": 5910
+      },
+      "latencyMsSuccess": {
+        "count": 5910,
+        "p50": 81.93,
+        "p95": 126.65,
+        "p99": 149.6,
+        "max": 220.51,
+        "avg": 84.84
+      },
+      "latencyMsAll": {
+        "count": 5910,
+        "p50": 81.93,
+        "p95": 126.65,
+        "p99": 149.6,
+        "max": 220.51,
+        "avg": 84.84
+      },
+      "startedAt": "2026-12-28 02:33:19"
+    },
+    {
+      "scenario": "binding_join",
+      "concurrency": 50,
+      "duration_sec": 10.08,
+      "total": 6098,
+      "success": 6098,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "qps_total": 605.18,
+      "qps_success": 605.18,
+      "errorRate": 0.0,
+      "statusDist": {
+        "200": 6098
+      },
+      "latencyMsSuccess": {
+        "count": 6098,
+        "p50": 79.43,
+        "p95": 122.07,
+        "p99": 145.08,
+        "max": 191.89,
+        "avg": 82.19
+      },
+      "latencyMsAll": {
+        "count": 6098,
+        "p50": 79.43,
+        "p95": 122.07,
+        "p99": 145.08,
+        "max": 191.89,
+        "avg": 82.19
+      },
+      "startedAt": "2026-12-28 02:33:29"
+    },
+    {
+      "scenario": "single_shard",
+      "concurrency": 100,
+      "duration_sec": 10.14,
+      "total": 6142,
+      "success": 6140,
+      "rateLimited": 0,
+      "otherErrors": 2,
+      "qps_total": 605.72,
+      "qps_success": 605.52,
+      "errorRate": 0.0003,
+      "statusDist": {
+        "200": 6140,
+        "500": 2
+      },
+      "latencyMsSuccess": {
+        "count": 6140,
+        "p50": 158.8,
+        "p95": 250.39,
+        "p99": 302.06,
+        "max": 408.15,
+        "avg": 163.74
+      },
+      "latencyMsAll": {
+        "count": 6142,
+        "p50": 158.83,
+        "p95": 250.38,
+        "p99": 302.06,
+        "max": 408.15,
+        "avg": 163.74
+      },
+      "startedAt": "2026-12-28 02:33:39"
+    },
+    {
+      "scenario": "cross_shard_count",
+      "concurrency": 100,
+      "duration_sec": 10.15,
+      "total": 5642,
+      "success": 5642,
+      "rateLimited": 0,
+      "otherErrors": 0,
+      "qps_total": 555.82,
+      "qps_success": 555.82,
+      "errorRate": 0.0,
+      "statusDist": {
+        "200": 5642
+      },
+      "latencyMsSuccess": {
+        "count": 5642,
+        "p50": 170.84,
+        "p95": 284.09,
+        "p99": 339.61,
+        "max": 515.62,
+        "avg": 178.25
+      },
+      "latencyMsAll": {
+        "count": 5642,
+        "p50": 170.84,
+        "p95": 284.09,
+        "p99": 339.61,
+        "max": 515.62,
+        "avg": 178.25
+      },
+      "startedAt": "2026-12-28 02:33:49"
+    },
+    {
+      "scenario": "binding_join",
+      "concurrency": 100,
+      "duration_sec": 10.16,
+      "total": 5676,
+      "success": 5675,
+      "rateLimited": 0,
+      "otherErrors": 1,
+      "qps_total": 558.4,
+      "qps_success": 558.3,
+      "errorRate": 0.0002,
+      "statusDist": {
+        "200": 5675,
+        "500": 1
+      },
+      "latencyMsSuccess": {
+        "count": 5675,
+        "p50": 169.71,
+        "p95": 283.43,
+        "p99": 334.09,
+        "max": 450.02,
+        "avg": 177.27
+      },
+      "latencyMsAll": {
+        "count": 5676,
+        "p50": 169.67,
+        "p95": 283.42,
+        "p99": 334.06,
+        "max": 450.02,
+        "avg": 177.27
+      },
+      "startedAt": "2026-12-28 02:33:59"
+    }
+  ]
+}

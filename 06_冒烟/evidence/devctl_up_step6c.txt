@@ -1,0 +1,16 @@
+﻿[compose up -d] rc=0
+[docker] containers healthy=True
+[kafka] rc=0 [kafka] UP pid=55224 elapsed=18s
+[kafka] topic order_events rc=0
+[kafka] topic order_events.DLT rc=0
+[app] UP pid=43476 elapsed=14s
+
+=== devctl up 汇总 ===
+  mysql_m0   UP
+  mysql_m1   UP
+  mysql_s0   UP
+  mysql_s1   UP
+  redis      UP
+  kafka      UP
+  app        UP
+组件 7/7 UP，耗时 46s

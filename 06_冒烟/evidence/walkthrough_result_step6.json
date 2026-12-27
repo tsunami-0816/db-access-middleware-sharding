@@ -1,0 +1,428 @@
+{
+  "ts": "2026-12-27 10:48:21",
+  "baseUrl": "http://127.0.0.1:8099",
+  "passed": 51,
+  "total": 51,
+  "items": [
+    {
+      "id": "S1",
+      "title": "健康探活（匿名，不需 token）",
+      "results": [
+        {
+          "name": "health 200/UP/code=0",
+          "ok": true,
+          "expected": "HTTP 200, code=0, data.status=UP",
+          "actual": "http=200 code=0 status=UP"
+        },
+        {
+          "name": "health 7 组件均 UP",
+          "ok": true,
+          "expected": "7 个组件（mysql_m0/s0/m1/s1、redis、kafka、app）全 true",
+          "actual": "7 个: {'mysql_m0': {'ok': True, 'latencyMs': 3, 'port': 3311}, 'mysql_s0': {'ok': True, 'latencyMs': 2, 'port': 3313}, 'mysql_m1': {'ok': True, 'latencyMs': 1, 'port': 3312}, 'mysql_s1': {'ok': True, 'latencyMs': 1, 'port': 3314}, 'redis': {'ok': True, 'latencyMs': 1}, 'kafka': {'ok': True, 'latencyM"
+        },
+        {
+          "name": "响应头带 X-Trace-Id",
+          "ok": true,
+          "expected": "响应头含 X-Trace-Id",
+          "actual": "x-trace-id=b3886e82-f770-4274-8e07-cb01ba0a64b4"
+        },
+        {
+          "name": "datasources 6/6 ok",
+          "ok": true,
+          "expected": "HTTP 200, 每条 ok=true",
+          "actual": "http=200, ok=6/6"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "三角色登录签发 token（read/write/admin）",
+      "results": [
+        {
+          "name": "read token 返回 v1. 前缀",
+          "ok": true,
+          "expected": "HTTP 200, data.token 以 v1. 开头",
+          "actual": "http=200 token=v1.…"
+        },
+        {
+          "name": "write token 返回 v1. 前缀",
+          "ok": true,
+          "expected": "HTTP 200, data.token 以 v1. 开头",
+          "actual": "http=200"
+        },
+        {
+          "name": "admin token 返回 v1. 前缀",
+          "ok": true,
+          "expected": "HTTP 200, data.token 以 v1. 开头",
+          "actual": "http=200"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "元数据：表 / 分片 / 路由（read）",
+      "results": [
+        {
+          "name": "meta/tables 2 张逻辑表（t_order、t_order_item）",
+          "ok": true,
+          "expected": "logicTables 含 t_order 与 t_order_item",
+          "actual": "http=200 n=2 names=['t_order', 't_order_item']"
+        },
+        {
+          "name": "meta/shards 4 片且行数均为整数",
+          "ok": true,
+          "expected": "4 条分片记录，rows 为整数",
+          "actual": "http=200 rows=[353, 355, 354, 360]"
+        },
+        {
+          "name": "meta/routes 规则+rwStats.readSlaveOk",
+          "ok": true,
+          "expected": "rules≥3 且 rwStats 含 readSlaveOk",
+          "actual": "http=200 rules=6 rwStats_keys=['readSlaveOk', 'readMasterHint', 'writeMaster', 'readFallbackMaster']"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "单分片点查（read，user_id=4001 → t_order_1）",
+      "results": [
+        {
+          "name": "命中单分片 ds_a.t_order_1 且 rowCount≥1",
+          "ok": true,
+          "expected": "code=0, hitShards=[ds_a.t_order_1], rowCount≥1",
+          "actual": "code=0 hit=['ds_a.t_order_1'] rows=1 elapsedMs=2427"
+        },
+        {
+          "name": "响应字段齐全（traceId/columns/rows/rowCount/elapsedMs/hitShards/limited/rateLimited/degraded）",
+          "ok": true,
+          "expected": "9 个字段齐全",
+          "actual": "['columns', 'degraded', 'elapsedMs', 'hitShards', 'limited', 'rateLimited', 'rowCount', 'rows', 'traceId']"
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "跨 4 片 COUNT(*) 聚合（read）",
+      "results": [
+        {
+          "name": "hit 4 片且 rows=[[总数]]",
+          "ok": true,
+          "expected": "code=0, hitShards 4 项, rows=[[int>0]]",
+          "actual": "hit=['ds_a.t_order_0', 'ds_a.t_order_1', 'ds_b.t_order_2', 'ds_b.t_order_3'] rows=[[1000]]"
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "绑定表联查 t_order ⨝ t_order_item（同 user_id 只路由 1 片）",
+      "results": [
+        {
+          "name": "联查命中 1 片且返回行≥1",
+          "ok": true,
+          "expected": "code=0, hitShards 1 项, rowCount≥1",
+          "actual": "uid=4000 code=0 hit=['ds_a.t_order_0'] rows=1"
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "写操作：INSERT（write）→ /* HINT: master */ 读回 → 带 WHERE UPDATE",
+      "results": [
+        {
+          "name": "INSERT rowCount=1",
+          "ok": true,
+          "expected": "code=0, rowCount=1",
+          "actual": "http=200 code=0 rowCount=1 hit=['ds_b.t_order_3'] orderNo=WALK-104819"
+        },
+        {
+          "name": "HINT master 读回 1 行且 order_no 一致",
+          "ok": true,
+          "expected": "rowCount=1, rows[0].order_no=WALK-<ts>",
+          "actual": "rowCount=1 hit=['ds_b.t_order_3'] rows=[['WALK-104819', 7, 66.6]]"
+        },
+        {
+          "name": "带 WHERE UPDATE rowCount=1",
+          "ok": true,
+          "expected": "code=0, rowCount=1",
+          "actual": "code=0 rowCount=1 hit=['ds_b.t_order_3']"
+        },
+        {
+          "name": "UPDATE 后读回 amount=88.8",
+          "ok": true,
+          "expected": "amount=88.8",
+          "actual": "amount=88.8"
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "read 角色尝试 INSERT → 403",
+      "results": [
+        {
+          "name": "read 角色 INSERT 被拒 AUTH_403_ROLE_DENIED",
+          "ok": true,
+          "expected": "HTTP 403, code=AUTH_403_ROLE_DENIED",
+          "actual": "http=403 code=AUTH_403_ROLE_DENIED"
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "护栏：DDL / 无 WHERE 改删 / SELECT * 无 LIMIT / 非白名单表（admin）",
+      "results": [
+        {
+          "name": "DROP TABLE → SQL_403_DDL",
+          "ok": true,
+          "expected": "HTTP 403, code=SQL_403_DDL",
+          "actual": "http=403 code=SQL_403_DDL msg=白名单拒绝：DDL"
+        },
+        {
+          "name": "注释前缀 /* c */ DROP TABLE → SQL_403_DDL",
+          "ok": true,
+          "expected": "HTTP 403, code=SQL_403_DDL",
+          "actual": "http=403 code=SQL_403_DDL msg=白名单拒绝：DDL"
+        },
+        {
+          "name": "无 WHERE DELETE → SQL_403_DELETE_NO_WHERE",
+          "ok": true,
+          "expected": "HTTP 403, code=SQL_403_DELETE_NO_WHERE",
+          "actual": "http=403 code=SQL_403_DELETE_NO_WHERE msg=白名单拒绝：无 WHERE 的 DELETE"
+        },
+        {
+          "name": "无 WHERE UPDATE → SQL_403_UPDATE_NO_WHERE",
+          "ok": true,
+          "expected": "HTTP 403, code=SQL_403_UPDATE_NO_WHERE",
+          "actual": "http=403 code=SQL_403_UPDATE_NO_WHERE msg=白名单拒绝：无 WHERE 的 UPDATE"
+        },
+        {
+          "name": "SELECT * 无 LIMIT → SQL_403_ROW_LIMIT",
+          "ok": true,
+          "expected": "HTTP 403, code=SQL_403_ROW_LIMIT",
+          "actual": "http=403 code=SQL_403_ROW_LIMIT msg=SELECT * 必须带 LIMIT"
+        },
+        {
+          "name": "非白名单表 t_sql_audit → SQL_403_TABLE_NOT_ALLOWED",
+          "ok": true,
+          "expected": "HTTP 403, code=SQL_403_TABLE_NOT_ALLOWED",
+          "actual": "http=403 code=SQL_403_TABLE_NOT_ALLOWED msg=表不在白名单: t_sql_audit"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "方言适配：NVL/ROWNUM → IFNULL/LIMIT；TO_DATE；不支持语法拒绝",
+      "results": [
+        {
+          "name": "NVL + ROWNUM <= 5 → IFNULL + LIMIT 5",
+          "ok": true,
+          "expected": "translated 含 IFNULL 与 LIMIT 5",
+          "actual": "SELECT IFNULL(amount, 0) FROM t_order WHERE user_id = 1 LIMIT 5"
+        },
+        {
+          "name": "TO_DATE → DATE '2026-01-01'",
+          "ok": true,
+          "expected": "translated 含 DATE '2026-01-01'",
+          "actual": "SELECT DATE '2026-01-01' FROM t_order LIMIT 1"
+        },
+        {
+          "name": "START WITH/CONNECT BY 拒绝 SQL_400_DIALECT_UNSUPPORTED",
+          "ok": true,
+          "expected": "code=SQL_400_DIALECT_UNSUPPORTED, data.unsupported=true",
+          "actual": "code=SQL_400_DIALECT_UNSUPPORTED unsupported=True"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "审计、慢 SQL、管道指标、影子校验、死信重放（admin）",
+      "results": [
+        {
+          "name": "审计日志 admin 可见且字段齐（traceId/sqlDigest/hitShards/status）",
+          "ok": true,
+          "expected": "HTTP 200, total≥1, items[0] 含 4 个关键字段",
+          "actual": "http=200 total=123 首条keys=['traceId', 'operator', 'role', 'sqlType', 'sqlDigest', 'hitShards', 'elapsedMs', 'rowCount', 'limited', 'rateLimited', 'degraded', 'status', 'errorCode', 'createdAt']"
+        },
+        {
+          "name": "慢 SQL 列表 admin 可见",
+          "ok": true,
+          "expected": "HTTP 200, data 含 total",
+          "actual": "http=200 total=23"
+        },
+        {
+          "name": "管道指标 11 字段齐全（含 consumedTotal）",
+          "ok": true,
+          "expected": "11 个字段全在",
+          "actual": "keys=11 miss=[] sample={lag:1, insertedTotal:0, consumedTotal:1}"
+        },
+        {
+          "name": "影子校验 tables=4 且含 checksumEqual/diffRows",
+          "ok": true,
+          "expected": "HTTP 200, tables=4, 含 checksumEqual 与 diffRows",
+          "actual": "http=200 tables=4 diffRows=1413 eq=False"
+        },
+        {
+          "name": "死信重放 max=1 返回 replayed/failed/remainingPending",
+          "ok": true,
+          "expected": "HTTP 200, code=0, 含 replayed/failed/remainingPending",
+          "actual": "code=0 data={'replayed': 1, 'failed': 0, 'remainingPending': 422}"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "分片分布统计脚本 shard_stats.py（偏差 ≤5%）",
+      "results": [
+        {
+          "name": "shard_stats.py rc=0",
+          "ok": true,
+          "expected": "退出码 0（各片偏差 ≤5%）",
+          "actual": "rc=0   ds_b.t_order_item_2    rows=250      pct=25.0% dev=+0.00% /   ds_b.t_order_item_3    rows=250      pct=25.0% dev=+0.00% / 均匀度判定：PASS（每片偏差 ≤ 5%）"
+        }
+      ]
+    },
+    {
+      "id": "N1",
+      "title": "错误 secret 签发 token → 401 AUTH_401_TOKEN_INVALID",
+      "results": [
+        {
+          "name": "错误 secret 被拒",
+          "ok": true,
+          "expected": "HTTP 401 AUTH_401_TOKEN_INVALID",
+          "actual": "http=401 code=AUTH_401_TOKEN_INVALID"
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "title": "不带 token 访问受保护接口 → 401 AUTH_401_TOKEN_MISSING",
+      "results": [
+        {
+          "name": "无 token 被拒",
+          "ok": true,
+          "expected": "HTTP 401 AUTH_401_TOKEN_MISSING",
+          "actual": "http=401 code=AUTH_401_TOKEN_MISSING"
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "title": "多语句 SQL → 拒绝 SQL_400_MULTI_STATEMENT",
+      "results": [
+        {
+          "name": "多语句被拒",
+          "ok": true,
+          "expected": "code=SQL_400_MULTI_STATEMENT",
+          "actual": "http=400 code=SQL_400_MULTI_STATEMENT msg=不允许多语句"
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "title": "SQL 语法错误 → 400 类错误码（不是 500 裸堆栈）",
+      "results": [
+        {
+          "name": "语法错误返回 4xx 业务错误码",
+          "ok": true,
+          "expected": "HTTP 400/403 + SQL_40x_* 业务码",
+          "actual": "http=400 code=SQL_400_PARSE_ERROR msg=SQL 解析失败: net.sf.jsqlparser.parser.ParseException: Encountered unexpected token: \"SELECT\" <K_SELECT>\n    at line 1, column 1.\n\nWas expecting one of:\n\n    \"WITH\"\n    <ST_SEMICOLON>\n"
+        }
+      ]
+    },
+    {
+      "id": "N5",
+      "title": "read 角色访问管理类接口 → 403 AUTH_403_ROLE_DENIED",
+      "results": [
+        {
+          "name": "read GET /api/audit/logs 被拒",
+          "ok": true,
+          "expected": "HTTP 403 AUTH_403_ROLE_DENIED",
+          "actual": "http=403 code=AUTH_403_ROLE_DENIED"
+        },
+        {
+          "name": "read GET /api/slow-sql 被拒",
+          "ok": true,
+          "expected": "HTTP 403 AUTH_403_ROLE_DENIED",
+          "actual": "http=403 code=AUTH_403_ROLE_DENIED"
+        },
+        {
+          "name": "read GET /api/pipeline/metrics 被拒",
+          "ok": true,
+          "expected": "HTTP 403 AUTH_403_ROLE_DENIED",
+          "actual": "http=403 code=AUTH_403_ROLE_DENIED"
+        },
+        {
+          "name": "read GET /api/shadow/verify 被拒",
+          "ok": true,
+          "expected": "HTTP 403 AUTH_403_ROLE_DENIED",
+          "actual": "http=403 code=AUTH_403_ROLE_DENIED"
+        },
+        {
+          "name": "read POST /api/admin/inject/delay 被拒",
+          "ok": true,
+          "expected": "HTTP 403 AUTH_403_ROLE_DENIED",
+          "actual": "http=403 code=AUTH_403_ROLE_DENIED"
+        }
+      ]
+    },
+    {
+      "id": "N6",
+      "title": "write 角色访问管理类接口 → 403 AUTH_403_ROLE_DENIED",
+      "results": [
+        {
+          "name": "write GET /api/audit/logs 被拒",
+          "ok": true,
+          "expected": "HTTP 403 AUTH_403_ROLE_DENIED",
+          "actual": "http=403 code=AUTH_403_ROLE_DENIED"
+        },
+        {
+          "name": "write GET /api/pipeline/metrics 被拒",
+          "ok": true,
+          "expected": "HTTP 403 AUTH_403_ROLE_DENIED",
+          "actual": "http=403 code=AUTH_403_ROLE_DENIED"
+        },
+        {
+          "name": "write POST /api/pipeline/dlq/replay 被拒",
+          "ok": true,
+          "expected": "HTTP 403 AUTH_403_ROLE_DENIED",
+          "actual": "http=403 code=AUTH_403_ROLE_DENIED"
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "权限矩阵正向：write / admin 各接口可达",
+      "results": [
+        {
+          "name": "write 带 WHERE DELETE 放行（0 行，不报 403）",
+          "ok": true,
+          "expected": "HTTP 200, code=0, rowCount=0",
+          "actual": "http=200 code=0 rowCount=0"
+        },
+        {
+          "name": "admin POST /api/admin/inject/delay {0,0} → 200（清零=不注入）",
+          "ok": true,
+          "expected": "HTTP 200, code=0, data 含 readDelayMs/readTimeoutMs/ttlUntil",
+          "actual": "http=200 code=0 data={'readDelayMs': 0, 'readTimeoutMs': 0, 'ttlUntil': 1798340001}"
+        },
+        {
+          "name": "write GET /api/meta/tables → 200",
+          "ok": true,
+          "expected": "HTTP 200 code=0",
+          "actual": "http=200 code=0"
+        },
+        {
+          "name": "admin GET /api/meta/tables → 200",
+          "ok": true,
+          "expected": "HTTP 200 code=0",
+          "actual": "http=200 code=0"
+        },
+        {
+          "name": "write POST /api/dialect/translate → 200",
+          "ok": true,
+          "expected": "HTTP 200 code=0",
+          "actual": "http=200 code=0"
+        }
+      ]
+    }
+  ]
+}

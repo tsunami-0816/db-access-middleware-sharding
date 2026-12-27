@@ -1,0 +1,2800 @@
+{
+  "source": "OSV querybatch (https://api.osv.dev/v1/querybatch)",
+  "ecosystem": "Maven",
+  "dependency_count": 272,
+  "dependencies": [
+    {
+      "group": "ch.qos.logback",
+      "artifact": "logback-classic",
+      "version": "1.4.14"
+    },
+    {
+      "group": "ch.qos.logback",
+      "artifact": "logback-core",
+      "version": "1.4.14"
+    },
+    {
+      "group": "com.alibaba",
+      "artifact": "transmittable-thread-local",
+      "version": "2.14.2"
+    },
+    {
+      "group": "com.fasterxml",
+      "artifact": "classmate",
+      "version": "1.5.1"
+    },
+    {
+      "group": "com.fasterxml.jackson.core",
+      "artifact": "jackson-annotations",
+      "version": "2.15.4"
+    },
+    {
+      "group": "com.fasterxml.jackson.core",
+      "artifact": "jackson-core",
+      "version": "2.15.4"
+    },
+    {
+      "group": "com.fasterxml.jackson.core",
+      "artifact": "jackson-databind",
+      "version": "2.15.4"
+    },
+    {
+      "group": "com.fasterxml.jackson.dataformat",
+      "artifact": "jackson-dataformat-csv",
+      "version": "2.15.4"
+    },
+    {
+      "group": "com.fasterxml.jackson.dataformat",
+      "artifact": "jackson-dataformat-yaml",
+      "version": "2.15.4"
+    },
+    {
+      "group": "com.fasterxml.jackson.datatype",
+      "artifact": "jackson-datatype-jdk8",
+      "version": "2.15.4"
+    },
+    {
+      "group": "com.fasterxml.jackson.datatype",
+      "artifact": "jackson-datatype-jsr310",
+      "version": "2.15.4"
+    },
+    {
+      "group": "com.fasterxml.jackson.module",
+      "artifact": "jackson-module-parameter-names",
+      "version": "2.15.4"
+    },
+    {
+      "group": "com.fasterxml.jackson.module",
+      "artifact": "jackson-module-scala_2.13",
+      "version": "2.15.4"
+    },
+    {
+      "group": "com.github.ben-manes.caffeine",
+      "artifact": "caffeine",
+      "version": "3.1.8"
+    },
+    {
+      "group": "com.github.jsqlparser",
+      "artifact": "jsqlparser",
+      "version": "4.9"
+    },
+    {
+      "group": "com.github.luben",
+      "artifact": "zstd-jni",
+      "version": "1.5.2-1"
+    },
+    {
+      "group": "com.google.code.findbugs",
+      "artifact": "jsr305",
+      "version": "3.0.2"
+    },
+    {
+      "group": "com.google.code.gson",
+      "artifact": "gson",
+      "version": "2.10.1"
+    },
+    {
+      "group": "com.google.errorprone",
+      "artifact": "error_prone_annotations",
+      "version": "2.22.0"
+    },
+    {
+      "group": "com.google.guava",
+      "artifact": "failureaccess",
+      "version": "1.0.1"
+    },
+    {
+      "group": "com.google.guava",
+      "artifact": "guava",
+      "version": "32.1.2-jre"
+    },
+    {
+      "group": "com.google.protobuf",
+      "artifact": "protobuf-java",
+      "version": "3.21.9"
+    },
+    {
+      "group": "com.google.uzaygezen",
+      "artifact": "uzaygezen-core",
+      "version": "0.2"
+    },
+    {
+      "group": "com.googlecode.json-simple",
+      "artifact": "json-simple",
+      "version": "1.1.1"
+    },
+    {
+      "group": "com.h2database",
+      "artifact": "h2",
+      "version": "2.1.214"
+    },
+    {
+      "group": "com.jayway.jsonpath",
+      "artifact": "json-path",
+      "version": "2.9.0"
+    },
+    {
+      "group": "com.mysql",
+      "artifact": "mysql-connector-j",
+      "version": "8.3.0"
+    },
+    {
+      "group": "com.sun.activation",
+      "artifact": "jakarta.activation",
+      "version": "1.2.2"
+    },
+    {
+      "group": "com.sun.istack",
+      "artifact": "istack-commons-runtime",
+      "version": "4.1.2"
+    },
+    {
+      "group": "com.sun.xml.bind",
+      "artifact": "jaxb-core",
+      "version": "4.0.5"
+    },
+    {
+      "group": "com.sun.xml.bind",
+      "artifact": "jaxb-impl",
+      "version": "4.0.5"
+    },
+    {
+      "group": "com.thoughtworks.paranamer",
+      "artifact": "paranamer",
+      "version": "2.8"
+    },
+    {
+      "group": "com.typesafe.scala-logging",
+      "artifact": "scala-logging_2.13",
+      "version": "3.9.4"
+    },
+    {
+      "group": "com.vaadin.external.google",
+      "artifact": "android-json",
+      "version": "0.0.20131108.vaadin1"
+    },
+    {
+      "group": "com.yahoo.datasketches",
+      "artifact": "memory",
+      "version": "0.9.0"
+    },
+    {
+      "group": "com.yahoo.datasketches",
+      "artifact": "sketches-core",
+      "version": "0.9.0"
+    },
+    {
+      "group": "com.yammer.metrics",
+      "artifact": "metrics-core",
+      "version": "2.2.0"
+    },
+    {
+      "group": "com.zaxxer",
+      "artifact": "HikariCP",
+      "version": "5.0.1"
+    },
+    {
+      "group": "commons-cli",
+      "artifact": "commons-cli",
+      "version": "1.4"
+    },
+    {
+      "group": "commons-codec",
+      "artifact": "commons-codec",
+      "version": "1.15"
+    },
+    {
+      "group": "commons-io",
+      "artifact": "commons-io",
+      "version": "2.11.0"
+    },
+    {
+      "group": "commons-lang",
+      "artifact": "commons-lang",
+      "version": "2.4"
+    },
+    {
+      "group": "commons-logging",
+      "artifact": "commons-logging",
+      "version": "1.1.3"
+    },
+    {
+      "group": "io.dropwizard.metrics",
+      "artifact": "metrics-core",
+      "version": "4.2.25"
+    },
+    {
+      "group": "io.lettuce",
+      "artifact": "lettuce-core",
+      "version": "6.2.7.RELEASE"
+    },
+    {
+      "group": "io.micrometer",
+      "artifact": "micrometer-commons",
+      "version": "1.11.12"
+    },
+    {
+      "group": "io.micrometer",
+      "artifact": "micrometer-core",
+      "version": "1.11.12"
+    },
+    {
+      "group": "io.micrometer",
+      "artifact": "micrometer-observation",
+      "version": "1.11.12"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-buffer",
+      "version": "4.1.110.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-codec",
+      "version": "4.1.110.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-common",
+      "version": "4.1.110.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-handler",
+      "version": "4.1.110.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-resolver",
+      "version": "4.1.110.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-transport",
+      "version": "4.1.110.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-transport-classes-epoll",
+      "version": "4.1.110.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-transport-native-epoll",
+      "version": "4.1.110.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-transport-native-unix-common",
+      "version": "4.1.110.Final"
+    },
+    {
+      "group": "io.projectreactor",
+      "artifact": "reactor-core",
+      "version": "3.5.17"
+    },
+    {
+      "group": "jakarta.activation",
+      "artifact": "jakarta.activation-api",
+      "version": "2.1.3"
+    },
+    {
+      "group": "jakarta.annotation",
+      "artifact": "jakarta.annotation-api",
+      "version": "2.1.1"
+    },
+    {
+      "group": "jakarta.validation",
+      "artifact": "jakarta.validation-api",
+      "version": "3.0.2"
+    },
+    {
+      "group": "jakarta.xml.bind",
+      "artifact": "jakarta.xml.bind-api",
+      "version": "4.0.2"
+    },
+    {
+      "group": "javax.activation",
+      "artifact": "javax.activation-api",
+      "version": "1.2.0"
+    },
+    {
+      "group": "javax.xml.bind",
+      "artifact": "jaxb-api",
+      "version": "2.3.0"
+    },
+    {
+      "group": "net.bytebuddy",
+      "artifact": "byte-buddy",
+      "version": "1.14.16"
+    },
+    {
+      "group": "net.bytebuddy",
+      "artifact": "byte-buddy-agent",
+      "version": "1.14.16"
+    },
+    {
+      "group": "net.hydromatic",
+      "artifact": "aggdesigner-algorithm",
+      "version": "6.0"
+    },
+    {
+      "group": "net.minidev",
+      "artifact": "accessors-smart",
+      "version": "2.4.11"
+    },
+    {
+      "group": "net.minidev",
+      "artifact": "json-smart",
+      "version": "2.4.11"
+    },
+    {
+      "group": "net.sf.jopt-simple",
+      "artifact": "jopt-simple",
+      "version": "5.0.4"
+    },
+    {
+      "group": "net.sourceforge.argparse4j",
+      "artifact": "argparse4j",
+      "version": "0.7.0"
+    },
+    {
+      "group": "org.antlr",
+      "artifact": "antlr4-runtime",
+      "version": "4.10.1"
+    },
+    {
+      "group": "org.apache.calcite",
+      "artifact": "calcite-core",
+      "version": "1.35.0"
+    },
+    {
+      "group": "org.apache.calcite",
+      "artifact": "calcite-linq4j",
+      "version": "1.35.0"
+    },
+    {
+      "group": "org.apache.calcite.avatica",
+      "artifact": "avatica-core",
+      "version": "1.23.0"
+    },
+    {
+      "group": "org.apache.calcite.avatica",
+      "artifact": "avatica-metrics",
+      "version": "1.23.0"
+    },
+    {
+      "group": "org.apache.commons",
+      "artifact": "commons-collections4",
+      "version": "4.4"
+    },
+    {
+      "group": "org.apache.commons",
+      "artifact": "commons-dbcp2",
+      "version": "2.9.0"
+    },
+    {
+      "group": "org.apache.commons",
+      "artifact": "commons-lang3",
+      "version": "3.12.0"
+    },
+    {
+      "group": "org.apache.commons",
+      "artifact": "commons-math3",
+      "version": "3.6.1"
+    },
+    {
+      "group": "org.apache.commons",
+      "artifact": "commons-pool2",
+      "version": "2.11.1"
+    },
+    {
+      "group": "org.apache.groovy",
+      "artifact": "groovy",
+      "version": "4.0.21"
+    },
+    {
+      "group": "org.apache.httpcomponents.client5",
+      "artifact": "httpclient5",
+      "version": "5.2.3"
+    },
+    {
+      "group": "org.apache.httpcomponents.core5",
+      "artifact": "httpcore5",
+      "version": "5.2.4"
+    },
+    {
+      "group": "org.apache.httpcomponents.core5",
+      "artifact": "httpcore5-h2",
+      "version": "5.2.4"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka-clients",
+      "version": "3.4.1"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka-clients",
+      "version": "test"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka-group-coordinator",
+      "version": "3.4.1"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka-metadata",
+      "version": "3.4.1"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka-raft",
+      "version": "3.4.1"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka-server-common",
+      "version": "3.4.1"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka-server-common",
+      "version": "test"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka-storage",
+      "version": "3.4.1"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka-storage-api",
+      "version": "3.4.1"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka-streams",
+      "version": "3.4.1"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka-streams-test-utils",
+      "version": "3.4.1"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka_2.13",
+      "version": "3.4.1"
+    },
+    {
+      "group": "org.apache.kafka",
+      "artifact": "kafka_2.13",
+      "version": "test"
+    },
+    {
+      "group": "org.apache.logging.log4j",
+      "artifact": "log4j-api",
+      "version": "2.20.0"
+    },
+    {
+      "group": "org.apache.logging.log4j",
+      "artifact": "log4j-to-slf4j",
+      "version": "2.20.0"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-authority-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-authority-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-broadcast-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-broadcast-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-cluster-mode-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-cluster-mode-repository-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-data-pipeline-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-encrypt-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-encrypt-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-global-clock-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-global-clock-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-global-clock-tso-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-global-clock-tso-spi",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-binder",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-common",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-context",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-data-source-pool-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-data-source-pool-hikari",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-database-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-database-h2",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-database-mariadb",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-database-mysql",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-database-opengauss",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-database-oracle",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-database-postgresql",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-database-sql92",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-database-sqlserver",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-exception-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-exception-dialect-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-executor",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-expr-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-expr-groovy",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-expr-literal",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-expr-spi",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-merge",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-parser",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-rewrite",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-route",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-session",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-spi",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-infra-util",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-jdbc-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-logging-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-logging-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-mask-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-mask-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-metadata-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-mode-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-mode-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-mysql-dialect-exception",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-parser-distsql-engine",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-parser-distsql-statement",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-parser-sql-engine",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-parser-sql-mysql",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-parser-sql-opengauss",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-parser-sql-oracle",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-parser-sql-postgresql",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-parser-sql-spi",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-parser-sql-sql92",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-parser-sql-sqlserver",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-parser-sql-statement",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-postgresql-dialect-exception",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-readwrite-splitting-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-readwrite-splitting-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-shadow-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-shadow-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-sharding-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-sharding-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-single-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-single-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-sql-federation-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-sql-federation-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-sql-parser-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-sql-parser-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-sql-translator-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-sql-translator-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-sql-translator-native-provider",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-standalone-mode-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-standalone-mode-repository-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-standalone-mode-repository-jdbc",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-system-time-service",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-time-service-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-time-service-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-traffic-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-traffic-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-transaction-api",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.shardingsphere",
+      "artifact": "shardingsphere-transaction-core",
+      "version": "5.4.1"
+    },
+    {
+      "group": "org.apache.tomcat.embed",
+      "artifact": "tomcat-embed-core",
+      "version": "10.1.24"
+    },
+    {
+      "group": "org.apache.tomcat.embed",
+      "artifact": "tomcat-embed-el",
+      "version": "10.1.24"
+    },
+    {
+      "group": "org.apache.tomcat.embed",
+      "artifact": "tomcat-embed-websocket",
+      "version": "10.1.24"
+    },
+    {
+      "group": "org.apache.yetus",
+      "artifact": "audience-annotations",
+      "version": "0.12.0"
+    },
+    {
+      "group": "org.apache.zookeeper",
+      "artifact": "zookeeper",
+      "version": "3.8.4"
+    },
+    {
+      "group": "org.apache.zookeeper",
+      "artifact": "zookeeper-jute",
+      "version": "3.8.4"
+    },
+    {
+      "group": "org.apiguardian",
+      "artifact": "apiguardian-api",
+      "version": "1.1.2"
+    },
+    {
+      "group": "org.assertj",
+      "artifact": "assertj-core",
+      "version": "3.24.2"
+    },
+    {
+      "group": "org.bitbucket.b_c",
+      "artifact": "jose4j",
+      "version": "0.9.3"
+    },
+    {
+      "group": "org.checkerframework",
+      "artifact": "checker-qual",
+      "version": "3.39.0"
+    },
+    {
+      "group": "org.codehaus.janino",
+      "artifact": "commons-compiler",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.codehaus.janino",
+      "artifact": "janino",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.eclipse.angus",
+      "artifact": "angus-activation",
+      "version": "2.0.2"
+    },
+    {
+      "group": "org.glassfish.jaxb",
+      "artifact": "jaxb-runtime",
+      "version": "2.3.9"
+    },
+    {
+      "group": "org.glassfish.jaxb",
+      "artifact": "txw2",
+      "version": "4.0.5"
+    },
+    {
+      "group": "org.hamcrest",
+      "artifact": "hamcrest",
+      "version": "2.2"
+    },
+    {
+      "group": "org.hdrhistogram",
+      "artifact": "HdrHistogram",
+      "version": "2.1.12"
+    },
+    {
+      "group": "org.hibernate.validator",
+      "artifact": "hibernate-validator",
+      "version": "8.0.1.Final"
+    },
+    {
+      "group": "org.jboss.logging",
+      "artifact": "jboss-logging",
+      "version": "3.5.3.Final"
+    },
+    {
+      "group": "org.junit.jupiter",
+      "artifact": "junit-jupiter",
+      "version": "5.9.3"
+    },
+    {
+      "group": "org.junit.jupiter",
+      "artifact": "junit-jupiter-api",
+      "version": "5.9.3"
+    },
+    {
+      "group": "org.junit.jupiter",
+      "artifact": "junit-jupiter-engine",
+      "version": "5.9.3"
+    },
+    {
+      "group": "org.junit.jupiter",
+      "artifact": "junit-jupiter-params",
+      "version": "5.9.3"
+    },
+    {
+      "group": "org.junit.platform",
+      "artifact": "junit-platform-commons",
+      "version": "1.9.3"
+    },
+    {
+      "group": "org.junit.platform",
+      "artifact": "junit-platform-engine",
+      "version": "1.9.3"
+    },
+    {
+      "group": "org.junit.platform",
+      "artifact": "junit-platform-launcher",
+      "version": "1.9.3"
+    },
+    {
+      "group": "org.latencyutils",
+      "artifact": "LatencyUtils",
+      "version": "2.0.3"
+    },
+    {
+      "group": "org.locationtech.jts",
+      "artifact": "jts-core",
+      "version": "1.19.0"
+    },
+    {
+      "group": "org.locationtech.jts.io",
+      "artifact": "jts-io-common",
+      "version": "1.19.0"
+    },
+    {
+      "group": "org.locationtech.proj4j",
+      "artifact": "proj4j",
+      "version": "1.2.2"
+    },
+    {
+      "group": "org.lz4",
+      "artifact": "lz4-java",
+      "version": "1.8.0"
+    },
+    {
+      "group": "org.mockito",
+      "artifact": "mockito-core",
+      "version": "5.3.1"
+    },
+    {
+      "group": "org.mockito",
+      "artifact": "mockito-junit-jupiter",
+      "version": "5.3.1"
+    },
+    {
+      "group": "org.objenesis",
+      "artifact": "objenesis",
+      "version": "3.3"
+    },
+    {
+      "group": "org.opentest4j",
+      "artifact": "opentest4j",
+      "version": "1.2.0"
+    },
+    {
+      "group": "org.ow2.asm",
+      "artifact": "asm",
+      "version": "9.3"
+    },
+    {
+      "group": "org.reactivestreams",
+      "artifact": "reactive-streams",
+      "version": "1.0.4"
+    },
+    {
+      "group": "org.rocksdb",
+      "artifact": "rocksdbjni",
+      "version": "7.1.2"
+    },
+    {
+      "group": "org.scala-lang",
+      "artifact": "scala-library",
+      "version": "2.13.10"
+    },
+    {
+      "group": "org.scala-lang",
+      "artifact": "scala-reflect",
+      "version": "2.13.10"
+    },
+    {
+      "group": "org.scala-lang.modules",
+      "artifact": "scala-collection-compat_2.13",
+      "version": "2.10.0"
+    },
+    {
+      "group": "org.scala-lang.modules",
+      "artifact": "scala-java8-compat_2.13",
+      "version": "1.0.2"
+    },
+    {
+      "group": "org.skyscreamer",
+      "artifact": "jsonassert",
+      "version": "1.5.1"
+    },
+    {
+      "group": "org.slf4j",
+      "artifact": "jcl-over-slf4j",
+      "version": "2.0.13"
+    },
+    {
+      "group": "org.slf4j",
+      "artifact": "jul-to-slf4j",
+      "version": "2.0.13"
+    },
+    {
+      "group": "org.slf4j",
+      "artifact": "slf4j-api",
+      "version": "2.0.13"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-aop",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-beans",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-context",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-context-support",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-core",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-expression",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-jcl",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-jdbc",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-messaging",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-oxm",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-test",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-tx",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-web",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework",
+      "artifact": "spring-webmvc",
+      "version": "6.0.21"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-actuator",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-actuator-autoconfigure",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-autoconfigure",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-starter",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-starter-actuator",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-starter-data-redis",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-starter-jdbc",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-starter-json",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-starter-logging",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-starter-test",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-starter-tomcat",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-starter-validation",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-starter-web",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-test",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.boot",
+      "artifact": "spring-boot-test-autoconfigure",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.data",
+      "artifact": "spring-data-commons",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.data",
+      "artifact": "spring-data-keyvalue",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.data",
+      "artifact": "spring-data-redis",
+      "version": "3.1.12"
+    },
+    {
+      "group": "org.springframework.kafka",
+      "artifact": "spring-kafka",
+      "version": "3.1.4"
+    },
+    {
+      "group": "org.springframework.kafka",
+      "artifact": "spring-kafka-test",
+      "version": "3.1.4"
+    },
+    {
+      "group": "org.springframework.retry",
+      "artifact": "spring-retry",
+      "version": "2.0.6"
+    },
+    {
+      "group": "org.xerial.snappy",
+      "artifact": "snappy-java",
+      "version": "1.1.8.4"
+    },
+    {
+      "group": "org.xmlunit",
+      "artifact": "xmlunit-core",
+      "version": "2.9.1"
+    },
+    {
+      "group": "org.yaml",
+      "artifact": "snakeyaml",
+      "version": "1.33"
+    }
+  ],
+  "vuln_count": 143,
+  "findings": [
+    {
+      "package": "ch.qos.logback:logback-core",
+      "version": "1.4.14",
+      "id": "GHSA-25qh-j22f-pwp8",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:29.081250Z"
+    },
+    {
+      "package": "ch.qos.logback:logback-core",
+      "version": "1.4.14",
+      "id": "GHSA-6v67-2wr5-gvf4",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:21.323991Z"
+    },
+    {
+      "package": "ch.qos.logback:logback-core",
+      "version": "1.4.14",
+      "id": "GHSA-jhq6-gfmj-v8fx",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:50.074688Z"
+    },
+    {
+      "package": "ch.qos.logback:logback-core",
+      "version": "1.4.14",
+      "id": "GHSA-p47f-322f-whfh",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:47.152421Z"
+    },
+    {
+      "package": "ch.qos.logback:logback-core",
+      "version": "1.4.14",
+      "id": "GHSA-pr98-23f8-jwxv",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:21.783184Z"
+    },
+    {
+      "package": "ch.qos.logback:logback-core",
+      "version": "1.4.14",
+      "id": "GHSA-qqpg-mvqg-649v",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:33.725359Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "version": "2.15.4",
+      "id": "GHSA-72hv-8253-57qq",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:34.318297Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "version": "2.15.4",
+      "id": "GHSA-7hhh-6rmp-j9qf",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-01T15:30:05.552671Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "version": "2.15.4",
+      "id": "GHSA-r7wm-3cxj-wff9",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-02T23:15:06.853935Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-3pjw-73gf-8qr5",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:51:10.312389Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-5gvw-p9qm-jgwh",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-19T19:45:04.650428Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-5jmj-h7xm-6q6v",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:51:08.069993Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-cxp5-3px4-pw24",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-30T15:46:18.051343Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-gx83-3vf8-gh7j",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-28T21:00:05.608227Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-hgj6-7826-r7m5",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-11-10T19:45:35.335928Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-j3rv-43j4-c7qm",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-28T10:56:49.472327Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-q4xh-88c3-wmh7",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-28T20:30:05.315085Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-rmj7-2vxq-3g9f",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T15:45:08.499771Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-vvgp-rfg2-7rr6",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-28T20:30:05.324367Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-wjgm-6hv5-3cvf",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-28T20:30:05.331167Z"
+    },
+    {
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.15.4",
+      "id": "GHSA-wv8q-qhhj-9h54",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-30T15:46:18.451708Z"
+    },
+    {
+      "package": "com.google.guava:guava",
+      "version": "32.1.2-jre",
+      "id": "GHSA-xxph-c9ww-hj94",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-01T16:30:34.141113Z"
+    },
+    {
+      "package": "com.google.protobuf:protobuf-java",
+      "version": "3.21.9",
+      "id": "GHSA-735f-pc8j-v9w8",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:19.212518Z"
+    },
+    {
+      "package": "com.h2database:h2",
+      "version": "2.1.214",
+      "id": "GHSA-22wj-vf5f-wrvj",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:49:46.817709Z"
+    },
+    {
+      "package": "commons-io:commons-io",
+      "version": "2.11.0",
+      "id": "GHSA-78wr-2p64-hpwj",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:19.619589Z"
+    },
+    {
+      "package": "commons-lang:commons-lang",
+      "version": "2.4",
+      "id": "GHSA-j288-q9x7-2f5v",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:26.176912Z"
+    },
+    {
+      "package": "io.micrometer:micrometer-core",
+      "version": "1.11.12",
+      "id": "GHSA-g3pr-3p32-fp23",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T15:45:08.795437Z"
+    },
+    {
+      "package": "io.netty:netty-codec",
+      "version": "4.1.110.Final",
+      "id": "GHSA-3p8m-j85q-pgmj",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:27.942019Z"
+    },
+    {
+      "package": "io.netty:netty-codec",
+      "version": "4.1.110.Final",
+      "id": "GHSA-558v-64gr-wgg4",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:12.358146Z"
+    },
+    {
+      "package": "io.netty:netty-codec",
+      "version": "4.1.110.Final",
+      "id": "GHSA-mj4r-2hfc-f8p6",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:51:06.526589Z"
+    },
+    {
+      "package": "io.netty:netty-common",
+      "version": "4.1.110.Final",
+      "id": "GHSA-389x-839f-4rhx",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:22.454183Z"
+    },
+    {
+      "package": "io.netty:netty-common",
+      "version": "4.1.110.Final",
+      "id": "GHSA-xq3w-v528-46rv",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:56.073045Z"
+    },
+    {
+      "package": "io.netty:netty-handler",
+      "version": "4.1.110.Final",
+      "id": "GHSA-3qp7-7mw8-wx86",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:55.436123Z"
+    },
+    {
+      "package": "io.netty:netty-handler",
+      "version": "4.1.110.Final",
+      "id": "GHSA-4g8c-wm8x-jfhw",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:22.400091Z"
+    },
+    {
+      "package": "io.netty:netty-handler",
+      "version": "4.1.110.Final",
+      "id": "GHSA-c4c3-7fpv-j4q5",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-08T18:27:48.571082Z"
+    },
+    {
+      "package": "io.netty:netty-handler",
+      "version": "4.1.110.Final",
+      "id": "GHSA-c653-97m9-rcg9",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:51:08.552933Z"
+    },
+    {
+      "package": "io.netty:netty-handler",
+      "version": "4.1.110.Final",
+      "id": "GHSA-fccg-mwvh-qqg4",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-08T18:27:48.113951Z"
+    },
+    {
+      "package": "io.netty:netty-handler",
+      "version": "4.1.110.Final",
+      "id": "GHSA-x4gw-5cx5-pgmh",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:12.401611Z"
+    },
+    {
+      "package": "io.netty:netty-transport-native-epoll",
+      "version": "4.1.110.Final",
+      "id": "GHSA-w573-9ffj-6ff9",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:12.439404Z"
+    },
+    {
+      "package": "io.projectreactor:reactor-core",
+      "version": "3.5.17",
+      "id": "GHSA-5jp2-w3vg-5w3x",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-23T19:31:12.491510Z"
+    },
+    {
+      "package": "io.projectreactor:reactor-core",
+      "version": "3.5.17",
+      "id": "GHSA-p9xf-3946-vr35",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-23T19:31:28.754340Z"
+    },
+    {
+      "package": "org.apache.calcite:calcite-core",
+      "version": "1.35.0",
+      "id": "GHSA-c2rv-hwqm-wjpg",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:51:08.417300Z"
+    },
+    {
+      "package": "org.apache.commons:commons-lang3",
+      "version": "3.12.0",
+      "id": "GHSA-j288-q9x7-2f5v",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:26.176912Z"
+    },
+    {
+      "package": "org.apache.httpcomponents.client5:httpclient5",
+      "version": "5.2.3",
+      "id": "GHSA-hjcp-jmpx-g3qm",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:12.358752Z"
+    },
+    {
+      "package": "org.apache.httpcomponents.core5:httpcore5",
+      "version": "5.2.4",
+      "id": "GHSA-hf6x-8p5f-cgmf",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:52.486045Z"
+    },
+    {
+      "package": "org.apache.httpcomponents.core5:httpcore5-h2",
+      "version": "5.2.4",
+      "id": "GHSA-v3jc-474w-2wm6",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:51:12.247227Z"
+    },
+    {
+      "package": "org.apache.kafka:kafka-clients",
+      "version": "3.4.1",
+      "id": "GHSA-2x2g-32r7-p4x8",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:20.287310Z"
+    },
+    {
+      "package": "org.apache.kafka:kafka-clients",
+      "version": "3.4.1",
+      "id": "GHSA-5qcv-4rpc-jp93",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:43.225742Z"
+    },
+    {
+      "package": "org.apache.kafka:kafka-clients",
+      "version": "3.4.1",
+      "id": "GHSA-7xcv-9qfj-9q57",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-23T22:26:15.334837Z"
+    },
+    {
+      "package": "org.apache.kafka:kafka-clients",
+      "version": "3.4.1",
+      "id": "GHSA-ppj6-m59w-vr92",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-23T22:26:14.885269Z"
+    },
+    {
+      "package": "org.apache.kafka:kafka-clients",
+      "version": "3.4.1",
+      "id": "GHSA-vgq5-3255-v292",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:25.468399Z"
+    },
+    {
+      "package": "org.apache.kafka:kafka-clients",
+      "version": "3.4.1",
+      "id": "GHSA-wf66-mphr-4c4r",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:44.906549Z"
+    },
+    {
+      "package": "org.apache.kafka:kafka_2.13",
+      "version": "3.4.1",
+      "id": "GHSA-76qp-h5mr-frr4",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2025-12-11T21:00:08.112581Z"
+    },
+    {
+      "package": "org.apache.kafka:kafka_2.13",
+      "version": "3.4.1",
+      "id": "GHSA-7xcv-9qfj-9q57",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-23T22:26:15.334837Z"
+    },
+    {
+      "package": "org.apache.kafka:kafka_2.13",
+      "version": "3.4.1",
+      "id": "GHSA-p7c9-8xx8-h74f",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:21.892841Z"
+    },
+    {
+      "package": "org.apache.kafka:kafka_2.13",
+      "version": "3.4.1",
+      "id": "GHSA-ppj6-m59w-vr92",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-23T22:26:14.885269Z"
+    },
+    {
+      "package": "org.apache.kafka:kafka_2.13",
+      "version": "test",
+      "id": "GHSA-mcwh-c9pg-xw43",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2025-12-11T21:01:12.235418Z"
+    },
+    {
+      "package": "org.apache.logging.log4j:log4j-api",
+      "version": "2.20.0",
+      "id": "GHSA-qv9r-c865-cp47",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:52.972700Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-23hv-mwm6-g8jf",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-07-01T16:30:08.497253Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-25xr-qj8w-c4vf",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:25.989583Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-27hp-xhwr-wr2m",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:56.287801Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-3p2h-wqq4-wf4h",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:57.424635Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-42wg-hm62-jcwg",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2025-10-29T16:13:33.340454Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-563x-q5rq-57qp",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-11-27T09:55:58.787131Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-5j33-cvvr-w245",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:21.575819Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-5m62-pw8w-7w9f",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T08:25:25.696036Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-5mp6-jrq3-r938",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T08:25:26.202863Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-5v3h-fjv2-54fg",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-11-04T16:41:04.583757Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-7895-gffq-w6jq",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-11-04T16:41:00.614199Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-7jqf-v358-p8g7",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-08-13T20:11:57.962107Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-83qj-6fr2-vhqg",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:23.313083Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-9m3c-qcxr-9x87",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-11-27T09:55:36.798287Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-9m89-8frq-c98c",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T08:25:30.451322Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-9xv2-5v5q-p794",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T08:25:52.825871Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-ff77-26x5-69cr",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:24.113174Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-fpj8-gq4v-p354",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T08:25:48.825991Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-fv25-8xcx-gqjc",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:51:05.853750Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-gcx9-497g-6cp6",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T08:25:41.300012Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-gqp3-2cvr-x8m3",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-05-13T16:35:26.549711Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-gx5v-xp9w-j4cg",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T08:25:36.520411Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-h2fw-rfh5-95r3",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:57.935292Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-h3gc-qfqq-6h8f",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:25.525981Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-h3x4-894j-xpx5",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T08:25:40.118635Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-h6fc-48rj-7qqh",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T08:25:26.501986Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-h792-v28v-ppgr",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-11-04T17:11:10.238803Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-hgrr-935x-pq79",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:30.251352Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-hjgg-fgrg-v37h",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-21T19:55:46.079402Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-mgp5-rv84-w37q",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-11-04T03:30:50.704997Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-mqg3-r7h5-24x4",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-11-04T16:55:37.235582Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-r29c-68gh-xp6x",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:55.679134Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-rv64-5gf8-9qq8",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T08:25:42.129097Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-vfww-5hm6-hx2j",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:30.791118Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-wc4r-xq3c-5cf3",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:26.000004Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-wm9w-rjj3-j356",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:17.269240Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-wmwf-9ccg-fff5",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:30.776927Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-wr62-c79q-cv37",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-03-06T22:01:30.941844Z"
+    },
+    {
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "10.1.24",
+      "id": "GHSA-x4m4-345f-5h5g",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-11T08:25:51.806825Z"
+    },
+    {
+      "package": "org.apache.zookeeper:zookeeper",
+      "version": "3.8.4",
+      "id": "GHSA-7xrh-hqfc-g7qr",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:38.276709Z"
+    },
+    {
+      "package": "org.apache.zookeeper:zookeeper",
+      "version": "3.8.4",
+      "id": "GHSA-crhr-qqj8-rpxc",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:38.701178Z"
+    },
+    {
+      "package": "org.assertj:assertj-core",
+      "version": "3.24.2",
+      "id": "GHSA-rqfh-9r24-8c9r",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-02-03T03:04:53.356771Z"
+    },
+    {
+      "package": "org.bitbucket.b_c:jose4j",
+      "version": "0.9.3",
+      "id": "GHSA-3677-xxcr-wjqv",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:31.318789Z"
+    },
+    {
+      "package": "org.bitbucket.b_c:jose4j",
+      "version": "0.9.3",
+      "id": "GHSA-6qvw-249j-h44c",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:09.782516Z"
+    },
+    {
+      "package": "org.lz4:lz4-java",
+      "version": "1.8.0",
+      "id": "GHSA-343h-94h5-c4wr",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-07T20:45:07.306709Z"
+    },
+    {
+      "package": "org.lz4:lz4-java",
+      "version": "1.8.0",
+      "id": "GHSA-4v53-57pg-c464",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-07T16:30:04.845963Z"
+    },
+    {
+      "package": "org.lz4:lz4-java",
+      "version": "1.8.0",
+      "id": "GHSA-6cx8-rjf8-pr8g",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-07T16:30:05.557286Z"
+    },
+    {
+      "package": "org.lz4:lz4-java",
+      "version": "1.8.0",
+      "id": "GHSA-cmp6-m4wj-q63q",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:58.809735Z"
+    },
+    {
+      "package": "org.lz4:lz4-java",
+      "version": "1.8.0",
+      "id": "GHSA-gm45-99xc-r7wv",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-07T20:45:05.906321Z"
+    },
+    {
+      "package": "org.lz4:lz4-java",
+      "version": "1.8.0",
+      "id": "GHSA-mcr4-qmvw-px4g",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-07T20:45:06.908713Z"
+    },
+    {
+      "package": "org.lz4:lz4-java",
+      "version": "1.8.0",
+      "id": "GHSA-vqf4-7m7x-wgfc",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:58.551985Z"
+    },
+    {
+      "package": "org.lz4:lz4-java",
+      "version": "1.8.0",
+      "id": "GHSA-xx22-p4ch-683r",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:51:12.782091Z"
+    },
+    {
+      "package": "org.springframework:spring-beans",
+      "version": "6.0.21",
+      "id": "GHSA-96vf-qc2m-7q49",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-23T21:45:09.610719Z"
+    },
+    {
+      "package": "org.springframework:spring-context",
+      "version": "6.0.21",
+      "id": "GHSA-4gc7-5j7h-4qph",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:19.586027Z"
+    },
+    {
+      "package": "org.springframework:spring-context",
+      "version": "6.0.21",
+      "id": "GHSA-4wp7-92pw-q264",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:24.401937Z"
+    },
+    {
+      "package": "org.springframework:spring-core",
+      "version": "6.0.21",
+      "id": "GHSA-jmp9-x22r-554x",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:28.526913Z"
+    },
+    {
+      "package": "org.springframework:spring-web",
+      "version": "6.0.21",
+      "id": "GHSA-2rmj-mq67-h97g",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:55.885781Z"
+    },
+    {
+      "package": "org.springframework:spring-web",
+      "version": "6.0.21",
+      "id": "GHSA-4gc7-5j7h-4qph",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:19.586027Z"
+    },
+    {
+      "package": "org.springframework:spring-web",
+      "version": "6.0.21",
+      "id": "GHSA-549f-4rpc-3rw9",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-03T21:45:04.291264Z"
+    },
+    {
+      "package": "org.springframework:spring-web",
+      "version": "6.0.21",
+      "id": "GHSA-6r3c-xf4w-jxjm",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:25.010163Z"
+    },
+    {
+      "package": "org.springframework:spring-webmvc",
+      "version": "6.0.21",
+      "id": "GHSA-4773-3jfm-qmx3",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:37.345211Z"
+    },
+    {
+      "package": "org.springframework:spring-webmvc",
+      "version": "6.0.21",
+      "id": "GHSA-6hcq-hmm3-jj3c",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:51:00.075344Z"
+    },
+    {
+      "package": "org.springframework:spring-webmvc",
+      "version": "6.0.21",
+      "id": "GHSA-cqhh-73qg-8434",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-23T22:00:04.522572Z"
+    },
+    {
+      "package": "org.springframework:spring-webmvc",
+      "version": "6.0.21",
+      "id": "GHSA-cx7f-g6mp-7hqm",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:19.091945Z"
+    },
+    {
+      "package": "org.springframework:spring-webmvc",
+      "version": "6.0.21",
+      "id": "GHSA-g5vr-rgqm-vf78",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-28T16:00:23.315362Z"
+    },
+    {
+      "package": "org.springframework:spring-webmvc",
+      "version": "6.0.21",
+      "id": "GHSA-pc63-qcmh-9cmg",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-05T23:30:04.884745Z"
+    },
+    {
+      "package": "org.springframework:spring-webmvc",
+      "version": "6.0.21",
+      "id": "GHSA-r936-gwx5-v52f",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:27.662656Z"
+    },
+    {
+      "package": "org.springframework.boot:spring-boot",
+      "version": "3.1.12",
+      "id": "GHSA-rc42-6c7j-7h5r",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:24.246697Z"
+    },
+    {
+      "package": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+      "version": "3.1.12",
+      "id": "GHSA-qrf8-rpgm-gx6r",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-22T23:00:09.850098Z"
+    },
+    {
+      "package": "org.springframework.boot:spring-boot-autoconfigure",
+      "version": "3.1.12",
+      "id": "GHSA-qrf8-rpgm-gx6r",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-22T23:00:09.850098Z"
+    },
+    {
+      "package": "org.springframework.boot:spring-boot-starter-actuator",
+      "version": "3.1.12",
+      "id": "GHSA-mgvc-8q2h-5pgc",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:40.101209Z"
+    },
+    {
+      "package": "org.springframework.data:spring-data-commons",
+      "version": "3.1.12",
+      "id": "GHSA-5m4m-73w9-8433",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:51:08.050596Z"
+    },
+    {
+      "package": "org.springframework.data:spring-data-commons",
+      "version": "3.1.12",
+      "id": "GHSA-5vpf-xvv7-c8vh",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:51:08.062104Z"
+    },
+    {
+      "package": "org.springframework.data:spring-data-keyvalue",
+      "version": "3.1.12",
+      "id": "GHSA-xg2j-3hj6-pc24",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:12.497826Z"
+    },
+    {
+      "package": "org.springframework.retry:spring-retry",
+      "version": "2.0.6",
+      "id": "GHSA-2827-2mxx-j8pv",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-07-29T18:41:44.617631Z"
+    },
+    {
+      "package": "org.xerial.snappy:snappy-java",
+      "version": "1.1.8.4",
+      "id": "GHSA-55g7-9cwv-5qfv",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:49:57.806661Z"
+    },
+    {
+      "package": "org.xerial.snappy:snappy-java",
+      "version": "1.1.8.4",
+      "id": "GHSA-fjpj-2g6w-x25r",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:02.338471Z"
+    },
+    {
+      "package": "org.xerial.snappy:snappy-java",
+      "version": "1.1.8.4",
+      "id": "GHSA-gwq9-9ffj-mvrv",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-27T15:47:24.498155Z"
+    },
+    {
+      "package": "org.xerial.snappy:snappy-java",
+      "version": "1.1.8.4",
+      "id": "GHSA-pm27-vjq7-f5fv",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-12-23T22:00:04.352642Z"
+    },
+    {
+      "package": "org.xerial.snappy:snappy-java",
+      "version": "1.1.8.4",
+      "id": "GHSA-pqr6-cmr2-h8hf",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:08.421776Z"
+    },
+    {
+      "package": "org.xerial.snappy:snappy-java",
+      "version": "1.1.8.4",
+      "id": "GHSA-q233-g92q-qxp6",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-27T15:47:24.815707Z"
+    },
+    {
+      "package": "org.xerial.snappy:snappy-java",
+      "version": "1.1.8.4",
+      "id": "GHSA-qcwq-55hx-v3vh",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:50:08.419674Z"
+    },
+    {
+      "package": "org.xerial.snappy:snappy-java",
+      "version": "1.1.8.4",
+      "id": "GHSA-xqrx-qh46-34m7",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-10-27T15:47:25.122359Z"
+    },
+    {
+      "package": "org.xmlunit:xmlunit-core",
+      "version": "2.9.1",
+      "id": "GHSA-chfm-68vv-pvw5",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2024-12-05T05:28:04.518630Z"
+    },
+    {
+      "package": "org.yaml:snakeyaml",
+      "version": "1.33",
+      "id": "GHSA-mjmj-j48q-9wg2",
+      "aliases": [],
+      "summary": "",
+      "severity": [],
+      "database_specific": {},
+      "modified": "2026-09-10T03:49:50.365884Z"
+    }
+  ]
+}

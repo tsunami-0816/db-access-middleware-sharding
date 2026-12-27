@@ -1,0 +1,9 @@
+$ D:\lg\project\工作流测试\projects\db-access-middleware-sharding\scripts\devctl.py down
+rc=0 elapsed=4.7s
+--- stdout ---
+[app] stopped pid=60724
+[kafka] stop rc=0
+[compose stop] rc=0（数据卷保留）
+
+--- stderr ---
+

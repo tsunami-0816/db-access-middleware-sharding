@@ -1,0 +1,135 @@
+{
+  "ts": "2026-12-26 10:13:16",
+  "before": {
+    "byStatus": {
+      "PENDING": 426
+    },
+    "total": 426,
+    "last": [
+      {
+        "id": 426,
+        "topic": "order_events.DLT",
+        "event_id": "evt-q011101056-000009",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "write failed after 4 attempts: org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL gramm",
+        "payload": "{\"eventId\":\"evt-q011101056-000009\",\"userId\":800009,\"orderNo\":\"ORD-q011101056-000009\",\"amount\":59.5,\"status\":\"PAID\",\"sku\":\"SKU-9\",\"qty\":1,\"createdAt\":\"2026-12-26"
+      },
+      {
+        "id": 425,
+        "topic": "order_events.DLT",
+        "event_id": "evt-q011101056-000008",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "write failed after 4 attempts: org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL gramm",
+        "payload": "{\"eventId\":\"evt-q011101056-000008\",\"userId\":800008,\"orderNo\":\"ORD-q011101056-000008\",\"amount\":58.5,\"status\":\"CREATED\",\"sku\":\"SKU-8\",\"qty\":3,\"createdAt\":\"2026-12"
+      },
+      {
+        "id": 424,
+        "topic": "order_events.DLT",
+        "event_id": "evt-q011101056-000007",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "write failed after 4 attempts: org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL gramm",
+        "payload": "{\"eventId\":\"evt-q011101056-000007\",\"userId\":800007,\"orderNo\":\"ORD-q011101056-000007\",\"amount\":57.5,\"status\":\"DONE\",\"sku\":\"SKU-7\",\"qty\":2,\"createdAt\":\"2026-12-26"
+      },
+      {
+        "id": 423,
+        "topic": "order_events.DLT",
+        "event_id": "evt-q011101056-000006",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "write failed after 4 attempts: org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL gramm",
+        "payload": "{\"eventId\":\"evt-q011101056-000006\",\"userId\":800006,\"orderNo\":\"ORD-q011101056-000006\",\"amount\":56.5,\"status\":\"SENT\",\"sku\":\"SKU-6\",\"qty\":1,\"createdAt\":\"2026-12-26"
+      },
+      {
+        "id": 422,
+        "topic": "order_events.DLT",
+        "event_id": "evt-q011101056-000005",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "write failed after 4 attempts: org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL gramm",
+        "payload": "{\"eventId\":\"evt-q011101056-000005\",\"userId\":800005,\"orderNo\":\"ORD-q011101056-000005\",\"amount\":55.5,\"status\":\"PAID\",\"sku\":\"SKU-5\",\"qty\":3,\"createdAt\":\"2026-12-26"
+      }
+    ]
+  },
+  "replay": {
+    "http": 200,
+    "resp": {
+      "code": "0",
+      "message": "OK",
+      "data": {
+        "replayed": 5,
+        "failed": 0,
+        "remainingPending": 422
+      },
+      "traceId": "feb19864-8e89-463e-94c4-262713ac8a01"
+    }
+  },
+  "after": {
+    "byStatus": {
+      "PENDING": 425,
+      "REPLAYED": 5
+    },
+    "total": 430,
+    "last": [
+      {
+        "id": 430,
+        "topic": "order_events.DLT",
+        "event_id": "bad-q011101056-000",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "missing required field",
+        "payload": "{\"eventId\": \"bad-q011101056-000\", \"userId\": 1}"
+      },
+      {
+        "id": 429,
+        "topic": "order_events.DLT",
+        "event_id": "bad-q011091513-002",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "missing required field",
+        "payload": "{\"eventId\": \"bad-q011091513-002\", \"userId\": 1}"
+      },
+      {
+        "id": 428,
+        "topic": "order_events.DLT",
+        "event_id": null,
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "parse/invalid event",
+        "payload": "not-a-json-q011091513-001"
+      },
+      {
+        "id": 427,
+        "topic": "order_events.DLT",
+        "event_id": "bad-q011091513-000",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "missing required field",
+        "payload": "{\"eventId\": \"bad-q011091513-000\", \"userId\": 1}"
+      },
+      {
+        "id": 426,
+        "topic": "order_events.DLT",
+        "event_id": "evt-q011101056-000009",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "write failed after 4 attempts: org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL gramm",
+        "payload": "{\"eventId\":\"evt-q011101056-000009\",\"userId\":800009,\"orderNo\":\"ORD-q011101056-000009\",\"amount\":59.5,\"status\":\"PAID\",\"sku\":\"SKU-9\",\"qty\":1,\"createdAt\":\"2026-12-26"
+      }
+    ]
+  },
+  "metrics": {
+    "consumeRate": 0.5,
+    "lag": 3,
+    "failureRate": 3.9234,
+    "dlqCount": 430,
+    "batchSize": 200,
+    "backpressure": false,
+    "producedTotal": 0,
+    "insertedTotal": 0,
+    "duplicateSkipped": 0,
+    "failedTotal": 1691
+  }
+}

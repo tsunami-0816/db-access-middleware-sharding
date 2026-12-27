@@ -1,0 +1,159 @@
+{
+  "ts": "2026-12-26 10:45:17",
+  "probes": [
+    {
+      "id": "P1_odku_full_pipeline_sql",
+      "http": 200,
+      "resp": {
+        "code": "0",
+        "message": "OK",
+        "data": {
+          "traceId": "3ba8a0dd-1721-491a-91c3-0884c998e98f",
+          "columns": [],
+          "rows": [],
+          "rowCount": 1,
+          "elapsedMs": 1062,
+          "hitShards": [
+            "ds_a.t_order_1"
+          ],
+          "limited": false,
+          "rateLimited": false,
+          "degraded": false
+        },
+        "traceId": "3ba8a0dd-1721-491a-91c3-0884c998e98f"
+      }
+    },
+    {
+      "id": "P2_plain_insert_no_odku",
+      "http": 200,
+      "resp": {
+        "code": "0",
+        "message": "OK",
+        "data": {
+          "traceId": "e6b7af2a-e01e-4440-ab49-545107b35350",
+          "columns": [],
+          "rows": [],
+          "rowCount": 1,
+          "elapsedMs": 11,
+          "hitShards": [
+            "ds_a.t_order_1"
+          ],
+          "limited": false,
+          "rateLimited": false,
+          "degraded": false
+        },
+        "traceId": "e6b7af2a-e01e-4440-ab49-545107b35350"
+      }
+    },
+    {
+      "id": "P3_odku_minimal_cols",
+      "http": 200,
+      "resp": {
+        "code": "0",
+        "message": "OK",
+        "data": {
+          "traceId": "fedf2218-6bfc-4cdf-b53b-a311686361e2",
+          "columns": [],
+          "rows": [],
+          "rowCount": 1,
+          "elapsedMs": 11,
+          "hitShards": [
+            "ds_b.t_order_2"
+          ],
+          "limited": false,
+          "rateLimited": false,
+          "degraded": false
+        },
+        "traceId": "fedf2218-6bfc-4cdf-b53b-a311686361e2"
+      }
+    },
+    {
+      "id": "P4_select_user_4001",
+      "http": 200,
+      "resp": {
+        "code": "0",
+        "message": "OK",
+        "data": {
+          "traceId": "5f368884-3149-40bf-9303-6945c2afb084",
+          "columns": [
+            "id",
+            "order_no",
+            "user_id"
+          ],
+          "rows": [
+            [
+              2000001,
+              "NO-1-000000",
+              4001
+            ]
+          ],
+          "rowCount": 1,
+          "elapsedMs": 184,
+          "hitShards": [
+            "ds_a.t_order_1"
+          ],
+          "limited": false,
+          "rateLimited": false,
+          "degraded": false
+        },
+        "traceId": "5f368884-3149-40bf-9303-6945c2afb084"
+      }
+    }
+  ],
+  "up_rc": 0,
+  "up_seconds": 47.4,
+  "health_ok": true,
+  "token_ok": true,
+  "datasources": {
+    "http": 200,
+    "resp": {
+      "code": "0",
+      "message": "OK",
+      "data": [
+        {
+          "name": "m0",
+          "role": "master",
+          "port": 3311,
+          "ok": true,
+          "latencyMs": 1
+        },
+        {
+          "name": "s0",
+          "role": "slave",
+          "port": 3313,
+          "ok": true,
+          "latencyMs": 2
+        },
+        {
+          "name": "m1",
+          "role": "master",
+          "port": 3312,
+          "ok": true,
+          "latencyMs": 1
+        },
+        {
+          "name": "s1",
+          "role": "slave",
+          "port": 3314,
+          "ok": true,
+          "latencyMs": 2
+        },
+        {
+          "name": "redis",
+          "role": "cache",
+          "ok": true,
+          "latencyMs": 2
+        },
+        {
+          "name": "kafka",
+          "role": "broker",
+          "ok": true,
+          "latencyMs": 17
+        }
+      ],
+      "traceId": "a30e857f-baad-486e-a7c4-ec6f9cbdf218"
+    }
+  },
+  "total_seconds": 49.1,
+  "down_rc": 0
+}

@@ -1,0 +1,32 @@
+{
+  "m0.ds_a": {
+    "gz": "07_联调/evidence/reset_backup/m0_ds_a.sql.gz",
+    "gz_bytes": 1950745,
+    "raw_bytes": 12478937
+  },
+  "s0.ds_a": {
+    "gz": "07_联调/evidence/reset_backup/s0_ds_a.sql.gz",
+    "gz_bytes": 14994,
+    "raw_bytes": 97498
+  },
+  "m1.ds_b": {
+    "gz": "07_联调/evidence/reset_backup/m1_ds_b.sql.gz",
+    "gz_bytes": 1951338,
+    "raw_bytes": 12479070
+  },
+  "m1.db_audit": {
+    "gz": "07_联调/evidence/reset_backup/m1_db_audit.sql.gz",
+    "gz_bytes": 21230,
+    "raw_bytes": 289545
+  },
+  "s1.ds_b": {
+    "gz": "07_联调/evidence/reset_backup/s1_ds_b.sql.gz",
+    "gz_bytes": 14983,
+    "raw_bytes": 97498
+  },
+  "s1.shadow_db": {
+    "gz": "07_联调/evidence/reset_backup/s1_shadow_db.sql.gz",
+    "gz_bytes": 2003,
+    "raw_bytes": 12960
+  }
+}

@@ -1,0 +1,77 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< com.dbam:dbam-app >--------------------------
+[INFO] Building dbam-app 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dbam-app ---
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ dbam-app ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 52 source files with javac [debug release 17] to target\classes
+[INFO] /D:/lg/project/����������/projects/db-access-middleware-sharding/05_����/backend/src/main/java/com/dbam/service/SqlGuardService.java: D:\lg\project\����������\projects\db-access-middleware-sharding\05_����\backend\src\main\java\com\dbam\service\SqlGuardService.javaʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /D:/lg/project/����������/projects/db-access-middleware-sharding/05_����/backend/src/main/java/com/dbam/service/SqlGuardService.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dbam-app ---
+[INFO] skip non existing resourceDirectory D:\lg\project\����������\projects\db-access-middleware-sharding\05_����\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ dbam-app ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 9 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.0.0:test (default-test) @ dbam-app ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.dbam.common.SqlDigestTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s - in com.dbam.common.SqlDigestTest
+[INFO] Running com.dbam.pipeline.BatchAggregatorTest
+mvn.cmd : OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpa
+th has been appended
+所在位置 行:1 字符: 237
++ ... eSerialGC'; & mvn.cmd -o -B test *> '..\..\06_冒烟\evidence\mvn_test_st ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenJDK 64-Bit ...s been appended:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+08:41:19.872 [main] INFO com.dbam.pipeline.BatchAggregator -- [FLUSH] seq=1 size=1 waitedMs=11 inserted=1 duplicateSkipped=0
+08:41:19.883 [main] INFO com.dbam.pipeline.BatchAggregator -- [FLUSH] @PreDestroy ���� flush size=0 flushed=1
+08:41:19.890 [main] ERROR com.dbam.pipeline.BatchAggregator -- [FLUSH] д��ʧ�� size=2 failures=1���� ack����������ԣ����� 3 ������ת DLT��: java.lang.IllegalStateException: db down (simulated)
+08:41:19.890 [main] INFO com.dbam.pipeline.BatchAggregator -- [FLUSH] seq=1 size=3 waitedMs=0 inserted=3 duplicateSkipped=0
+08:41:19.895 [main] ERROR com.dbam.pipeline.BatchAggregator -- [FLUSH] д��ʧ�� size=2 failures=1���� ack����������ԣ����� 2 ������ת DLT��: java.lang.IllegalStateException: db down (simulated)
+08:41:19.896 [main] ERROR com.dbam.pipeline.BatchAggregator -- [FLUSH] д��ʧ�� size=2 failures=2���� ack����������ԣ����� 2 ������ת DLT��: java.lang.IllegalStateException: db down (simulated)
+08:41:20.192 [main] INFO com.dbam.pipeline.BatchAggregator -- [DLT] дʧ���� 2 �� -> order_events.DLT��retryCount=2��
+08:41:20.194 [main] ERROR com.dbam.pipeline.BatchAggregator -- [FLUSH] д��ʧ�� size=2 failures=3���� ack����������ԣ����� 2 ������ת DLT��: java.lang.IllegalStateException: db down (simulated)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.467 s - in com.dbam.pipeline.BatchAggregatorTest
+[INFO] Running com.dbam.pipeline.PipelineTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s - in com.dbam.pipeline.PipelineTest
+[INFO] Running com.dbam.service.DialectAdapterTest
+08:41:20.323 [main] WARN com.dbam.service.DialectAdapter -- [DIALECT] ROWNUM �󶨱��� �� LIMIT ?��D-32 ע���ھ���
+08:41:20.365 [main] WARN com.dbam.service.DialectAdapter -- [DIALECT] �Ӳ�ѯ�� ROWNUM ����д��ֻ������㣩: ROWNUM <= 10
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s - in com.dbam.service.DialectAdapterTest
+[INFO] Running com.dbam.service.RbacServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.01 s - in com.dbam.service.RbacServiceTest
+[INFO] Running com.dbam.service.ShadowVerifierTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s - in com.dbam.service.ShadowVerifierTest
+[INFO] Running com.dbam.service.SqlGuardServiceTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.21 s - in com.dbam.service.SqlGuardServiceTest
+[INFO] Running com.dbam.service.SqlRouteServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.02 s - in com.dbam.service.SqlRouteServiceTest
+[INFO] Running com.dbam.service.TokenBucketServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s - in com.dbam.service.TokenBucketServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 72, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  19.357 s
+[INFO] Finished at: 2026-12-26T08:41:20+08:00
+[INFO] ------------------------------------------------------------------------

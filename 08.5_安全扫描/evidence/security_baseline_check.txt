@@ -1,0 +1,26 @@
+﻿== 监听地址（全部应 127.0.0.1） ==
+127.0.0.1:3311
+127.0.0.1:3312
+127.0.0.1:3313
+127.0.0.1:3314
+127.0.0.1:6382
+127.0.0.1:8099
+127.0.0.1:9092
+127.0.0.1:9093
+== dbam MySQL 授权（无 FILE / SUPER / 全局写） ==
+GRANT USAGE ON *.* TO `dbam`@`%`
+GRANT ALL PRIVILEGES ON `ds\\_a`.* TO `dbam`@`%`
+GRANT ALL PRIVILEGES ON `ds_a`.* TO `dbam`@`%`
+GRANT ALL PRIVILEGES ON `shadow_db`.* TO `dbam`@`%`
+== .env Git 状态 ==
+git ls-files .env: []
+git check-ignore: .gitignore:38:.env	"projects/db-access-middleware-sharding/05_\344\273\243\347\240\201/.env"
+git grep 明文口令命中数: 0
+== Actuator 暴露 ==
+/actuator 200
+/actuator/health 200
+/actuator/metrics 200
+/actuator/info 200
+/actuator/env 404
+/actuator/beans 404
+/actuator/heapdump 404

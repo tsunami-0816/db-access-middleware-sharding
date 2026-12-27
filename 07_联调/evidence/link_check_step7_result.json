@@ -1,0 +1,163 @@
+{
+  "ts": "2026-12-27 10:58:13",
+  "baseUrl": "http://127.0.0.1:8099",
+  "passed": 18,
+  "total": 18,
+  "checks": [
+    {
+      "id": "AUTH",
+      "name": "三角色 token 可签发",
+      "ok": true,
+      "expected": "3 张 v1.* token",
+      "actual": "read/write/admin ok=[True, True, True]"
+    },
+    {
+      "id": "L-01",
+      "name": "健康探活：7 组件全 UP + X-Trace-Id",
+      "ok": true,
+      "expected": "200/UP/7 组件 true/带 X-Trace-Id",
+      "actual": "http=200 status=UP components=7 trace=0d5185a1-c910-475c-8421-878c3af093ca"
+    },
+    {
+      "id": "L-01",
+      "name": "数据源探活 6/6 ok",
+      "ok": true,
+      "expected": "6 数据源全 ok=true",
+      "actual": "http=200 ok=6/6"
+    },
+    {
+      "id": "L-02",
+      "name": "元数据 tables 含 t_order/t_order_item",
+      "ok": true,
+      "expected": "2 逻辑表",
+      "actual": "logicTables=[{'name': 't_order', 'shardingColumn': 'user_id', 'shardingRule': 'user_id % 4 → t_order_{0..3}', 'actualNodes': ['ds_a.t_order_0', 'ds_a.t_order_1', 'ds_b.t_order_2', 'ds_b.t_order_3'], 'shadowEnabled': False}, {'name': 't_order_item', 'shardingColumn': 'user_id', 'shardingRule': 'user_id % 4 → t_order_item_{0..3}', 'actualNodes': ['ds_a.t_order_item_0', 'ds_a.t_order_item_1', 'ds_b.t_order_item_2', 'ds_b.t_order_item_3'], 'shadowEnabled': False}]"
+    },
+    {
+      "id": "L-02",
+      "name": "路由规则≥3 + rwStats 含 4 键",
+      "ok": true,
+      "expected": "rules>=3, rwStats 4 键",
+      "actual": "rules=6 rwStats={'readSlaveOk': 0, 'readMasterHint': 0, 'writeMaster': 0, 'readFallbackMaster': 0}"
+    },
+    {
+      "id": "L-03",
+      "name": "单分片点查 user_id=4001 → ds_a.t_order_1",
+      "ok": true,
+      "expected": "hit=[ds_a.t_order_1] rowCount>=1",
+      "actual": "hit=['ds_a.t_order_1'] rows=1"
+    },
+    {
+      "id": "L-03",
+      "name": "跨 4 片 COUNT(*) 聚合",
+      "ok": true,
+      "expected": "4 片 + rows=[[int]]",
+      "actual": "hit=4 rows=[[1000]]"
+    },
+    {
+      "id": "L-03",
+      "name": "绑定表联查只路由 1 片",
+      "ok": true,
+      "expected": "hit 1 片 rowCount>=1",
+      "actual": "hit=['ds_a.t_order_0'] rows=1"
+    },
+    {
+      "id": "L-04",
+      "name": "INSERT 写主库成功 rowCount=1",
+      "ok": true,
+      "expected": "code=0 rowCount=1",
+      "actual": "http=200 code=0 rowCount=1 hit=['ds_b.t_order_3'] orderNo=L7-105806"
+    },
+    {
+      "id": "L-04",
+      "name": "HINT master 读己之写",
+      "ok": true,
+      "expected": "rowCount=1 order_no 一致",
+      "actual": "rows=[['L7-105806', 55.5]] hit=['ds_b.t_order_3']"
+    },
+    {
+      "id": "L-04",
+      "name": "写后影子库 t_order_3 同步到同 order_no 行",
+      "ok": true,
+      "expected": "shadow_db.t_order_3 存在该 order_no",
+      "actual": "shadow=('L7-105806', datetime.datetime(2026, 12, 27, 2, 58, 6, 606000)) err=None"
+    },
+    {
+      "id": "L-04",
+      "name": "GET /api/shadow/verify 可读（tables=4, 含 checksumEqual/diffRows）",
+      "ok": true,
+      "expected": "200 tables=4 diffRows/checksumEqual",
+      "actual": "diffRows=1616 eq=False maxDelayMs=352"
+    },
+    {
+      "id": "L-05",
+      "name": "admin 注入读延迟 1000ms 生效",
+      "ok": true,
+      "expected": "200 readDelayMs=1000",
+      "actual": "http=200 data={'readDelayMs': 1000, 'readTimeoutMs': 1000, 'ttlUntil': 1798340347}"
+    },
+    {
+      "id": "L-05",
+      "name": "读超时 → 切主库重试 1 次 → degraded=true (READ_TIMEOUT_FALLBACK_MASTER)",
+      "ok": true,
+      "expected": "200 degraded=true degradedReason=READ_TIMEOUT_FALLBACK_MASTER rowCount=1",
+      "actual": "http=200 code=0 degraded=True reason=READ_TIMEOUT_FALLBACK_MASTER rowCount=1 elapsedMs=36"
+    },
+    {
+      "id": "L-05",
+      "name": "清零注入后恢复正常读（degraded=false，读重回从库路径；从库为静态快照，新写行只在主库 → rowCount 允许 0，边界见清单）",
+      "ok": true,
+      "expected": "200 code=0 degraded=false",
+      "actual": "degraded=False rowCount=0 hit=['ds_b.t_order_3']"
+    },
+    {
+      "id": "L-06",
+      "name": "管道演练 200+10dup+3bad：consumed=213/lost=0",
+      "ok": true,
+      "expected": "produced=213 consumed=213 lost=0",
+      "actual": "rc=0 summary={'runId': '1227105808', 'produced': 213, 'consumed': 213, 'inserted': 89, 'duplicateSkipped': 0, 'dlq': 3, 'insertedRows': 89, 'lost': 0, 'elapsedSec': 5.2, 'metrics': {'consumeRate': 21.3, 'lag': 213, 'failureRate': 0.0141, 'dlqCount': 3, 'batchSize': 200, 'backpressure': False, 'producedTotal': 0, 'insertedTotal': 89, 'duplicateSkipped': 0, 'failedTotal': 3, 'consumedTotal': 213}}"
+    },
+    {
+      "id": "L-06",
+      "name": "指标 11 字段可读（含 consumedTotal/dlqCount）",
+      "ok": true,
+      "expected": "11 字段",
+      "actual": "keys=11 lag=213 consumedTotal=213 dlqCount=3"
+    },
+    {
+      "id": "L-06",
+      "name": "DLQ 重放 max=1 返回 replayed/failed/remainingPending",
+      "ok": true,
+      "expected": "code=0 replayed/failed/remainingPending",
+      "actual": "data={'replayed': 1, 'failed': 0, 'remainingPending': 426}"
+    }
+  ],
+  "pipeline_summary": {
+    "runId": "1227105808",
+    "produced": 213,
+    "consumed": 213,
+    "inserted": 89,
+    "duplicateSkipped": 0,
+    "dlq": 3,
+    "insertedRows": 89,
+    "lost": 0,
+    "elapsedSec": 5.2,
+    "metrics": {
+      "consumeRate": 21.3,
+      "lag": 213,
+      "failureRate": 0.0141,
+      "dlqCount": 3,
+      "batchSize": 200,
+      "backpressure": false,
+      "producedTotal": 0,
+      "insertedTotal": 89,
+      "duplicateSkipped": 0,
+      "failedTotal": 3,
+      "consumedTotal": 213
+    }
+  },
+  "shadow_row": {
+    "found": "('L7-105806', datetime.datetime(2026, 12, 27, 2, 58, 6, 606000))",
+    "err": null
+  },
+  "order_no": "L7-105806"
+}

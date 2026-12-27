@@ -1,0 +1,128 @@
+{
+  "/api/meta/shards": {
+    "shards": [
+      {
+        "shard": "ds_a.t_order_0",
+        "instance": "m0:3311",
+        "role": "master",
+        "rows": 5295
+      },
+      {
+        "shard": "ds_a.t_order_1",
+        "instance": "m0:3311",
+        "role": "master",
+        "rows": 5295
+      },
+      {
+        "shard": "ds_b.t_order_2",
+        "instance": "m1:3312",
+        "role": "master",
+        "rows": 5295
+      },
+      {
+        "shard": "ds_b.t_order_3",
+        "instance": "m1:3312",
+        "role": "master",
+        "rows": 5300
+      }
+    ]
+  },
+  "/api/meta/routes": {
+    "rules": [
+      {
+        "sqlType": "SELECT 带 user_id",
+        "route": "单分片 → ds_a/ds_b 对应 t_order_n（user_id % 4）",
+        "datasource": "rw → s0/s1（读从库）"
+      },
+      {
+        "sqlType": "SELECT 带 /* HINT: master */",
+        "route": "单分片 / 全路由不变，强制主库",
+        "datasource": "m0/m1（写库）"
+      },
+      {
+        "sqlType": "SELECT 无 user_id（COUNT/SUM/ORDER BY）",
+        "route": "全路由 4 片 → 内存归并",
+        "datasource": "rw → s0/s1"
+      },
+      {
+        "sqlType": "INSERT / UPDATE / DELETE 带 user_id",
+        "route": "单分片 → 对应 t_order_n",
+        "datasource": "m0/m1（写主库）"
+      },
+      {
+        "sqlType": "INSERT 走 SNOWFLAKE 主键",
+        "route": "id 列由 ShardingSphere 生成",
+        "datasource": "m0/m1"
+      },
+      {
+        "sqlType": "t_order ⨝ t_order_item（同 user_id）",
+        "route": "绑定表 → 同分片单路由（无笛卡尔）",
+        "datasource": "rw → s0/s1 或 m0/m1"
+      }
+    ],
+    "rwStats": {
+      "readSlaveOk": 333,
+      "readMasterHint": 46,
+      "writeMaster": 40,
+      "readFallbackMaster": 2
+    },
+    "ports": {
+      "m0": 3311,
+      "m1": 3312,
+      "s0": 3313,
+      "s1": 3314
+    }
+  },
+  "/api/shadow/verify": {
+    "tables": 4,
+    "diffRows": 21180,
+    "checksumEqual": false,
+    "maxDelayMs": 31,
+    "perTable": [
+      {
+        "table": "t_order_0",
+        "masterRows": 5295,
+        "shadowRows": 0,
+        "equal": false
+      },
+      {
+        "table": "t_order_1",
+        "masterRows": 5295,
+        "shadowRows": 0,
+        "equal": false
+      },
+      {
+        "table": "t_order_2",
+        "masterRows": 5295,
+        "shadowRows": 0,
+        "equal": false
+      },
+      {
+        "table": "t_order_3",
+        "masterRows": 5300,
+        "shadowRows": 5,
+        "equal": false
+      }
+    ]
+  },
+  "C26_docs": {
+    "readme_hits": {
+      "降级": true,
+      "方言": true,
+      "Oracle": true,
+      "单机": true
+    },
+    "design_hits": {
+      "架构": true,
+      "分片": true,
+      "降级": true,
+      "方言": true,
+      "Oracle": true
+    }
+  },
+  "devctl_status": {
+    "rc": 0,
+    "tail": "=== 组件状态 ===\n  mysql-m0   running    health=healthy\n  mysql-m1   running    health=healthy\n  mysql-s0   running    health=healthy\n  mysql-s1   running    health=healthy\n  redis      running    health=healthy\n  kafka       running\n  app         UP (http 200)\n"
+  },
+  "captured_at": "2026-12-28 03:31:46"
+}

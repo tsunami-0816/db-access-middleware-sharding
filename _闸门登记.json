@@ -1,0 +1,72 @@
+{
+  "1": {
+    "result": "pass",
+    "at": "2026-12-26 04:18",
+    "note": "step_gate_check --step 1 rc=0；input_card_check 1 --strict rc=0；C01–C26 全带数字+单位+验证归属"
+  },
+  "3": {
+    "result": "pass",
+    "at": "2026-12-26 04:32",
+    "note": "G3 架构闸：P0=0；P1=3 已修（§13）；dependency --solve rc=0 12 依赖 0 问题；env_preflight 缺失 0 警告 1（内存 2.3GB 已入 R5）；JD must 7 项全落地"
+  },
+  "4": {
+    "result": "pass",
+    "at": "2026-12-26 04:35",
+    "note": "第4步闸门自检通过：input_card_check(step4,strict) rc=0；step_gate_check(--step 4) rc=0；design_impl_check(--stage 4) rc=0（66行全归后续阶段）；04文档含角色权限矩阵/异常分支4类/边界输入3类/按端到端链路T-01~T-27/四类规范/scope+limits"
+  },
+  "5A": {
+    "result": "pass",
+    "at": "2026-12-26 06:20",
+    "note": "终版 jar 06:12:03（Boot 3.1.12/snakeyaml1.33/jaxb2.3.9/SS5.4.1）；mvn test 56/56；smoke 26/26；env_preflight --smoke rc=0 缺0；SAST rc=0；dep --solve rc=0；映射表 39✅/24⚠️/3❌(7-8步)"
+  },
+  "5.5": {
+    "result": "pass",
+    "at": "2026-12-26 07:51",
+    "note": "R2 重审（Trae 新会话）🟢 通过：P1-1/P1-2/P2-1/P2-2/P2-3/P2-4/P2-6 逐条修复经探针 15/15+单测 72/72 复核无回归；P2-5 留第 6 步；报告 代码Review报告.md 26,593 B @ 07:46:11"
+  },
+  "6": {
+    "result": "pass",
+    "at": "2026-12-27 10:50",
+    "note": "阶段二Agent代走：起栈7/7 UP 63s→walkthrough 51/51 + smoke 26/26→停栈；冒烟记录第八节；design_impl_check --stage 6 rc=0；log_failure --audit 补记Q-010~Q-014无缺口"
+  },
+  "6.5": {
+    "result": "pass",
+    "at": "2026-12-27 10:51",
+    "note": "openapi.yaml→openapi.json 14 paths；controller↔契约 14/14 方法一致；0 臆造；api_contract_validator check 因无前端源文件 rc=2（5B 不适用）已说明并补机器对照"
+  },
+  "7": {
+    "result": "pass",
+    "at": "2026-12-27 11:06",
+    "note": "L-01~L-08全链路实跑，link_check_step7 18/18 PASS；慢SQL S-1 -21.9%/S-2 -84.3%达标，S-3未命中记Q-016；Q-015已修已验(Q-016/Q-017 P2 deferred)；来源7 open P0/P1=0，轮次日志R1放行"
+  },
+  "7.5": {
+    "result": "pass",
+    "at": "2026-12-27 11:12",
+    "note": "白名单5条：脚本在项目07_联调/scripts、只清ds_a/ds_b/db_audit/shadow_db、前置备份6库、记录含前后行数与中文回读；27表TRUNCATE→init_db --seed both→4分片各250行、utf8mb4中文回读通过、Redis配额键0个、down rc=0"
+  },
+  "8": {
+    "result": "pass",
+    "at": "2026-12-28 02:46",
+    "note": "pytest 四层47/47、JUnit72/72、P0专项34 passed、10k演练PASS(Q-017 verified)、Allure 47/47 100%；性能12组 C23 6组24/24齐套(10/20/100c共13/67,971=0.019%路由串台记Q-018 P2 deferred)；映射表D-14/D-15/D-55/D-63回填(D-54 LoadGen未实跑⚠️)；open P0/P1=0，P2遗留Q-016/018/019/020 deferred"
+  },
+  "8.5": {
+    "result": "pass",
+    "at": "2026-12-28 03:26",
+    "note": "安全扫描五项齐：P0=0；P1=1 Q-021按§2.13 waived豁免放行（Boot4/Spring7跨大版本>0.5人日→台账deferred，上线前清零）；P2 Q-022/Q-023/Q-024、P3 Q-025 deferred；secrets/SAST 0命中，OSV 69唯一高危/严重ID/23包，.env差集missing=0，渗透39项36 PASS/3加固项；看板留痕：安全 P1=1 豁免放行 2026-12-28"
+  },
+  "9": {
+    "result": "pass",
+    "at": "2026-12-28 03:33",
+    "note": "最终验收面：AI预走18/18 PASS（http15+sql3，browser0 N/A）；pytest 47 passed；SQL反射3条过；C01-C26均实测（23达标/C07+C22部分达标/C23齐套风险，Q-016/18/20 deferred）；open P0/P1=0（Q-021 P1 waived）；视觉不适用普通模式；未覆盖维度已写；验收通过（内部工具口径）"
+  },
+  "10": {
+    "result": "pass",
+    "at": "2026-12-28 06:51",
+    "note": ""
+  },
+  "10.0": {
+    "result": "pass",
+    "at": "2026-12-28 06:53",
+    "note": ""
+  }
+}

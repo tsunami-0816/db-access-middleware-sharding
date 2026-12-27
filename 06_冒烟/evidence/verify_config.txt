@@ -1,0 +1,46 @@
+﻿==================================================
+环境就绪预检（step03 架构评审辅助）
+==================================================
+
+--- 工具版本 ---
+  ✅ java: 17.0
+  ✅ maven: 3.9
+  ✅ node: 22.23
+  ✅ npm: 10.9
+  ✅ docker: 29.6
+  ✅ docker compose: 5.1
+  ✅ python: 3.13
+
+--- 端口占用 ---
+  ✅ 端口 8080: 空闲
+  ✅ 端口 3306: 空闲
+  ✅ 端口 5432: 空闲
+  ❌ 端口 6379: 被占用（可能已有服务在跑，注意冲突）
+  ✅ 端口 9092: 空闲
+  ✅ 端口 8848: 空闲
+  ❌ 端口 9000: 被占用（可能已有服务在跑，注意冲突）
+  ❌ 端口 9001: 被占用（可能已有服务在跑，注意冲突）
+  ✅ 端口 8500: 空闲
+
+--- 内存 ---
+  ⚠️  内存: 总 15.7GB，可用仅 1.6GB（Docker Compose 起多服务可能吃紧）
+
+--- 配置值实测（--verify-config）---
+  发现 3 个环境文件: 05_代码\.env, 05_代码\.env.example.template, 05_代码\backend\.env.example.template
+  ❌ [05_代码\backend\.env.example.template] MYSQL localhost:3306 TCP 不通
+  ✅ [05_代码\backend\.env.example.template] REDIS localhost:6379 TCP 通
+     ❌ Redis 登录: PING 异常: b'-NOAUTH Authentication required.\r\n'
+  ❌ 05_代码\backend\.env.example.template 存在但没有对应的 .env（未完成配置）
+
+==================================================
+缺失 6 项，警告 1 项
+
+❌ 必须处理（架构里依赖这些工具才能落地）：
+  - 端口 6379: 被占用（可能已有服务在跑，注意冲突）
+  - 端口 9000: 被占用（可能已有服务在跑，注意冲突）
+  - 端口 9001: 被占用（可能已有服务在跑，注意冲突）
+  - [05_代码\backend\.env.example.template] MYSQL localhost:3306 TCP 不通（服务没起或端口写错）
+  - [05_代码\backend\.env.example.template] REDIS localhost:6379 Redis 认证失败: PING 异常: b'-NOAUTH Authentication required.\r\n'
+  - 05_代码\backend\.env.example.template 存在但没有对应的 .env（未完成配置）
+
+处理方式：工具缺失/版本不达标 → 装/升级工具，或回 step02 换技术栈；端口被占 → 停掉占用进程或换端口；配置/冒烟失败 → 按条目修 .env/端口/令牌后重跑。

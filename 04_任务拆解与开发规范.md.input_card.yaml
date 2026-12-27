@@ -1,0 +1,160 @@
+# step4 任务拆解与开发规范输入卡（G2 scope+limits / tasks 风险级别；5A 开工直接沿用）
+step: "4"
+project: db-access-middleware-sharding
+updated_at: "2026-12-26"
+sources:
+  - 01_项目基线说明书.md
+  - 02_架构设计/第一轮技术架构设计文档.md
+  - 03_评审报告/第一轮架构评审报告.md
+  - _设计实施映射表.md
+arch_ref: 02_架构设计/第一轮技术架构设计文档.md
+tasks:
+  - task_id: T-01
+    desc: 起栈基座（compose 5 容器 + init_db.py 12 分片表/3 审计表 + devctl.py up/down/status/logs + kafka-start.py + 4 profile 配置 + logback），devctl up 退出码 0 且 7 组件全 UP
+    risk: 关键
+    criterion_ref: C01、C25
+  - task_id: T-02
+    desc: ShardingSphere 最小启动验证（ShardingSphereBootSmokeTest：建 ShardingSphereDataSource 跑 1 INSERT + 1 SELECT；失败按架构 §1.4 走 plain 降级并记 Q-01）
+    risk: 高
+    criterion_ref: C01
+  - task_id: T-03
+    desc: 分片配置 + 单分片点查 hitShards 1 项 + 跨片 COUNT 4 项 + 绑定表联查 1 项（SqlRouteService + SqlRouteServiceTest 4 条）
+    risk: 高
+    criterion_ref: C02、C03
+  - task_id: T-04
+    desc: 分布统计 seed_orders.py + shard_stats.py（4 片各 250±5%）+ GET /api/meta/routes 返回规则表与 rwStats
+    risk: 中
+    criterion_ref: C04
+  - task_id: T-05
+    desc: 读写分离 rw 配置 + 100 读全落从库/50 写全落主库 + HINT master 强制主 + rwStats 计数
+    risk: 高
+    criterion_ref: C05
+  - task_id: T-06
+    desc: 延迟注入开关（Redis dbam:inject:*）+ 读超时主库重试 1 次 degraded=true + 恢复
+    risk: 中
+    criterion_ref: C06
+  - task_id: T-07
+    desc: 影子同步（shadow_db.t_order_n + sync_time）+ /api/shadow/verify 逐片 CRC32 比对 + !SHADOW 路由；diffRows=0、maxDelayMs<1000、影子失败不阻断主写
+    risk: 关键
+    criterion_ref: C07
+  - task_id: T-08
+    desc: 统一响应 {code,message,data,traceId} + GlobalExceptionHandler + TraceIdFilter + ErrorCode 枚举 + X-Trace-Id 响应头
+    risk: 中
+    criterion_ref: C12
+  - task_id: T-09
+    desc: Token 签发（HMAC Bearer）+ AuthInterceptor + RbacService 3 角色×3 类 SQL 共 9 条矩阵单测；401/403 错误码
+    risk: 关键
+    criterion_ref: C08、C09
+  - task_id: T-10
+    desc: SqlGuard 5 闸 + 表白名单 + 多语句/DDL/无 WHERE/无 LIMIT 拦截（SqlGuardServiceTest 6 条违规用例）
+    risk: 高
+    criterion_ref: C08
+  - task_id: T-11
+    desc: Redis Lua 令牌桶限流（rl:{operator} capacity 20 / refill 10/s）超限 429 RATE_429 + Redis 不可用降级放行（TokenBucketServiceTest 3 条）
+    risk: 关键
+    criterion_ref: C10、C11
+  - task_id: T-12
+    desc: execute 编排（鉴权→限流→校验→RBAC→执行）+ setQueryTimeout 超时 400 SQL_400_TIMEOUT + maxRows 100 行护栏 + 响应 5 类字段
+    risk: 高
+    criterion_ref: C08、C12
+  - task_id: T-13
+    desc: AuditService 写 t_sql_audit（6 必填字段齐全率 100%）+ SqlDigest 脱敏截断 512 + GET /api/audit/logs 分页过滤
+    risk: 高
+    criterion_ref: C12、C13
+  - task_id: T-14
+    desc: 元数据接口 GET /api/meta/tables、/api/meta/shards、/api/meta/routes 三接口 200 且字段齐全
+    risk: 中
+    criterion_ref: C04、C13
+  - task_id: T-15
+    desc: DialectAdapter 5 规则（ROWNUM/DUAL/NVL/DECODE/TO_DATE+SYSDATE/||）+ 终扫拒绝 Oracle 专有 + POST /api/dialect/translate
+    risk: 高
+    criterion_ref: C14
+  - task_id: T-16
+    desc: DialectAdapterTest 20 条一致性单测全绿（Tests run 20 Failures 0 Errors 0）
+    risk: 中
+    criterion_ref: C15
+  - task_id: T-17
+    desc: 批量消费 order_events + BatchAggregator（≥200 或 1s flush 兜底）+ 手动 ack + [FLUSH] 日志
+    risk: 高
+    criterion_ref: C16、C17
+  - task_id: T-18
+    desc: 幂等写 uk_event_id + INSERT ON DUPLICATE KEY UPDATE（重复 100 条行数不变、duplicateSkipped=100、单测 3 条）
+    risk: 关键
+    criterion_ref: C18
+  - task_id: T-19
+    desc: 背压降批（lag>2000 批 50 日志 [BACKPRESSURE]）+ GET /api/pipeline/metrics 四项
+    risk: 高
+    criterion_ref: C19
+  - task_id: T-20
+    desc: 本地重试 3 次 → DLT order_events.DLT + t_dlq(PENDING) → admin POST /api/pipeline/dlq/replay 重放成功 REPLAYED 落库
+    risk: 高
+    criterion_ref: C20
+  - task_id: T-21
+    desc: 10000 条管道演练 pipeline_drill.py（produced=inserted=10000 lost=0，≤10 分钟）
+    risk: 中
+    criterion_ref: C16、C20
+  - task_id: T-22
+    desc: SlowSqlRecorder（>100ms 写 t_slow_sql 含 hit_shards/pool_wait_ms）+ TimingDataSource 连接池等待 + GET /api/slow-sql
+    risk: 中
+    criterion_ref: C21
+  - task_id: T-23
+    desc: 造数 5 万行/片 + 3 条慢 SQL EXPLAIN/耗时前后对比 + 补 3 索引 + 07_联调/慢SQL优化报告.md
+    risk: 中
+    criterion_ref: C22
+  - task_id: T-24
+    desc: LoadGen 3 场景×2 并发（6 组）+ 07_压测/压测汇总表.md + 报告（QPS/P50/P95/P99/错误率/限流次数）
+    risk: 中
+    criterion_ref: C23
+  - task_id: T-25
+    desc: README.md + docs/设计文档.md + docs/预研笔记.md + docs/openapi.yaml（13 路径）
+    risk: 低
+    criterion_ref: C26
+  - task_id: T-26
+    desc: JUnit 补齐 ≥49 条全绿 + 08_测试/p0_cases.json ≥40 条（每条带 C 编号）
+    risk: 中
+    criterion_ref: C24
+  - task_id: T-27
+    desc: smoke.py 12+ 断言 + devctl down→up 冷启动复跑成功并留耗时
+    risk: 关键
+    criterion_ref: C24、C25
+scope:
+  files_in_scope:
+    - "05_代码/backend/**"
+    - "05_代码/loadgen/**"
+    - "05_代码/docker-compose.yml"
+    - "05_代码/.env.example.template"
+    - "05_代码/docs/**"
+    - "05_代码/README.md"
+    - "06_冒烟/evidence/**"
+    - "scripts/devctl.py"
+    - "scripts/init_db.py"
+    - "scripts/seed_orders.py"
+    - "scripts/shard_stats.py"
+    - "scripts/kafka-start.py"
+    - "scripts/produce_events.py"
+    - "scripts/pipeline_drill.py"
+    - "scripts/seed_slow_sql.py"
+    - "scripts/slow_sql_opt.py"
+    - "scripts/smoke.py"
+  out_of_scope:
+    - "05_代码/frontend/**"
+    - "01_项目基线说明书.md"
+    - "02_架构设计/**"
+    - "03_评审报告/**"
+    - "07_压测/**"
+    - "07_联调/**"
+    - "08_测试/**"
+    - "09_验收/**"
+    - "10_交付/**"
+    - "projects/_队列/**"
+    - "WORKFLOW_SOP.md"
+    - "scripts/auto_round.py"
+    - "scripts/queue_guard.py"
+    - "scripts/dependency_checker.py"
+    - "scripts/workflow_completion_check.py"
+    - "scripts/design_impl_check.py"
+limits:
+  max_files: 80
+  max_attempts: 6
+  timeout_min: 150
+note: 5A 开工沿用的 scope/limits：in/out 不相交；限额 80 文件 / 同错最多修 6 轮 / 单轮 150 分钟。pom 硬约束：必须写 org.apache.shardingsphere:shardingsphere-jdbc-core:5.4.1，禁写 shardingsphere-jdbc（只有 pom 无 jar）；风险级别=关键的 T-01/T-07/T-09/T-11/T-18/T-27 进 5.5 独立 Review 必出风险变更确认清单。

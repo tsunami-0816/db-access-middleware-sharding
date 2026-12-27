@@ -1,0 +1,56 @@
+[walkthrough] base = http://127.0.0.1:8099
+  PASS health 200/UP/code=0 | http=200 code=0 status=UP
+  PASS health 7 组件均 UP | 7 个: {'mysql_m0': {'ok': True, 'latencyMs': 3, 'port': 3311}, 'mysql_s0': {'ok': True, 'latencyMs': 2, 'port': 3313}, 'mysql_m1': {'ok': True, 'latencyMs': 1, '
+  PASS 响应头带 X-Trace-Id | x-trace-id=b3886e82-f770-4274-8e07-cb01ba0a64b4
+  PASS datasources 6/6 ok | http=200, ok=6/6
+  PASS read token 返回 v1. 前缀 | http=200 token=v1.…
+  PASS write token 返回 v1. 前缀 | http=200
+  PASS admin token 返回 v1. 前缀 | http=200
+  PASS meta/tables 2 张逻辑表（t_order、t_order_item） | http=200 n=2 names=['t_order', 't_order_item']
+  PASS meta/shards 4 片且行数均为整数 | http=200 rows=[353, 355, 354, 360]
+  PASS meta/routes 规则+rwStats.readSlaveOk | http=200 rules=6 rwStats_keys=['readSlaveOk', 'readMasterHint', 'writeMaster', 'readFallbackMaster']
+  PASS 命中单分片 ds_a.t_order_1 且 rowCount≥1 | code=0 hit=['ds_a.t_order_1'] rows=1 elapsedMs=2427
+  PASS 响应字段齐全（traceId/columns/rows/rowCount/elapsedMs/hitShards/limited/rateLimited/degraded） | ['columns', 'degraded', 'elapsedMs', 'hitShards', 'limited', 'rateLimited', 'rowCount', 'rows', 'traceId']
+  PASS hit 4 片且 rows=[[总数]] | hit=['ds_a.t_order_0', 'ds_a.t_order_1', 'ds_b.t_order_2', 'ds_b.t_order_3'] rows=[[1000]]
+  PASS 联查命中 1 片且返回行≥1 | uid=4000 code=0 hit=['ds_a.t_order_0'] rows=1
+  PASS INSERT rowCount=1 | http=200 code=0 rowCount=1 hit=['ds_b.t_order_3'] orderNo=WALK-104819
+  PASS HINT master 读回 1 行且 order_no 一致 | rowCount=1 hit=['ds_b.t_order_3'] rows=[['WALK-104819', 7, 66.6]]
+  PASS 带 WHERE UPDATE rowCount=1 | code=0 rowCount=1 hit=['ds_b.t_order_3']
+  PASS UPDATE 后读回 amount=88.8 | amount=88.8
+  PASS read 角色 INSERT 被拒 AUTH_403_ROLE_DENIED | http=403 code=AUTH_403_ROLE_DENIED
+  PASS DROP TABLE → SQL_403_DDL | http=403 code=SQL_403_DDL msg=白名单拒绝：DDL
+  PASS 注释前缀 /* c */ DROP TABLE → SQL_403_DDL | http=403 code=SQL_403_DDL msg=白名单拒绝：DDL
+  PASS 无 WHERE DELETE → SQL_403_DELETE_NO_WHERE | http=403 code=SQL_403_DELETE_NO_WHERE msg=白名单拒绝：无 WHERE 的 DELETE
+  PASS 无 WHERE UPDATE → SQL_403_UPDATE_NO_WHERE | http=403 code=SQL_403_UPDATE_NO_WHERE msg=白名单拒绝：无 WHERE 的 UPDATE
+  PASS SELECT * 无 LIMIT → SQL_403_ROW_LIMIT | http=403 code=SQL_403_ROW_LIMIT msg=SELECT * 必须带 LIMIT
+  PASS 非白名单表 t_sql_audit → SQL_403_TABLE_NOT_ALLOWED | http=403 code=SQL_403_TABLE_NOT_ALLOWED msg=表不在白名单: t_sql_audit
+  PASS NVL + ROWNUM <= 5 → IFNULL + LIMIT 5 | SELECT IFNULL(amount, 0) FROM t_order WHERE user_id = 1 LIMIT 5
+  PASS TO_DATE → DATE '2026-01-01' | SELECT DATE '2026-01-01' FROM t_order LIMIT 1
+  PASS START WITH/CONNECT BY 拒绝 SQL_400_DIALECT_UNSUPPORTED | code=SQL_400_DIALECT_UNSUPPORTED unsupported=True
+  PASS 审计日志 admin 可见且字段齐（traceId/sqlDigest/hitShards/status） | http=200 total=123 首条keys=['traceId', 'operator', 'role', 'sqlType', 'sqlDigest', 'hitShards', 'elapsedMs', 'rowCount', 'limited', 'rateLimited', 'degraded', 's
+  PASS 慢 SQL 列表 admin 可见 | http=200 total=23
+  PASS 管道指标 11 字段齐全（含 consumedTotal） | keys=11 miss=[] sample={lag:1, insertedTotal:0, consumedTotal:1}
+  PASS 影子校验 tables=4 且含 checksumEqual/diffRows | http=200 tables=4 diffRows=1413 eq=False
+  PASS 死信重放 max=1 返回 replayed/failed/remainingPending | code=0 data={'replayed': 1, 'failed': 0, 'remainingPending': 422}
+  PASS shard_stats.py rc=0 | rc=0   ds_b.t_order_item_2    rows=250      pct=25.0% dev=+0.00% /   ds_b.t_order_item_3    rows=250      pct=25.0% dev=+0.00% / 均匀度判定：PASS（每片偏差 ≤ 5%）
+  PASS 错误 secret 被拒 | http=401 code=AUTH_401_TOKEN_INVALID
+  PASS 无 token 被拒 | http=401 code=AUTH_401_TOKEN_MISSING
+  PASS 多语句被拒 | http=400 code=SQL_400_MULTI_STATEMENT msg=不允许多语句
+  PASS 语法错误返回 4xx 业务错误码 | http=400 code=SQL_400_PARSE_ERROR msg=SQL 解析失败: net.sf.jsqlparser.parser.ParseException: Encountered unexpected token: "SELECT" <K_SELECT>
+    at line 1, column
+  PASS read GET /api/audit/logs 被拒 | http=403 code=AUTH_403_ROLE_DENIED
+  PASS read GET /api/slow-sql 被拒 | http=403 code=AUTH_403_ROLE_DENIED
+  PASS read GET /api/pipeline/metrics 被拒 | http=403 code=AUTH_403_ROLE_DENIED
+  PASS read GET /api/shadow/verify 被拒 | http=403 code=AUTH_403_ROLE_DENIED
+  PASS read POST /api/admin/inject/delay 被拒 | http=403 code=AUTH_403_ROLE_DENIED
+  PASS write GET /api/audit/logs 被拒 | http=403 code=AUTH_403_ROLE_DENIED
+  PASS write GET /api/pipeline/metrics 被拒 | http=403 code=AUTH_403_ROLE_DENIED
+  PASS write POST /api/pipeline/dlq/replay 被拒 | http=403 code=AUTH_403_ROLE_DENIED
+  PASS write 带 WHERE DELETE 放行（0 行，不报 403） | http=200 code=0 rowCount=0
+  PASS admin POST /api/admin/inject/delay {0,0} → 200（清零=不注入） | http=200 code=0 data={'readDelayMs': 0, 'readTimeoutMs': 0, 'ttlUntil': 1798340001}
+  PASS write GET /api/meta/tables → 200 | http=200 code=0
+  PASS admin GET /api/meta/tables → 200 | http=200 code=0
+  PASS write POST /api/dialect/translate → 200 | http=200 code=0
+
+[walkthrough] 51/51 通过
+[walkthrough] 结果已写 D:\lg\project\工作流测试\projects\db-access-middleware-sharding\06_冒烟\evidence\walkthrough_result_step6.json

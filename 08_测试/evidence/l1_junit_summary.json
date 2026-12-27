@@ -1,0 +1,18 @@
+{
+  "total": 72,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "dialectAdapterTests": 31,
+  "suites": {
+    "com.dbam.common.SqlDigestTest": 2,
+    "com.dbam.pipeline.BatchAggregatorTest": 3,
+    "com.dbam.pipeline.PipelineTest": 5,
+    "com.dbam.service.DialectAdapterTest": 31,
+    "com.dbam.service.RbacServiceTest": 9,
+    "com.dbam.service.ShadowVerifierTest": 2,
+    "com.dbam.service.SqlGuardServiceTest": 12,
+    "com.dbam.service.SqlRouteServiceTest": 5,
+    "com.dbam.service.TokenBucketServiceTest": 3
+  }
+}

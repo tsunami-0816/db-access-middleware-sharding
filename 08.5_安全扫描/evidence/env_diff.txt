@@ -1,0 +1,21 @@
+declared=18 referenced=17 missing=0 extra=1
+referenced keys:
+  BACKEND_PORT: backend/src/main/resources/application.yml
+  DBAM_DB_AUDIT_PORT: backend/src/main/resources/application.yml
+  DBAM_DB_HOST: backend/src/main/resources/application.yml
+  DBAM_DB_M0_PORT: backend/src/main/resources/application.yml
+  DBAM_DB_M1_PORT: backend/src/main/resources/application.yml
+  DBAM_DB_PASSWORD: backend/src/main/resources/application.yml, docker-compose.yml
+  DBAM_DB_ROOT_PASSWORD: docker-compose.yml
+  DBAM_DB_S0_PORT: backend/src/main/resources/application.yml
+  DBAM_DB_S1_PORT: backend/src/main/resources/application.yml
+  DBAM_KAFKA_BOOTSTRAP: backend/src/main/resources/application.yml
+  DBAM_KAFKA_DIR: scripts/kafka-start.py, scripts/produce_events.py
+  DBAM_PIPELINE_AUTO_STARTUP: backend/src/main/resources/application.yml
+  DBAM_REDIS_HOST: backend/src/main/resources/application.yml
+  DBAM_REDIS_PORT: backend/src/main/resources/application.yml
+  DBAM_SHADOW_RULE_ENABLED: backend/src/main/resources/application.yml
+  DBAM_TOKEN_SECRET: backend/src/main/resources/application.yml
+  JAVA_HOME: scripts/devctl.py, scripts/kafka-start.py, scripts/produce_events.py
+missing (代码引用但 .env.example.template 缺失): 无
+extra (.env.example.template 有但未被上述扫描引用): PROJECT_NAME

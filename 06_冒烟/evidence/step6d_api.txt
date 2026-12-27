@@ -1,0 +1,24 @@
+$ D:\lg\project\工作流测试\_tmp\dbam_api_recheck.py
+rc=0 elapsed=1.0s
+--- stdout ---
+PASS D-22-1 DDL: DROP TABLE: http=403 code=SQL_403_DDL (expect 403/SQL_403_DDL)
+PASS D-22-2 DDL 伪装（块注释前缀）: http=403 code=SQL_403_DDL (expect 403/SQL_403_DDL)
+PASS D-22-3 DELETE 无 WHERE: http=403 code=SQL_403_DELETE_NO_WHERE (expect 403/SQL_403_DELETE_NO_WHERE)
+PASS D-22-4 UPDATE 无 WHERE: http=403 code=SQL_403_UPDATE_NO_WHERE (expect 403/SQL_403_UPDATE_NO_WHERE)
+PASS D-22-5 SELECT * 无 LIMIT: http=403 code=SQL_403_ROW_LIMIT (expect 403/SQL_403_ROW_LIMIT)
+PASS D-22-6 非白名单表: http=403 code=SQL_403_TABLE_NOT_ALLOWED (expect 403/SQL_403_TABLE_NOT_ALLOWED)
+PASS D-22-ok 对照：合法 SELECT * 带 LIMIT（应放行）: http=200 code=0 (expect 200/0)
+PASS D-32-1 ROWNUM <= 10 → LIMIT 10: code=0 translated='SELECT id, order_no FROM t_order WHERE user_id = 7 LIMIT 10' rules=['ROWNUM_TO_LIMIT'] reasons=[]
+PASS D-32-2 ROWNUM <= ? 绑定变量 → LIMIT ?: code=0 translated='SELECT id FROM t_order LIMIT ?' rules=['ROWNUM_TO_LIMIT'] reasons=[]
+PASS D-32-3 ROWNUM < ? 拿不准 → 拒绝: code=SQL_400_DIALECT_UNSUPPORTED translated=None rules=[] reasons=['ROWNUM_BIND_LT']
+PASS D-34-1 TO_DATE('yyyy-mm-dd') → DATE 字面量: code=0 translated="SELECT DATE '2026-01-01' FROM dual" rules=['DATE_PRECISION'] reasons=[]
+PASS D-34-2 TRUNC(SYSDATE) → DATE(NOW()): code=0 translated='SELECT DATE(NOW()) FROM dual' rules=['DATE_PRECISION'] reasons=[]
+PASS D-34-3 SYSTIMESTAMP → NOW(6): code=0 translated='SELECT NOW(6) FROM dual' rules=['DATE_PRECISION'] reasons=[]
+PASS D-34-4 TO_DATE 格式串非 yyyy-mm-dd → 拒绝: code=SQL_400_DIALECT_UNSUPPORTED translated=None rules=[] reasons=['TO_DATE_FORMAT']
+PASS D-35-1 a ‖ b → CONCAT(a,b): code=0 translated='SELECT CONCAT(a, b) FROM t_order' rules=['CONCAT_PIPE'] reasons=[]
+PASS D-35-2 a ‖ b ‖ c → CONCAT(CONCAT(a,b),c): code=0 translated='SELECT CONCAT(CONCAT(a, b), c) FROM t_order' rules=['CONCAT_PIPE'] reasons=[]
+PASS D-35-3 字面量内 'a‖b' 不动: code=0 translated="SELECT 'a‖b' FROM dual" rules=[] reasons=[]
+SUMMARY 17/17 PASS
+
+--- stderr ---
+

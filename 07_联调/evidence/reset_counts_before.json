@@ -1,0 +1,41 @@
+{
+  "m0.ds_a": {
+    "t_order_0": 50000,
+    "t_order_1": 50000,
+    "t_order_item_0": 250,
+    "t_order_item_1": 250
+  },
+  "s0.ds_a": {
+    "t_order_0": 250,
+    "t_order_1": 250,
+    "t_order_item_0": 250,
+    "t_order_item_1": 250
+  },
+  "m1.ds_b": {
+    "t_order_2": 50000,
+    "t_order_3": 50000,
+    "t_order_item_2": 250,
+    "t_order_item_3": 250
+  },
+  "m1.db_audit": {
+    "t_dlq": 445,
+    "t_slow_sql": 29,
+    "t_sql_audit": 148
+  },
+  "s1.ds_b": {
+    "t_order_2": 250,
+    "t_order_3": 250,
+    "t_order_item_2": 250,
+    "t_order_item_3": 250
+  },
+  "s1.shadow_db": {
+    "t_order_0": 2,
+    "t_order_1": 2,
+    "t_order_2": 1,
+    "t_order_3": 8,
+    "t_order_item_0": 0,
+    "t_order_item_1": 0,
+    "t_order_item_2": 0,
+    "t_order_item_3": 0
+  }
+}

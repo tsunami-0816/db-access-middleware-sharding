@@ -1,0 +1,67 @@
+﻿=== devctl down（本轮 10.7 收尾） ===
+[app] stopped pid=143644
+[kafka] stop rc=0
+[compose stop] rc=0（数据卷保留）
+
+=== 端口复查（本项目端口 8099/3311-3314/6382/9092/9093） ===
+8099: FREE (no LISTEN)
+3311: FREE (no LISTEN)
+3312: FREE (no LISTEN)
+3313: FREE (no LISTEN)
+3314: FREE (no LISTEN)
+6382: FREE (no LISTEN)
+9092: FREE (no LISTEN)
+9093: FREE (no LISTEN)
+
+=== 残留本项目进程（java/dbam 命令行匹配） ===
+无
+
+=== 容器（docker ps -a） ===
+iot-bridge-mosquitto | Exited (0) 23 hours ago | 
+iot-bridge-mysql | Exited (0) 23 hours ago | 
+dbam-mysql-m0 | Exited (0) 12 seconds ago | 
+dbam-mysql-s0 | Exited (0) 12 seconds ago | 
+dbam-redis | Exited (0) 13 seconds ago | 
+dbam-mysql-s1 | Exited (0) 12 seconds ago | 
+dbam-mysql-m1 | Exited (0) 12 seconds ago | 
+iot-bridge-redis | Exited (0) 23 hours ago | 
+iot-bridge-rabbitmq | Exited (137) 23 hours ago | 
+ecom-mysql | Exited (137) 5 hours ago | 
+swa-rabbitmq | Exited (255) 6 weeks ago | 4369/tcp, 5671/tcp, 15671/tcp, 15691-15692/tcp, 25672/tcp, 0.0.0.0:5673->5672/tcp, 0.0.0.0:15673->15672/tcp
+nestjs-mysql | Exited (255) 6 weeks ago | 33060/tcp, 0.0.0.0:3310->3306/tcp
+swa-mysql | Exited (255) 6 weeks ago | 33060/tcp, 0.0.0.0:3310->3306/tcp
+rag-minio | Exited (0) 35 hours ago | 
+rag-redis | Exited (0) 35 hours ago | 
+rag-rabbitmq | Exited (137) 35 hours ago | 
+rag-qdrant | Exited (143) 35 hours ago | 
+rag-mysql | Exited (137) 35 hours ago | 
+
+=== 数据卷（未删） ===
+05__dbam-mysql-m0-data
+05__dbam-mysql-m1-data
+05__dbam-mysql-s0-data
+05__dbam-mysql-s1-data
+05__iot_bridge_mysql_data
+05__iot_bridge_rabbitmq_data
+8fe81e45ef72cedc5a02a7e5e83a11dec3bf7a74187c5826026625890366b3cf
+71e7fe4091e0a559d6454f3ef72300150f835d8e461bcb2deda206c91a74e856
+330ef8e414b79eedf188b1a2b0623a5e564319e8fc39c9caf30badff4520582d
+4745249c08c4243ba3f91f6dbe50d6dbfcca4be90d9a0b1b9fa5013704d4cbe9
+a57dcdd94b0195263f40bb7cf9fecf58be3126b6a02b217389802a562c2aa7c6
+a5978fdd44aa388a325883445cc97470f911303d60c6403d1c8f82842240a1b6
+b26ca7527a9ef1526343c7a3083970b7aad86826491bac588ed56e4dbbac5038
+enterprise-rag-java_minio-config
+enterprise-rag-java_minio-data
+enterprise-rag-java_mysql-conf
+enterprise-rag-java_mysql-data
+enterprise-rag-java_mysql-log
+enterprise-rag-java_qdrant-data
+enterprise-rag-java_qdrant-snapshots
+enterprise-rag-java_rabbitmq-data
+enterprise-rag-java_rabbitmq-log
+enterprise-rag-java_redis-conf
+enterprise-rag-java_redis-data
+nestjs-mysql-data
+
+=== 空间回收 ===
+已删：_tmp/kafka（旧版解压残留，运行期实际用 D:\dbam-kafka）、08_测试/qa-automation/.pytest_cache、08_测试/qa-automation/reports/allure-results；合计释放约 235.2 MB。保留：源码、文档/证据、数据库数据卷、05_代码/backend/target（含 dbam-app.jar 105.21 MB，便于复跑）。

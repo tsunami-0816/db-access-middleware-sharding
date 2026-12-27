@@ -1,0 +1,51 @@
+﻿{
+    "meta":  {
+                 "baseUrl":  "http://127.0.0.1:8099",
+                 "levels":  [
+                                10,
+                                20,
+                                50,
+                                100
+                            ],
+                 "scenarios":  [
+                                   "single_shard",
+                                   "cross_shard_count",
+                                   "binding_join"
+                               ],
+                 "durationSec":  10.0,
+                 "tool":  "python-threading（本机未安装 JMeter，降级）",
+                 "generatedAt":  "2026-12-28 02:33:59"
+             },
+    "result":  {
+                   "scenario":  "binding_join",
+                   "concurrency":  50,
+                   "duration_sec":  10.08,
+                   "total":  6098,
+                   "success":  6098,
+                   "rateLimited":  0,
+                   "otherErrors":  0,
+                   "qps_total":  605.18,
+                   "qps_success":  605.18,
+                   "errorRate":  0.0,
+                   "statusDist":  {
+                                      "200":  6098
+                                  },
+                   "latencyMsSuccess":  {
+                                            "count":  6098,
+                                            "p50":  79.43,
+                                            "p95":  122.07,
+                                            "p99":  145.08,
+                                            "max":  191.89,
+                                            "avg":  82.19
+                                        },
+                   "latencyMsAll":  {
+                                        "count":  6098,
+                                        "p50":  79.43,
+                                        "p95":  122.07,
+                                        "p99":  145.08,
+                                        "max":  191.89,
+                                        "avg":  82.19
+                                    },
+                   "startedAt":  "2026-12-28 02:33:29"
+               }
+}

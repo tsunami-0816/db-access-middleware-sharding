@@ -1,0 +1,38 @@
+{
+  "ts": "2026-12-26 08:44:45",
+  "before": {
+    "byStatus": {},
+    "total": 0,
+    "last": []
+  },
+  "replay": {
+    "http": 200,
+    "resp": {
+      "code": "0",
+      "message": "OK",
+      "data": {
+        "replayed": 0,
+        "failed": 0,
+        "remainingPending": 0
+      },
+      "traceId": "ea3971b3-6618-4363-a661-e4a9f57630b8"
+    }
+  },
+  "after": {
+    "byStatus": {},
+    "total": 0,
+    "last": []
+  },
+  "metrics": {
+    "consumeRate": 0.0,
+    "lag": 0,
+    "failureRate": 0.0,
+    "dlqCount": 0,
+    "batchSize": 200,
+    "backpressure": false,
+    "producedTotal": 0,
+    "insertedTotal": 0,
+    "duplicateSkipped": 0,
+    "failedTotal": 0
+  }
+}

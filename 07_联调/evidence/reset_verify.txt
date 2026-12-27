@@ -1,0 +1,11 @@
+m0.ds_a: t_order_0=250, t_order_1=250, t_order_item_0=250, t_order_item_1=250
+m1.db_audit: t_dlq=0, t_slow_sql=0, t_sql_audit=0
+m1.ds_b: t_order_2=250, t_order_3=250, t_order_item_2=250, t_order_item_3=250
+s0.ds_a: t_order_0=250, t_order_1=250, t_order_item_0=250, t_order_item_1=250
+s1.ds_b: t_order_2=250, t_order_3=250, t_order_item_2=250, t_order_item_3=250
+s1.shadow_db: t_order_0=0, t_order_1=0, t_order_2=0, t_order_3=0, t_order_item_0=0, t_order_item_1=0, t_order_item_2=0, t_order_item_3=0
+chinese_probe_rc=0
+chinese_probe_stdout=中文回读-验证	中文商品-utf8mb4
+250
+chinese_probe_stderr_tail=mysql: [Warning] Using a password on the command line interface can be insecure.
+chinese_readback_ok=True

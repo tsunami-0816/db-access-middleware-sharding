@@ -1,0 +1,139 @@
+{
+  "ts": "2026-12-26 08:43:01",
+  "steps": [
+    {
+      "tag": "before",
+      "code": 200,
+      "diffRows": 1004,
+      "checksumEqual": false,
+      "maxDelayMs": 0,
+      "perTable": {
+        "t_order_0": [
+          250,
+          0,
+          false
+        ],
+        "t_order_1": [
+          250,
+          0,
+          false
+        ],
+        "t_order_2": [
+          250,
+          0,
+          false
+        ],
+        "t_order_3": [
+          254,
+          0,
+          false
+        ]
+      }
+    },
+    {
+      "tag": "insert",
+      "http": 200,
+      "code": "0",
+      "data": {
+        "traceId": "e029afcb-06e2-4fba-8f56-7cbaf2affdd9",
+        "columns": [],
+        "rows": [],
+        "rowCount": 1,
+        "elapsedMs": 1406,
+        "hitShards": [
+          "ds_b.t_order_3"
+        ],
+        "limited": false,
+        "rateLimited": false,
+        "degraded": false
+      },
+      "orderNo": "Q010-084301"
+    },
+    {
+      "tag": "after_insert",
+      "code": 200,
+      "diffRows": 1004,
+      "checksumEqual": false,
+      "maxDelayMs": 50,
+      "perTable": {
+        "t_order_0": [
+          250,
+          0,
+          false
+        ],
+        "t_order_1": [
+          250,
+          0,
+          false
+        ],
+        "t_order_2": [
+          250,
+          0,
+          false
+        ],
+        "t_order_3": [
+          255,
+          1,
+          false
+        ]
+      }
+    },
+    {
+      "tag": "update",
+      "http": 200,
+      "code": "0",
+      "data": {
+        "traceId": "d003772b-97e0-4321-ac3b-11621bdd38fb",
+        "columns": [],
+        "rows": [],
+        "rowCount": 1,
+        "elapsedMs": 27,
+        "hitShards": [
+          "ds_a.t_order_0",
+          "ds_a.t_order_1",
+          "ds_b.t_order_2",
+          "ds_b.t_order_3"
+        ],
+        "limited": false,
+        "rateLimited": false,
+        "degraded": false
+      }
+    },
+    {
+      "tag": "after_update",
+      "code": 200,
+      "diffRows": 1004,
+      "checksumEqual": false,
+      "maxDelayMs": 352,
+      "perTable": {
+        "t_order_0": [
+          250,
+          0,
+          false
+        ],
+        "t_order_1": [
+          250,
+          0,
+          false
+        ],
+        "t_order_2": [
+          250,
+          0,
+          false
+        ],
+        "t_order_3": [
+          255,
+          1,
+          false
+        ]
+      }
+    }
+  ],
+  "deltaShadowRows": {
+    "t_order_0": 0,
+    "t_order_1": 0,
+    "t_order_2": 0,
+    "t_order_3": 1
+  },
+  "shadowSynced": true
+}

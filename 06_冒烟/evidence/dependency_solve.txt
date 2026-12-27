@@ -1,0 +1,39 @@
+﻿
+=== 校验 02_架构设计\_deps\pom.xml ===
+  ✅ org.springframework.boot:spring-boot-starter-web:3.2.10
+  ✅ org.springframework.boot:spring-boot-starter-jdbc:3.2.10
+  ✅ org.springframework.boot:spring-boot-starter-data-redis:3.2.10
+  ✅ org.springframework.boot:spring-boot-starter-validation:3.2.10
+  ✅ org.springframework.boot:spring-boot-starter-actuator:3.2.10
+  ✅ org.apache.shardingsphere:shardingsphere-jdbc-core:5.4.1
+  ✅ com.mysql:mysql-connector-j:8.3.0
+  ✅ org.springframework.kafka:spring-kafka:3.1.4
+  ✅ com.github.jsqlparser:jsqlparser:4.9
+  ✅ com.zaxxer:HikariCP:5.0.1
+  ✅ org.springframework.boot:spring-boot-starter-test:3.2.10
+  ✅ org.springframework.kafka:spring-kafka-test:3.1.4
+
+=== 校验 05_代码\backend\pom.xml ===
+  ⚠️  org.springframework.boot:spring-boot-starter-web:未指定 网络校验失败，请手动确认
+  ⚠️  org.springframework.boot:spring-boot-starter-jdbc:未指定 网络校验失败，请手动确认
+  ⚠️  org.springframework.boot:spring-boot-starter-data-redis:未指定 网络校验失败，请手动确认
+  ⚠️  org.springframework.boot:spring-boot-starter-validation:未指定 网络校验失败，请手动确认
+  ⚠️  org.springframework.boot:spring-boot-starter-actuator:未指定 网络校验失败，请手动确认
+  ⏭️  org.apache.shardingsphere:shardingsphere-jdbc-core:${shardingsphere.version}（属性引用，跳过）
+  ⏭️  com.mysql:mysql-connector-j:${mysql.version}（属性引用，跳过）
+  ⏭️  org.springframework.kafka:spring-kafka:${spring-kafka.version}（属性引用，跳过）
+  ⏭️  com.github.jsqlparser:jsqlparser:${jsqlparser.version}（属性引用，跳过）
+  ⏭️  com.zaxxer:HikariCP:${hikari.version}（属性引用，跳过）
+  ✅ org.glassfish.jaxb:jaxb-runtime:2.3.9
+  ⚠️  org.springframework.boot:spring-boot-starter-test:未指定 网络校验失败，请手动确认
+  ⏭️  org.springframework.kafka:spring-kafka-test:${spring-kafka.version}（属性引用，跳过）
+
+=== 依赖可解性校验（--solve）===
+  → mvn: 02_架构设计\_deps\pom.xml
+    ✅ 依赖可解析
+  → mvn: 05_代码\backend\pom.xml
+    ✅ 依赖可解析
+
+========================================
+共校验 19 个依赖，发现 0 个问题
+✅ 全部依赖版本真实存在，且依赖可解

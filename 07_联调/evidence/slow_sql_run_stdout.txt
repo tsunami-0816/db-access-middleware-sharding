@@ -1,0 +1,79 @@
+START 11:01:53
+UP rc=0 elapsed=55s
+--- DROP INDEXES ---
+[drop] ds_a.t_order_0 idx_created_at dropped
+[drop] ds_a.t_order_0 idx_status_amount dropped
+[drop] ds_a.t_order_0 idx_created_user dropped
+[drop] ds_a.t_order_1 idx_created_at dropped
+[drop] ds_a.t_order_1 idx_status_amount dropped
+[drop] ds_a.t_order_1 idx_created_user dropped
+[drop] ds_b.t_order_2 idx_created_at dropped
+[drop] ds_b.t_order_2 idx_status_amount dropped
+[drop] ds_b.t_order_2 idx_created_user dropped
+[drop] ds_b.t_order_3 idx_created_at dropped
+[drop] ds_b.t_order_3 idx_status_amount dropped
+[drop] ds_b.t_order_3 idx_created_user dropped
+
+MEASURE_BEFORE rc=0
+
+[S-1] SELECT * FROM t_order WHERE created_at >= '2026-12-20 00:00:00' AND created_at < '2026-12-21 00:00:00'
+  ds_a.t_order_0       type=ALL    key=None               rows=49974    medianMs=41.2     Extra=Using where
+  ds_a.t_order_1       type=ALL    key=None               rows=50255    medianMs=37.0     Extra=Using where
+  ds_b.t_order_2       type=ALL    key=None               rows=49975    medianMs=38.7     Extra=Using where
+  ds_b.t_order_3       type=ALL    key=None               rows=49004    medianMs=40.1     Extra=Using where
+  4 片平均中位耗时 = 39.2 ms
+
+[S-2] SELECT id, order_no, amount FROM t_order WHERE status = 'PAID' ORDER BY amount DESC LIMIT 20
+  ds_a.t_order_0       type=ALL    key=None               rows=49974    medianMs=11.9     Extra=Using where; Using filesort
+  ds_a.t_order_1       type=ALL    key=None               rows=50255    medianMs=12.5     Extra=Using where; Using filesort
+  ds_b.t_order_2       type=ALL    key=None               rows=49975    medianMs=12.2     Extra=Using where; Using filesort
+  ds_b.t_order_3       type=ALL    key=None               rows=49004    medianMs=11.8     Extra=Using where; Using filesort
+  4 片平均中位耗时 = 12.1 ms
+
+[S-3] SELECT user_id, SUM(amount) FROM t_order WHERE created_at >= '2026-12-01' GROUP BY user_id
+  ds_a.t_order_0       type=ALL    key=None               rows=49974    medianMs=338.9    Extra=Using where; Using temporary
+  ds_a.t_order_1       type=ALL    key=None               rows=50255    medianMs=356.2    Extra=Using where; Using temporary
+  ds_b.t_order_2       type=ALL    key=None               rows=49975    medianMs=330.8    Extra=Using where; Using temporary
+  ds_b.t_order_3       type=ALL    key=None               rows=49004    medianMs=343.8    Extra=Using where; Using temporary
+  4 片平均中位耗时 = 342.4 ms
+
+[slow_sql_opt] 已写 D:\lg\project\工作流测试\projects\db-access-middleware-sharding\07_联调\evidence\slow_sql_before.json
+
+ADD_INDEX_MEASURE_AFTER rc=0
+[slow_sql_opt] ds_a.t_order_0 ADD INDEX idx_created_at OK
+[slow_sql_opt] ds_a.t_order_0 ADD INDEX idx_status_amount OK
+[slow_sql_opt] ds_a.t_order_0 ADD INDEX idx_created_user OK
+[slow_sql_opt] ds_a.t_order_1 ADD INDEX idx_created_at OK
+[slow_sql_opt] ds_a.t_order_1 ADD INDEX idx_status_amount OK
+[slow_sql_opt] ds_a.t_order_1 ADD INDEX idx_created_user OK
+[slow_sql_opt] ds_b.t_order_2 ADD INDEX idx_created_at OK
+[slow_sql_opt] ds_b.t_order_2 ADD INDEX idx_status_amount OK
+[slow_sql_opt] ds_b.t_order_2 ADD INDEX idx_created_user OK
+[slow_sql_opt] ds_b.t_order_3 ADD INDEX idx_created_at OK
+[slow_sql_opt] ds_b.t_order_3 ADD INDEX idx_status_amount OK
+[slow_sql_opt] ds_b.t_order_3 ADD INDEX idx_created_user OK
+
+[S-1] SELECT * FROM t_order WHERE created_at >= '2026-12-20 00:00:00' AND created_at < '2026-12-21 00:00:00'
+  ds_a.t_order_0       type=range  key=idx_created_at     rows=937      medianMs=13.3     Extra=Using index condition
+  ds_a.t_order_1       type=range  key=idx_created_at     rows=951      medianMs=37.1     Extra=Using index condition
+  ds_b.t_order_2       type=range  key=idx_created_at     rows=890      medianMs=36.6     Extra=Using index condition
+  ds_b.t_order_3       type=range  key=idx_created_at     rows=872      medianMs=35.3     Extra=Using index condition
+  4 片平均中位耗时 = 30.6 ms
+
+[S-2] SELECT id, order_no, amount FROM t_order WHERE status = 'PAID' ORDER BY amount DESC LIMIT 20
+  ds_a.t_order_0       type=ref    key=idx_status_amount  rows=24987    medianMs=1.8      Extra=Backward index scan
+  ds_a.t_order_1       type=ref    key=idx_status_amount  rows=25127    medianMs=2.2      Extra=Backward index scan
+  ds_b.t_order_2       type=ref    key=idx_status_amount  rows=24987    medianMs=1.8      Extra=Backward index scan
+  ds_b.t_order_3       type=ref    key=idx_status_amount  rows=24502    medianMs=1.6      Extra=Backward index scan
+  4 片平均中位耗时 = 1.9 ms
+
+[S-3] SELECT user_id, SUM(amount) FROM t_order WHERE created_at >= '2026-12-01' GROUP BY user_id
+  ds_a.t_order_0       type=ALL    key=None               rows=49974    medianMs=333.0    Extra=Using where; Using temporary
+  ds_a.t_order_1       type=ALL    key=None               rows=50255    medianMs=332.6    Extra=Using where; Using temporary
+  ds_b.t_order_2       type=ALL    key=None               rows=49975    medianMs=336.3    Extra=Using where; Using temporary
+  ds_b.t_order_3       type=ALL    key=None               rows=49004    medianMs=325.0    Extra=Using where; Using temporary
+  4 片平均中位耗时 = 331.7 ms
+
+[slow_sql_opt] 已写 D:\lg\project\工作流测试\projects\db-access-middleware-sharding\07_联调\evidence\slow_sql_after.json
+
+DOWN rc=0 11:03:09 total=76s

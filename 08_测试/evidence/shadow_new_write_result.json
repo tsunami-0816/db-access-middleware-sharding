@@ -1,0 +1,12 @@
+{
+  "orderNo": "QA-SHADOW-58acedbf",
+  "userId": 4000022,
+  "shadowRow": {
+    "orderNo": "QA-SHADOW-58acedbf",
+    "userId": 4000022,
+    "status": "CREATED",
+    "syncTime": "2026-12-27 19:31:33.001000",
+    "delayUs": 4000
+  },
+  "threshold": "delay<=1s"
+}

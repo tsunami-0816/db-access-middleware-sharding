@@ -1,0 +1,21 @@
+{
+  "start": "10:51:18",
+  "drillRunId": "q011105118",
+  "steps": {
+    "up": 0,
+    "drill": 1,
+    "dlq": 0,
+    "api": 0,
+    "down": 0
+  },
+  "appLog": {
+    "totalLines": 21079,
+    "sliceFrom": 17290,
+    "sliceLines": 3789,
+    "errorLines": 0,
+    "shadowLines": 0,
+    "shadowTail": [],
+    "errTail": []
+  },
+  "end": "10:53:45"
+}

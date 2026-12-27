@@ -1,0 +1,26 @@
+{
+  "start": "10:10:56",
+  "drillRunId": "q011101056",
+  "steps": {
+    "up": 0,
+    "drill": 1,
+    "dlq": 0,
+    "api": 0,
+    "down": 0
+  },
+  "appLog": {
+    "totalLines": 15622,
+    "sliceFrom": 11734,
+    "sliceLines": 3888,
+    "errorLines": 11,
+    "shadowLines": 0,
+    "shadowTail": [],
+    "errTail": [
+      "2026-12-26 10:11:51.894 ERROR [dbam-flush-timer] [traceId=-] com.dbam.pipeline.BatchAggregator - [FLUSH] 写库失败 size=32 failures=4（不 ack、留缓冲重试；超过 3 次重试转 DLT）: org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [INSERT INTO t_order(order_no, event_id, user_id, amount, status, sku, qty, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE id = id]",
+      "2026-12-26 10:13:19.305 ERROR [dbam-flush-timer] [traceId=-] com.dbam.pipeline.BatchAggregator - [FLUSH] 写库失败 size=1 failures=1（不 ack、留缓冲重试；超过 3 次重试转 DLT）: org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [INSERT INTO t_order(order_no, event_id, user_id, amount, status, sku, qty, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE id = id]",
+      "2026-12-26 10:13:20.333 ERROR [dbam-flush-timer] [traceId=-] com.dbam.pipeline.BatchAggregator - [FLUSH] 写库失败 size=1 failures=2（不 ack、留缓冲重试；超过 3 次重试转 DLT）: org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [INSERT INTO t_order(order_no, event_id, user_id, amount, status, sku, qty, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE id = id]",
+      "2026-12-26 10:13:21.358 ERROR [dbam-flush-timer] [traceId=-] com.dbam.pipeline.BatchAggregator - [FLUSH] 写库失败 size=1 failures=3（不 ack、留缓冲重试；超过 3 次重试转 DLT）: org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [INSERT INTO t_order(order_no, event_id, user_id, amount, status, sku, qty, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE id = id]"
+    ]
+  },
+  "end": "10:13:26"
+}

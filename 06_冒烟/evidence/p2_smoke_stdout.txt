@@ -1,0 +1,29 @@
+  PASS health_200_UP | code=200 status=UP code_field=0
+  PASS health_has_7_components | ['mysql_m0', 'mysql_s0', 'mysql_m1', 'mysql_s1', 'redis', 'kafka', 'app']
+  PASS trace_header_present | X-Trace-Id
+  PASS datasources_4_mysql_ok | code=200 ok=6/6
+  PASS token_issue_three_roles | read=200 write=200 admin=200
+  PASS token_wrong_secret_401 | code=401 body=AUTH_401_TOKEN_INVALID
+  PASS auth_missing_401 | code=401 body=AUTH_401_TOKEN_MISSING
+  PASS meta_tables_2_logic | code=200 n=2
+  PASS meta_shards_4 | [354, 355, 354, 362]
+  PASS meta_routes_rules_rwstats | rules=6
+  PASS execute_single_shard_select | code=200 hit=['ds_a.t_order_1'] rows=1 elapsed=9
+  PASS execute_resp_5_fields | ['traceId', 'columns', 'rows', 'rowCount', 'elapsedMs', 'hitShards', 'limited', 'rateLimited', 'degraded']
+  PASS execute_cross_shard_count | hit=['ds_a.t_order_0', 'ds_a.t_order_1', 'ds_b.t_order_2', 'ds_b.t_order_3'] rows=[[1000]]
+  PASS execute_write_insert | code=200 data.code=0 rowCount=1
+  PASS execute_read_back_insert | rowCount=1 hit=['ds_b.t_order_3']
+  PASS rbac_read_cannot_insert | code=403 body=AUTH_403_ROLE_DENIED
+  PASS guard_ddl_forbidden | code=403 body=SQL_403_DDL
+  PASS guard_delete_no_where | code=403 body=SQL_403_DELETE_NO_WHERE
+  PASS guard_table_whitelist | code=403 body=SQL_403_TABLE_NOT_ALLOWED
+  PASS dialect_translate_ok | SELECT IFNULL(amount, 0) FROM t_order WHERE user_id = 1 LIMIT 5
+  PASS dialect_reject_unsupported | code=200 body=SQL_400_DIALECT_UNSUPPORTED
+  PASS audit_logs_admin | total=134
+  PASS audit_logs_read_forbidden | code=403
+  PASS pipeline_metrics_4_keys | ['consumeRate', 'lag', 'failureRate', 'dlqCount', 'batchSize', 'backpressure']
+  PASS slow_sql_api | code=200 total=23
+  PASS shadow_verify_api | code=200 diffRows=1415 eq=False
+
+[smoke] 26/26 通过
+[smoke] 结果已写 D:\lg\project\工作流测试\projects\db-access-middleware-sharding\06_冒烟\evidence\smoke_result.json

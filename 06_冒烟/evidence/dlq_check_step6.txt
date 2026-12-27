@@ -1,0 +1,5 @@
+﻿DLQ before: {"byStatus": {}, "total": 0, "last": []}
+REPLAY: {"http": 200, "resp": {"code": "0", "message": "OK", "data": {"replayed": 0, "failed": 0, "remainingPending": 0}, "traceId": "ea3971b3-6618-4363-a661-e4a9f57630b8"}}
+DLQ after: {"byStatus": {}, "total": 0, "last": []}
+METRICS: {"consumeRate": 0.0, "lag": 0, "failureRate": 0.0, "dlqCount": 0, "batchSize": 200, "backpressure": false, "producedTotal": 0, "insertedTotal": 0, "duplicateSkipped": 0, "failedTotal": 0}
+written D:\lg\project\工作流测试\projects\db-access-middleware-sharding\06_冒烟\evidence\dlq_replay_step6.json

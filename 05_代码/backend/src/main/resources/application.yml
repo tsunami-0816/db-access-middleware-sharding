@@ -1,0 +1,101 @@
+# application.yml · db-access-middleware-sharding 公共配置 (D-60)
+server:
+  port: ${BACKEND_PORT:8099}
+  address: 127.0.0.1
+  tomcat:
+    threads:
+      max: 64
+      min-spare: 8
+spring:
+  application:
+    name: dbam-app
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+  profiles:
+    active: full
+  main:
+    banner-mode: off
+  jackson:
+    default-property-inclusion: non_null
+  kafka:
+    bootstrap-servers: ${DBAM_KAFKA_BOOTSTRAP:127.0.0.1:9092}
+    consumer:
+      group-id: dbam-pipeline
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 200
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    admin:
+      fail-fast: false
+  data:
+    redis:
+      host: ${DBAM_REDIS_HOST:127.0.0.1}
+      port: ${DBAM_REDIS_PORT:6382}
+      timeout: 800ms
+      connect-timeout: 800ms
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  endpoint:
+    health:
+      show-details: always
+logging:
+  config: classpath:logback-spring.xml
+dbam:
+  mode: full                    # full（分片+读写分离） / sharding（仅分片） / plain（降级直连 m0）
+  db:
+    host: ${DBAM_DB_HOST:127.0.0.1}
+    username: dbam
+    password: ${DBAM_DB_PASSWORD}
+    audit-port: ${DBAM_DB_AUDIT_PORT:3312}
+    ports:
+      m0: ${DBAM_DB_M0_PORT:3311}
+      m1: ${DBAM_DB_M1_PORT:3312}
+      s0: ${DBAM_DB_S0_PORT:3313}
+      s1: ${DBAM_DB_S1_PORT:3314}
+    pool:
+      maximum-pool-size: 8
+      minimum-idle: 2
+      connection-timeout-ms: 3000
+  token:
+    secret: ${DBAM_TOKEN_SECRET}
+    default-ttl-sec: 3600
+  sql:
+    default-timeout-ms: 3000
+    max-timeout-ms: 5000
+    default-max-rows: 100
+    max-rows: 500
+    max-sql-length: 4000
+    max-params: 100
+  rate-limit:
+    enabled: true
+    capacity: 20
+    refill-per-sec: 10
+    key-ttl-sec: 120
+  shadow:
+    sync-enabled: true
+    rule-enabled: ${DBAM_SHADOW_RULE_ENABLED:false}   # !SHADOW 影子规则（5.4.1 键名未钉死，默认关；开则走 ds_shadow 影子库）
+  slow-sql:
+    threshold-ms: 100
+  pipeline:
+    topic: order_events
+    dlt-topic: order_events.DLT
+    group: dbam-pipeline
+    batch-size: 200
+    flush-interval-ms: 1000
+    flush-check-ms: 200
+    write-max-retries: 3
+    backpressure-lag: 2000
+    backpressure-recover-lag: 300
+    backpressure-batch-size: 50
+    consumer-auto-startup: ${DBAM_PIPELINE_AUTO_STARTUP:true}
+  inject:
+    delay-key: dbam:inject:delay_ms:read
+    timeout-key: dbam:inject:read_timeout_ms
+    default-ttl-sec: 300

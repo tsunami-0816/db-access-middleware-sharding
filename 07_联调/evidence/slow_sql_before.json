@@ -1,0 +1,167 @@
+{
+  "ts": "2026-12-27 11:02:55",
+  "result": {
+    "S-1": {
+      "sql": "SELECT * FROM t_order WHERE created_at >= '2026-12-20 00:00:00' AND created_at < '2026-12-21 00:00:00'",
+      "tables": {
+        "ds_a.t_order_0": {
+          "type": "ALL",
+          "key": null,
+          "rows": 49974,
+          "Extra": "Using where",
+          "medianMs": 41.2,
+          "runsMs": [
+            43.0,
+            41.2,
+            35.2
+          ]
+        },
+        "ds_a.t_order_1": {
+          "type": "ALL",
+          "key": null,
+          "rows": 50255,
+          "Extra": "Using where",
+          "medianMs": 37.0,
+          "runsMs": [
+            41.6,
+            34.0,
+            37.0
+          ]
+        },
+        "ds_b.t_order_2": {
+          "type": "ALL",
+          "key": null,
+          "rows": 49975,
+          "Extra": "Using where",
+          "medianMs": 38.7,
+          "runsMs": [
+            38.6,
+            38.7,
+            40.2
+          ]
+        },
+        "ds_b.t_order_3": {
+          "type": "ALL",
+          "key": null,
+          "rows": 49004,
+          "Extra": "Using where",
+          "medianMs": 40.1,
+          "runsMs": [
+            44.6,
+            40.1,
+            36.0
+          ]
+        }
+      },
+      "avgMedianMs": 39.2
+    },
+    "S-2": {
+      "sql": "SELECT id, order_no, amount FROM t_order WHERE status = 'PAID' ORDER BY amount DESC LIMIT 20",
+      "tables": {
+        "ds_a.t_order_0": {
+          "type": "ALL",
+          "key": null,
+          "rows": 49974,
+          "Extra": "Using where; Using filesort",
+          "medianMs": 11.9,
+          "runsMs": [
+            12.0,
+            11.7,
+            11.9
+          ]
+        },
+        "ds_a.t_order_1": {
+          "type": "ALL",
+          "key": null,
+          "rows": 50255,
+          "Extra": "Using where; Using filesort",
+          "medianMs": 12.5,
+          "runsMs": [
+            11.5,
+            12.5,
+            12.7
+          ]
+        },
+        "ds_b.t_order_2": {
+          "type": "ALL",
+          "key": null,
+          "rows": 49975,
+          "Extra": "Using where; Using filesort",
+          "medianMs": 12.2,
+          "runsMs": [
+            12.2,
+            12.5,
+            12.1
+          ]
+        },
+        "ds_b.t_order_3": {
+          "type": "ALL",
+          "key": null,
+          "rows": 49004,
+          "Extra": "Using where; Using filesort",
+          "medianMs": 11.8,
+          "runsMs": [
+            11.6,
+            11.8,
+            12.3
+          ]
+        }
+      },
+      "avgMedianMs": 12.1
+    },
+    "S-3": {
+      "sql": "SELECT user_id, SUM(amount) FROM t_order WHERE created_at >= '2026-12-01' GROUP BY user_id",
+      "tables": {
+        "ds_a.t_order_0": {
+          "type": "ALL",
+          "key": null,
+          "rows": 49974,
+          "Extra": "Using where; Using temporary",
+          "medianMs": 338.9,
+          "runsMs": [
+            267.8,
+            338.9,
+            359.3
+          ]
+        },
+        "ds_a.t_order_1": {
+          "type": "ALL",
+          "key": null,
+          "rows": 50255,
+          "Extra": "Using where; Using temporary",
+          "medianMs": 356.2,
+          "runsMs": [
+            339.8,
+            358.8,
+            356.2
+          ]
+        },
+        "ds_b.t_order_2": {
+          "type": "ALL",
+          "key": null,
+          "rows": 49975,
+          "Extra": "Using where; Using temporary",
+          "medianMs": 330.8,
+          "runsMs": [
+            286.9,
+            330.8,
+            335.9
+          ]
+        },
+        "ds_b.t_order_3": {
+          "type": "ALL",
+          "key": null,
+          "rows": 49004,
+          "Extra": "Using where; Using temporary",
+          "medianMs": 343.8,
+          "runsMs": [
+            363.7,
+            338.0,
+            343.8
+          ]
+        }
+      },
+      "avgMedianMs": 342.4
+    }
+  }
+}

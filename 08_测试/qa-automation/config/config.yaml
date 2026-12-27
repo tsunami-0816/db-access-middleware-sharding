@@ -1,0 +1,17 @@
+# qa-automation 配置（不写密钥；密钥一律从 05_代码/.env 读取）
+environment:
+  base_url: "http://127.0.0.1:8099"
+  env_file: "../../../05_代码/.env"
+  timeout_sec: 20
+  health_path: "/api/health"
+
+layers:
+  L1: "pytest 调度 Java JUnit 单元测试（mvn -o -B test）+ 测试工具函数单测"
+  L2: "真实 HTTP 接口集成测试（requests）"
+  L3: "真实 MySQL / Redis / Kafka 中间件集成测试"
+  L4: "起完整栈的端到端主链路测试"
+
+perf:
+  default_concurrency: "10,20,50"
+  default_duration_sec: 10
+  scenarios: "single_shard,cross_shard,meta_shards"

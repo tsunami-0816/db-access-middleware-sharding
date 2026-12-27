@@ -1,0 +1,19 @@
+# step2 技术架构设计输入卡（step2 开工前校验；basline 来自 step1）
+step: "2"
+project: db-access-middleware-sharding
+updated_at: "2026-12-26"
+sources:
+  - 01_项目基线说明书.md
+  - 00_原始项目描述.md
+baseline_ref: 01_项目基线说明书.md
+hardware_limit: 本机单机 Windows 11（16GB 内存 / RTX 2050 4GB，实测可用约 2.2–2.4GB；D 盘余 35.9GB）；JDK 17.0.19 Temurin + Maven 3.9.16 + Python 3.11.9 + Docker Desktop 29.6；本地镜像 mysql:8.0 与 redis:7 已有，Kafka 镜像本地无且 docker.io 直连被拒 → Kafka 走 Apache 3.8.0 二进制 KRaft 单节点；本机 jmeter 未装 → 压测降级自写 Java 多线程压测程序（口径不变）；JMeter / Oracle 真库 / MySQL 源码 / 前端 UI / Flink / Spark / K8s 一律不做；4 MySQL（mem_limit 512m×4，innodb_buffer_pool 128M）+ Redis（192m）+ Kafka（heap 384–512m）+ 应用（-Xmx512m），串行起栈；不拆微服务，全部 127.0.0.1
+ports:
+  backend: 8099
+  mysql_m0: 3311
+  mysql_m1: 3312
+  mysql_s0: 3313
+  mysql_s1: 3314
+  redis: 6382
+  kafka: 9092
+  kafka_controller: 9093
+note: 端口 8099 / 3311–3314 / 6382 / 9092 / 9093 均为 2026-12-26 实测空闲（3307、6380、6379、3308 被其它进程/容器占用，已避开）；已登记 WORKFLOW_端口分配表.md；接口形态=HTTP → 第 6.5 步 OpenAPI 按 6 个核心接口校验；无 Web 前端（前端端口不分配）；鉴权为自签 HMAC token（Bearer，read/write/admin），非 OAuth2 / 非 Spring Security 默认登录；无外部 API Key（G11 不触发）；ShardingSphere 依赖包名必须写 shardingsphere-jdbc-core:5.4.1（shardingsphere-jdbc 只有 pom 无 jar，见 02_架构设计/依赖校验记录.md）

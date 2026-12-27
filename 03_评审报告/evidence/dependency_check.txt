@@ -1,0 +1,22 @@
+﻿
+=== 校验 02_架构设计\_deps\pom.xml ===
+  ✅ org.springframework.boot:spring-boot-starter-web:3.2.10
+  ✅ org.springframework.boot:spring-boot-starter-jdbc:3.2.10
+  ✅ org.springframework.boot:spring-boot-starter-data-redis:3.2.10
+  ✅ org.springframework.boot:spring-boot-starter-validation:3.2.10
+  ✅ org.springframework.boot:spring-boot-starter-actuator:3.2.10
+  ✅ org.apache.shardingsphere:shardingsphere-jdbc-core:5.4.1
+  ✅ com.mysql:mysql-connector-j:8.3.0
+  ✅ org.springframework.kafka:spring-kafka:3.1.4
+  ✅ com.github.jsqlparser:jsqlparser:4.9
+  ✅ com.zaxxer:HikariCP:5.0.1
+  ✅ org.springframework.boot:spring-boot-starter-test:3.2.10
+  ✅ org.springframework.kafka:spring-kafka-test:3.1.4
+
+=== 依赖可解性校验（--solve）===
+  → mvn: 02_架构设计\_deps\pom.xml
+    ✅ 依赖可解析
+
+========================================
+共校验 12 个依赖，发现 0 个问题
+✅ 全部依赖版本真实存在，且依赖可解

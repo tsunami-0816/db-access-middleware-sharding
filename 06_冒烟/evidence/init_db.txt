@@ -1,0 +1,7 @@
+# 证据：init_db.py --seed both
+# 时间：2026-12-26 04:5x（自动推进轮·夜间）
+# 命令：cd D:\lg\project\工作流测试\projects\db-access-middleware-sharding ; py -3.11 scripts\init_db.py --seed both
+# 结果：rc=0
+#   - 4 实例（m0:3311 / m1:3312 / s0:3313 / s1:3314）建库建表：12 张分片表（t_order_0/1 + t_order_item_0/1 × ds_a/ds_b）+ 3 张审计表（db_audit: t_sql_audit / t_slow_sql / t_dlq）+ 8 张影子表（shadow_db.t_order_0..3, t_order_item_0..3）
+#   - --seed both：每实例 2000 行 t_order / 2000 行 t_order_item（主库与静态快照从库同种子）
+#   - 种子规则：user_id = shard + 4*(1000+i)，i∈[0,249]；order_no = NO-{shard}-{i:06d}；id = 1_000_000*(shard+1)+i+1

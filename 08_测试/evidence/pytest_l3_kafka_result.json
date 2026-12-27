@@ -1,0 +1,30 @@
+{
+  "runId": "qab4a5e79062",
+  "dbRows": 20,
+  "before": {
+    "consumeRate": 2.4,
+    "lag": 0,
+    "failureRate": 0.0417,
+    "dlqCount": 1,
+    "batchSize": 200,
+    "backpressure": false,
+    "producedTotal": 0,
+    "insertedTotal": 21,
+    "duplicateSkipped": 2,
+    "failedTotal": 1,
+    "consumedTotal": 24
+  },
+  "after": {
+    "consumeRate": 2.3,
+    "lag": 0,
+    "failureRate": 0.0426,
+    "dlqCount": 2,
+    "batchSize": 200,
+    "backpressure": false,
+    "producedTotal": 0,
+    "insertedTotal": 41,
+    "duplicateSkipped": 4,
+    "failedTotal": 2,
+    "consumedTotal": 47
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "ts": "2026-12-26 11:01:09",
+  "before": {
+    "byStatus": {
+      "PENDING": 429,
+      "REPLAYED": 10
+    },
+    "total": 439,
+    "last": [
+      {
+        "id": 439,
+        "topic": "order_events.DLT",
+        "event_id": "bad-q011110006-002",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "missing required field",
+        "payload": "{\"eventId\": \"bad-q011110006-002\", \"userId\": 1}"
+      },
+      {
+        "id": 438,
+        "topic": "order_events.DLT",
+        "event_id": null,
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "parse/invalid event",
+        "payload": "not-a-json-q011110006-001"
+      },
+      {
+        "id": 437,
+        "topic": "order_events.DLT",
+        "event_id": "bad-q011110006-000",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "missing required field",
+        "payload": "{\"eventId\": \"bad-q011110006-000\", \"userId\": 1}"
+      },
+      {
+        "id": 436,
+        "topic": "order_events.DLT",
+        "event_id": "bad-q011105118-002",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "missing required field",
+        "payload": "{\"eventId\": \"bad-q011105118-002\", \"userId\": 1}"
+      },
+      {
+        "id": 435,
+        "topic": "order_events.DLT",
+        "event_id": null,
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "parse/invalid event",
+        "payload": "not-a-json-q011105118-001"
+      }
+    ]
+  },
+  "replay": {
+    "http": 200,
+    "resp": {
+      "code": "0",
+      "message": "OK",
+      "data": {
+        "replayed": 5,
+        "failed": 0,
+        "remainingPending": 424
+      },
+      "traceId": "7dbd3f3d-00d0-4153-9df0-fd4b7b87c837"
+    }
+  },
+  "after": {
+    "byStatus": {
+      "PENDING": 424,
+      "REPLAYED": 15
+    },
+    "total": 439,
+    "last": [
+      {
+        "id": 439,
+        "topic": "order_events.DLT",
+        "event_id": "bad-q011110006-002",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "missing required field",
+        "payload": "{\"eventId\": \"bad-q011110006-002\", \"userId\": 1}"
+      },
+      {
+        "id": 438,
+        "topic": "order_events.DLT",
+        "event_id": null,
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "parse/invalid event",
+        "payload": "not-a-json-q011110006-001"
+      },
+      {
+        "id": 437,
+        "topic": "order_events.DLT",
+        "event_id": "bad-q011110006-000",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "missing required field",
+        "payload": "{\"eventId\": \"bad-q011110006-000\", \"userId\": 1}"
+      },
+      {
+        "id": 436,
+        "topic": "order_events.DLT",
+        "event_id": "bad-q011105118-002",
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "missing required field",
+        "payload": "{\"eventId\": \"bad-q011105118-002\", \"userId\": 1}"
+      },
+      {
+        "id": 435,
+        "topic": "order_events.DLT",
+        "event_id": null,
+        "retry_count": 3,
+        "status": "PENDING",
+        "err": "parse/invalid event",
+        "payload": "not-a-json-q011105118-001"
+      }
+    ]
+  },
+  "metrics": {
+    "consumeRate": 21.8,
+    "lag": 0,
+    "failureRate": 0.0138,
+    "dlqCount": 3,
+    "batchSize": 200,
+    "backpressure": false,
+    "producedTotal": 0,
+    "insertedTotal": 205,
+    "duplicateSkipped": 10,
+    "failedTotal": 3,
+    "consumedTotal": 218
+  }
+}

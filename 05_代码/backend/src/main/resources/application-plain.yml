@@ -1,0 +1,3 @@
+# application-plain.yml · 降级：不用 ShardingSphere（R1 兜底）：直连 m0 单库 ds_a，分片/读写分离不可用，仅入口治理可用
+dbam:
+  mode: plain

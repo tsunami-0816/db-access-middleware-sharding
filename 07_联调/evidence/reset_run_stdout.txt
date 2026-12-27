@@ -1,0 +1,93 @@
+$ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe scripts/devctl.py up --no-build
+[compose up -d] rc=0
+[docker] containers healthy=True
+[kafka] rc=0 [kafka] UP pid=96540 elapsed=18s
+[kafka] topic order_events rc=0
+[kafka] topic order_events.DLT rc=0
+[app] UP pid=82996 elapsed=21s
+
+=== devctl up 汇总 ===
+  mysql_m0   UP
+  mysql_m1   UP
+  mysql_s0   UP
+  mysql_s1   UP
+  redis      UP
+  kafka      UP
+  app        UP
+组件 7/7 UP，耗时 54s
+
+[rc=0 elapsed=55.1s]
+
+$ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe 07_联调/scripts/reset_test_data.py --backup
+[backup] m0.ds_a raw=12478937B gz=1950745B
+[backup] s0.ds_a raw=97498B gz=14994B
+[backup] m1.ds_b raw=12479070B gz=1951338B
+[backup] m1.db_audit raw=289545B gz=21230B
+[backup] s1.ds_b raw=97498B gz=14983B
+[backup] s1.shadow_db raw=12960B gz=2003B
+[done] elapsed=5.5s
+
+[rc=0 elapsed=6.5s]
+
+$ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe 07_联调/scripts/reset_test_data.py --reset
+[reset] before counts: {"m0.ds_a": 100500, "s0.ds_a": 1000, "m1.ds_b": 100500, "m1.db_audit": 622, "s1.ds_b": 1000, "s1.shadow_db": 13}
+[reset] TRUNCATE m0.ds_a.t_order_0
+[reset] TRUNCATE m0.ds_a.t_order_1
+[reset] TRUNCATE m0.ds_a.t_order_item_0
+[reset] TRUNCATE m0.ds_a.t_order_item_1
+[reset] TRUNCATE s0.ds_a.t_order_0
+[reset] TRUNCATE s0.ds_a.t_order_1
+[reset] TRUNCATE s0.ds_a.t_order_item_0
+[reset] TRUNCATE s0.ds_a.t_order_item_1
+[reset] TRUNCATE m1.ds_b.t_order_2
+[reset] TRUNCATE m1.ds_b.t_order_3
+[reset] TRUNCATE m1.ds_b.t_order_item_2
+[reset] TRUNCATE m1.ds_b.t_order_item_3
+[reset] TRUNCATE m1.db_audit.t_dlq
+[reset] TRUNCATE m1.db_audit.t_slow_sql
+[reset] TRUNCATE m1.db_audit.t_sql_audit
+[reset] TRUNCATE s1.ds_b.t_order_2
+[reset] TRUNCATE s1.ds_b.t_order_3
+[reset] TRUNCATE s1.ds_b.t_order_item_2
+[reset] TRUNCATE s1.ds_b.t_order_item_3
+[reset] TRUNCATE s1.shadow_db.t_order_0
+[reset] TRUNCATE s1.shadow_db.t_order_1
+[reset] TRUNCATE s1.shadow_db.t_order_2
+[reset] TRUNCATE s1.shadow_db.t_order_3
+[reset] TRUNCATE s1.shadow_db.t_order_item_0
+[reset] TRUNCATE s1.shadow_db.t_order_item_1
+[reset] TRUNCATE s1.shadow_db.t_order_item_2
+[reset] TRUNCATE s1.shadow_db.t_order_item_3
+[reset] init_db rc= 0 [init_db] 4 实例 12 张分片表 + 3 张审计表 + 8 张影子表 OK（本次执行 DDL 27 条）
+[init_db] --seed both：每个实例 2000 行 t_order + 2000 行 t_order_item（静态快照，非实时复制）
+  m0:3311 -> ds_a.4 表
+  m1:3312 -> db_audit.3 表, ds_b.4 表
+  s0:3313 -> ds_a.4 表
+  s1:3314 -> ds_b.4 表, shadow_db.8 表 
+[reset] redis tenant:quota:* scanned=0 deleted=0
+[done] elapsed=3.1s
+
+[rc=0 elapsed=4.0s]
+
+$ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe 07_联调/scripts/reset_test_data.py --verify
+m0.ds_a: t_order_0=250, t_order_1=250, t_order_item_0=250, t_order_item_1=250
+m1.db_audit: t_dlq=0, t_slow_sql=0, t_sql_audit=0
+m1.ds_b: t_order_2=250, t_order_3=250, t_order_item_2=250, t_order_item_3=250
+s0.ds_a: t_order_0=250, t_order_1=250, t_order_item_0=250, t_order_item_1=250
+s1.ds_b: t_order_2=250, t_order_3=250, t_order_item_2=250, t_order_item_3=250
+s1.shadow_db: t_order_0=0, t_order_1=0, t_order_2=0, t_order_3=0, t_order_item_0=0, t_order_item_1=0, t_order_item_2=0, t_order_item_3=0
+chinese_probe_rc=0
+chinese_probe_stdout=中文回读-验证	中文商品-utf8mb4
+250
+chinese_probe_stderr_tail=mysql: [Warning] Using a password on the command line interface can be insecure.
+chinese_readback_ok=True
+[done] elapsed=0.3s
+
+[rc=0 elapsed=1.2s]
+
+$ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe scripts/devctl.py down
+[app] stopped pid=82996
+[kafka] stop rc=0
+[compose stop] rc=0（数据卷保留）
+
+[rc=0 elapsed=5.9s]
